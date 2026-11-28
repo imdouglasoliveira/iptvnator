@@ -7,6 +7,8 @@ export const EPG_FAILURE_RETRY_HOURS = 6;
 
 export interface EpgRefreshOptions {
     epgRefreshHours?: number;
+    /** Import only channels found in the user's lists; absent means on. */
+    epgOnlyPlaylistChannels?: boolean;
 }
 
 /** Clamps a saved or typed value to whole hours; anything else is the default. */

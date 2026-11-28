@@ -331,6 +331,8 @@ export interface Settings {
     epgOffsetMinutes?: number;
     /** Hours before a source imports again (default 24, minimum 6). */
     epgRefreshHours?: number;
+    /** Import only the guide channels found in the lists; on by default, only an explicit false opts out. */
+    epgOnlyPlaylistChannels?: boolean;
     /** Per-rail dashboard visibility preferences. Missing keys default on. */
     dashboardRails?: DashboardRailsSettings;
     /**

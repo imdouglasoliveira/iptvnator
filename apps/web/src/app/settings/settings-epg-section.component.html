@@ -235,6 +235,36 @@
                                 }
                             </div>
                         </div>
+                    @if (onlyPlaylistChannelsControl) {
+                        <div
+                            class="setting-item"
+                            data-setting-id="epg-only-playlist-channels"
+                        >
+                            <div class="setting-item__meta">
+                                <h4 id="epg-only-playlist-channels-label">
+                                    {{
+                                        'SETTINGS.EPG_ONLY_PLAYLIST_CHANNELS_TITLE'
+                                            | translate
+                                    }}
+                                </h4>
+                                <p>
+                                    {{
+                                        'SETTINGS.EPG_ONLY_PLAYLIST_CHANNELS_HINT'
+                                            | translate
+                                    }}
+                                </p>
+                            </div>
+                            <div
+                                class="setting-item__control setting-item__toggle"
+                            >
+                                <mat-slide-toggle
+                                    formControlName="epgOnlyPlaylistChannels"
+                                    aria-labelledby="epg-only-playlist-channels-label"
+                                    data-test-id="toggle-epg-only-playlist-channels"
+                                ></mat-slide-toggle>
+                            </div>
+                        </div>
+                    }
                     }
                     <div
                         class="setting-item setting-item--list"

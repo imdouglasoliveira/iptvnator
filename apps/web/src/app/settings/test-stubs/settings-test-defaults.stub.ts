@@ -75,5 +75,6 @@ export const DEFAULT_SETTINGS = {
     epgViewMode: 'timeline',
     epgOffsetMinutes: 0,
     epgRefreshHours: 24,
+    epgOnlyPlaylistChannels: true,
     tmdb: { enabled: false, apiKey: '' },
 };

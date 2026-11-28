@@ -6,6 +6,8 @@ const insertChannels = jest.fn();
 const insertPrograms = jest.fn();
 const closeDatabase = jest.fn();
 const commitImport = jest.fn();
+const createImport = jest.fn();
+const loadChannelFilter = jest.fn();
 const openEpgSourceStream = jest.fn();
 let handleMessage: (message: { type: string; url: string }) => Promise<void>;
 
@@ -26,11 +28,15 @@ jest.mock('./worker-runtime-paths', () => ({
 }));
 jest.mock('./epg-database', () => ({
     EpgDatabase: jest.fn().mockImplementation(() => ({
-        createImport: () => ({
-            insertChannels,
-            insertPrograms,
-            commit: commitImport,
-        }),
+        loadChannelFilter: () => loadChannelFilter(),
+        createImport: (...args: unknown[]) => {
+            createImport(...args);
+            return {
+                insertChannels,
+                insertPrograms,
+                commit: commitImport,
+            };
+        },
         close: closeDatabase,
     })),
 }));
@@ -131,5 +137,22 @@ describe('EPG worker UTF-8 input', () => {
         expect(commitImport).not.toHaveBeenCalled();
         expect(insertChannels).not.toHaveBeenCalled();
         expect(closeDatabase).toHaveBeenCalled();
+    });
+
+    it('passes the playlist channel filter to the staging unless the setting is off', async () => {
+        const filter = { size: 1, keep: () => true };
+        loadChannelFilter.mockReturnValue(filter);
+        openEpgSourceStream.mockImplementation(async () => Readable.from([Buffer.from(xml)]));
+
+        await handleMessage({ type: 'FETCH_EPG', url: sourceUrl });
+        expect(createImport).toHaveBeenLastCalledWith(sourceUrl, filter);
+
+        await (handleMessage as (m: object) => Promise<void>)({
+            type: 'FETCH_EPG',
+            url: sourceUrl,
+            options: { epgOnlyPlaylistChannels: false },
+        });
+        expect(createImport).toHaveBeenLastCalledWith(sourceUrl, null);
+        expect(loadChannelFilter).toHaveBeenCalledTimes(1);
     });
 });

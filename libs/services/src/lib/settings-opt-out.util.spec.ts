@@ -18,6 +18,7 @@ describe('default-on settings coercion', () => {
             seriesAutoplay: true,
             showCoverTitles: true,
             m3uCatalogTabs: true,
+            epgOnlyPlaylistChannels: true,
         });
     });
 

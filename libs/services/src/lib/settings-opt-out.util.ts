@@ -15,6 +15,7 @@ export const DEFAULT_ON_SETTINGS = [
     'seriesAutoplay',
     'showCoverTitles',
     'm3uCatalogTabs',
+    'epgOnlyPlaylistChannels',
 ] as const satisfies readonly (keyof Settings)[];
 
 export type DefaultOnSetting = (typeof DEFAULT_ON_SETTINGS)[number];
