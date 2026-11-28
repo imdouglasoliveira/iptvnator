@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "Necesita actualización",
         "EPG_STATUS_ERROR": "Error",
         "VIDEO_PLAYER_LABEL": "Reproductor de vídeo",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "Reproductor HTML5",
         "PLAYER_VIDEOJS": "Reproductor Video.js",
         "PLAYER_ARTPLAYER": "ArtPlayer",

@@ -149,6 +149,8 @@ function getPlayerTestId(target: PlaybackRecommendationTarget): string {
             return 'playback-fallback-mpv';
         case 'vlc':
             return 'playback-fallback-vlc';
+        case 'embedded-mpv':
+            return 'playback-recommendation-embedded-mpv';
     }
 }
 
@@ -160,6 +162,7 @@ function getPlayerLabelKey(
         case 'videojs':
         case 'html5':
         case 'artplayer':
+        case 'embedded-mpv':
             return 'PLAYBACK_DIAGNOSTICS.ACTION_TRY_PLAYER';
         case 'mpv':
             return getExternalPlayerLabelKey('MPV', state);
@@ -196,6 +199,8 @@ function getPlayerName(target: PlaybackRecommendationTarget): string {
             return 'MPV';
         case 'vlc':
             return 'VLC';
+        case 'embedded-mpv':
+            return 'Embedded MPV';
     }
 }
 

@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "À actualiser",
         "EPG_STATUS_ERROR": "Échec",
         "VIDEO_PLAYER_LABEL": "Lecteur vidéo",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "Lecteur vidéo HTML5",
         "PLAYER_VIDEOJS": "Lecteur Video.js",
         "PLAYER_ARTPLAYER": "ArtPlayer",

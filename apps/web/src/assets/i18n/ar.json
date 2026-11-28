@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "يحتاج تحديث",
         "EPG_STATUS_ERROR": "فشل",
         "VIDEO_PLAYER_LABEL": "مشغل الفيديو",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "مشغل فيديو HTML5",
         "PLAYER_VIDEOJS": "مشغل Video.js",
         "PLAYER_ARTPLAYER": "ArtPlayer",

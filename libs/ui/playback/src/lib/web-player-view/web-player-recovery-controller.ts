@@ -43,6 +43,8 @@ export interface WebPlayerRecoveryControllerDeps {
     readonly playbackExternallyTransferable: Signal<boolean>;
     readonly alternativeSourceCount: () => number;
     readonly managedExternalPlayersAvailable: () => boolean;
+    readonly embeddedMpvAvailable?: () => boolean | undefined;
+    readonly tryAutoEmbeddedMpv?: (issue: PlaybackDiagnostic) => boolean;
     readonly tryAutoLiveFormat?: (issue: PlaybackDiagnostic) => boolean;
     readonly emitPlaybackFailed: (code: PlaybackDiagnosticCode) => void;
     readonly emitExternalFallbackRequested: (
@@ -95,6 +97,7 @@ export class WebPlayerRecoveryController {
             externalStates: this.deps.externalRecovery.states(),
             managedExternalPlayersAvailable:
                 this.deps.managedExternalPlayersAvailable(),
+            embeddedMpvAvailable: this.deps.embeddedMpvAvailable?.(),
             playbackExternallyTransferable:
                 this.deps.playbackExternallyTransferable(),
             isLive: this.deps.resolvedIsLive(),
@@ -215,6 +218,11 @@ export class WebPlayerRecoveryController {
             return;
         }
         if (!recoverySession.recordFailure(binding)) {
+            return;
+        }
+        if (this.deps.tryAutoEmbeddedMpv?.(issue)) {
+            // The switch re-binds the application; the failed binding is dead.
+            this.clearDiagnostic();
             return;
         }
         this.diagnosticOwnerToken.set(this.diagnosticIntentToken());

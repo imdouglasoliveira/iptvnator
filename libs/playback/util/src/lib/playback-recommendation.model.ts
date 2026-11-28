@@ -21,9 +21,14 @@ export type PlaybackRecommendationReason =
 
 export type PlaybackRecommendationPriority = 'primary' | 'secondary';
 
+export const EMBEDDED_MPV_TARGET = 'embedded-mpv';
+
+export type EmbeddedMpvTarget = typeof EMBEDDED_MPV_TARGET;
+
 export type PlaybackRecommendationTarget =
     | InlinePlaybackPlayer
-    | ExternalPlayerName;
+    | ExternalPlayerName
+    | EmbeddedMpvTarget;
 
 export const PlaybackSourceKind = {
     Hls: 'hls',
@@ -57,6 +62,11 @@ export type PlaybackTargetCapability =
     | {
           readonly kind: 'external';
           readonly target: ExternalPlayerName;
+          readonly available: boolean;
+      }
+    | {
+          readonly kind: 'embedded';
+          readonly target: EmbeddedMpvTarget;
           readonly available: boolean;
       };
 

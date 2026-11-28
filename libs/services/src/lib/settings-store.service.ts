@@ -3,6 +3,7 @@ import {
     epgSourceUrlsChanged,
     normalizeEpgSourceUrls,
 } from './epg-source-settings.service';
+import { appendAutoLearned } from './auto-player.util';
 import { resolveDefaultOnSettings } from './settings-opt-out.util';
 import { computed, DestroyRef, inject } from '@angular/core';
 import { EpgPreferencesService } from './epg-preferences.service';
@@ -75,6 +76,12 @@ export const SettingsStore = signalStore(
         ),
         resolvedEpgRefreshHours: computed(() =>
             normalizeEpgRefreshHours(store.epgRefreshHours?.())
+        ),
+        /** The saved player with Auto resolved to its starting engine. */
+        effectivePlayer: computed(() =>
+            store.player() === VideoPlayer.Auto
+                ? VideoPlayer.VideoJs
+                : store.player()
         ),
     })),
     withMethods((store, storage = inject(StorageMap)) => {
@@ -359,16 +366,25 @@ export const SettingsStore = signalStore(
             },
 
             getPlayer() {
-                return store.player();
+                return store.effectivePlayer();
             },
 
             isEmbeddedPlayer() {
+                const player = store.effectivePlayer();
                 return (
-                    store.player() === VideoPlayer.VideoJs ||
-                    store.player() === VideoPlayer.Html5Player ||
-                    store.player() === VideoPlayer.ArtPlayer ||
-                    store.player() === VideoPlayer.EmbeddedMpv
+                    player === VideoPlayer.VideoJs ||
+                    player === VideoPlayer.Html5Player ||
+                    player === VideoPlayer.ArtPlayer ||
+                    player === VideoPlayer.EmbeddedMpv
                 );
+            },
+
+            async learnAutoPlayerFormat(key: string) {
+                const current = store.playerAutoLearned?.() ?? [];
+                if (current[current.length - 1] === key) return;
+                await this.updateSettings({
+                    playerAutoLearned: appendAutoLearned(current, key),
+                });
             },
 
             async sanitizeEmbeddedMpvSelection() {

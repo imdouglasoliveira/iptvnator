@@ -95,10 +95,10 @@ describe('SettingsStore saved Embedded MPV selection', () => {
 
         const store = await start();
 
-        expect(store.player()).toBe(VideoPlayer.VideoJs);
+        expect(store.player()).toBe(VideoPlayer.Auto);
         expect(storage.set).toHaveBeenCalledWith(
             STORE_KEY.Settings,
-            expect.objectContaining({ player: VideoPlayer.VideoJs })
+            expect.objectContaining({ player: VideoPlayer.Auto })
         );
     });
 
@@ -126,8 +126,8 @@ describe('SettingsStore saved Embedded MPV selection', () => {
         // The login shell answered: mpv really is not installed.
         await jest.advanceTimersByTimeAsync(EMBEDDED_MPV_SUPPORT_RECHECK_MS);
 
-        expect(store.player()).toBe(VideoPlayer.VideoJs);
-        expect(persistedPlayers()).toEqual([VideoPlayer.VideoJs]);
+        expect(store.player()).toBe(VideoPlayer.Auto);
+        expect(persistedPlayers()).toEqual([VideoPlayer.Auto]);
     });
 
     it('follows an inconclusive answer and keeps the player once mpv is found', async () => {
@@ -186,8 +186,8 @@ describe('SettingsStore saved Embedded MPV selection', () => {
         try {
             const store = await start();
 
-            expect(store.player()).toBe(VideoPlayer.VideoJs);
-            expect(persistedPlayers()).toEqual([VideoPlayer.VideoJs]);
+            expect(store.player()).toBe(VideoPlayer.Auto);
+            expect(persistedPlayers()).toEqual([VideoPlayer.Auto]);
         } finally {
             warn.mockRestore();
         }

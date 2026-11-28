@@ -116,6 +116,7 @@
                                     ? dashPlayerOverride()
                                     : (playerSettings().player ?? null)
                             "
+                            [playlistId]="activePlaylistId() || null"
                             [volume]="volume()"
                             [timelineSegments]="catchupTimelineSegments()"
                             [recordingMetadata]="recordingMetadata()"

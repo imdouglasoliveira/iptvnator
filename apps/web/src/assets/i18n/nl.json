@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "Verouderd",
         "EPG_STATUS_ERROR": "Mislukt",
         "VIDEO_PLAYER_LABEL": "Videospeler",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "HTML5-videospeler",
         "PLAYER_VIDEOJS": "Video.js-speler",
         "PLAYER_ARTPLAYER": "ArtPlayer",

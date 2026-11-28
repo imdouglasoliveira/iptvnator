@@ -6,6 +6,7 @@ import {
     PlaybackRuntimeSupport,
 } from './diagnostics/playback-diagnostics.model';
 import {
+    EMBEDDED_MPV_TARGET,
     PlaybackEngineFamily,
     PlaybackRecommendationReason,
     PlaybackSourceKind,
@@ -72,7 +73,8 @@ export function recommendPlaybackRecovery(
             return false;
         }
         if (
-            isExternalTarget(candidate.target) &&
+            (isExternalTarget(candidate.target) ||
+                candidate.target === EMBEDDED_MPV_TARGET) &&
             !canTransferExternally(context)
         ) {
             return false;
@@ -122,6 +124,7 @@ function buildCandidates(
         case PlaybackDiagnosticCode.UnsupportedCodec:
         case PlaybackDiagnosticCode.UnsupportedContainer:
             return [
+                embeddedMpv(),
                 externalCodecSupport('mpv'),
                 externalCodecSupport('vlc'),
                 alternative(context),
@@ -133,6 +136,7 @@ function buildCandidates(
                     capabilityIndex,
                     PlaybackRecommendationReason.DifferentEngineFamily
                 ),
+                embeddedMpv(),
                 externalCodecSupport('mpv'),
                 externalCodecSupport('vlc'),
                 alternative(context),
@@ -238,6 +242,14 @@ function externalCodecSupport(
         target,
         PlaybackRecommendationReason.ExternalCodecOrContainerSupport
     );
+}
+
+function embeddedMpv(): PlaybackRecommendationCandidate {
+    return {
+        action: 'player',
+        target: EMBEDDED_MPV_TARGET,
+        reason: PlaybackRecommendationReason.ExternalCodecOrContainerSupport,
+    };
 }
 
 function external(

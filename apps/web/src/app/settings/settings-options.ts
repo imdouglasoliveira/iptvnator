@@ -132,6 +132,11 @@ export const SETTINGS_OS_PLAYER_OPTIONS: SettingsPlayerOption[] = [
     },
 ];
 
+export const SETTINGS_AUTO_PLAYER_OPTION: SettingsPlayerOption = {
+    id: VideoPlayer.Auto,
+    labelKey: 'SETTINGS.PLAYER_AUTO',
+};
+
 export const SETTINGS_EMBEDDED_PLAYER_OPTIONS: SettingsPlayerOption[] = [
     {
         id: VideoPlayer.Html5Player,
@@ -161,6 +166,7 @@ export function buildSettingsPlayerOptions({
     supportsManagedExternalPlayers,
 }: SettingsPlayerAvailability): SettingsPlayerOption[] {
     return [
+        SETTINGS_AUTO_PLAYER_OPTION,
         ...SETTINGS_EMBEDDED_PLAYER_OPTIONS,
         ...(supportsEmbeddedMpv
             ? [
