@@ -1,0 +1,16 @@
+{
+  "schema": "a8z-autorizacao-v1",
+  "plan_id": "PLAN-006-m3u-playback-freeze",
+  "autorizado_em": "2026-11-24T18:45:00.000Z",
+  "pedido_literal": "pode fazer implementação mesmo, usa o Sonnet e o Haiku, no modo medium, e aí você faz a revisão e o do que eles entregarem. E gera o build. | o item 2, você mesmo pode fazer automaticamente, e o item 3 é todas, quero tudo corrigido.",
+  "executor": "claude-subagentes",
+  "modelo": "sonnet + haiku, effort medium",
+  "ambiente": "local",
+  "worktree": true,
+  "worktree_path": "E:/Github/monorepo-others/worktrees/iptvnator/plan-006-<task>",
+  "tasks": "todas",
+  "inicio": "automatico",
+  "handoff_base": "54de0c2c6",
+  "nota_handoff": "pasta do plano fica local; handoff_base e o HEAD de chore/merge-pr-2216 (6 PRs upstream mesclados). Executores nao commitam; o orquestrador revisa e commita sem coautoria.",
+  "historico": []
+}

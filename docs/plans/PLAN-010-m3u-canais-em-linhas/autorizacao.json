@@ -1,0 +1,19 @@
+{
+  "schema": "a8z-autorizacao-v1",
+  "plan_id": "PLAN-010-m3u-canais-em-linhas",
+  "autorizado_em": "2026-11-27T01:00:16.502Z",
+  "pedido_literal": "usar o kit autonomo para executar todos os 4 planos sequenciais, sem gerar o build; usuario abre via git bash e deixa rodando; codex, antigravity, opencode go, Sonnet e Haiku medium/low; cota Anthropic max 5% da semana",
+  "executor": "claude",
+  "modelo": null,
+  "ambiente": "local",
+  "worktree": true,
+  "worktree_path": "E:/Github/monorepo-others/worktrees/iptvnator/plan-010",
+  "tasks": "todas",
+  "inicio": "usuario",
+  "handoff_base": null,
+  "revisao": {
+    "estado": "atual",
+    "docs_sha256": "d47bd71e0952fa1c8a4a903ad230df600c710d8902546d5f15d6fcc11d9b6433"
+  },
+  "historico": []
+}

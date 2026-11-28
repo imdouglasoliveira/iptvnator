@@ -1,0 +1,19 @@
+{
+  "schema": "a8z-autorizacao-v1",
+  "plan_id": "PLAN-008-m3u-favoritos-por-tipo",
+  "autorizado_em": "2026-11-27T01:00:16.380Z",
+  "pedido_literal": "usar o kit autonomo para executar todos os 4 planos sequenciais, sem gerar o build; usuario abre via git bash e deixa rodando; codex, antigravity, opencode go, Sonnet e Haiku medium/low; cota Anthropic max 5% da semana",
+  "executor": "claude",
+  "modelo": null,
+  "ambiente": "local",
+  "worktree": true,
+  "worktree_path": "E:/Github/monorepo-others/worktrees/iptvnator/plan-008",
+  "tasks": "todas",
+  "inicio": "usuario",
+  "handoff_base": null,
+  "revisao": {
+    "estado": "atual",
+    "docs_sha256": "db7caa5b484b70a98fc0b4d8963653a81cd5bca73ab211d2d585c4915dce9d0b"
+  },
+  "historico": []
+}

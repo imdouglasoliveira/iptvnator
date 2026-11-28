@@ -1,0 +1,220 @@
+{
+  "total_itens": 380373,
+  "metodo": {
+    "repeticoes": 3,
+    "processos_isolados": true,
+    "aquecimento": false,
+    "tempo": "Somente chamada síncrona; exclui leitura, bundle, import e GC forçado. Séries recebe somente byKind.episode.",
+    "heap": "Pico observado: máximo heapUsed antes/depois e tamanho de objetos antes/depois de GC V8 durante a chamada; limite inferior, não pico contínuo exato.",
+    "RSS": "High-water mark do processo isolado (resourceUsage.maxRSS), inclui inicialização, importação, JSON e preparação; não é pico exclusivo da fase.",
+    "RSS_fase": "Máximo antes/depois e amostras a cada ~1 ms em worker independente durante a fase; limite inferior observado, inclui custo do sampler.",
+    "referencia": "Segmentos do pathname; ausente, inválida e múltipla não entram nos erros. Radio difere de live na matriz estrita.",
+    "percentis": "Mediana com média dos centrais; p90 nearest-rank. Episódios por série excluem alternativas folded.",
+    "grupos": "Título exato; vazio/ausente compartilha um grupo, conforme índice do PR."
+  },
+  "desempenho": {
+    "classification": {
+      "rodadas": [
+        {
+          "ms": 152.975,
+          "heapUsed_pico_observado_bytes": 420650512,
+          "RSS_pico_observado_fase_bytes": 565035008,
+          "RSS_pico_processo_bytes": 800133120,
+          "heapUsed_inicio_bytes": 350322528
+        },
+        {
+          "ms": 153.054,
+          "heapUsed_pico_observado_bytes": 420650584,
+          "RSS_pico_observado_fase_bytes": 565129216,
+          "RSS_pico_processo_bytes": 799744000,
+          "heapUsed_inicio_bytes": 350322600
+        },
+        {
+          "ms": 189.977,
+          "heapUsed_pico_observado_bytes": 420653648,
+          "RSS_pico_observado_fase_bytes": 565145600,
+          "RSS_pico_processo_bytes": 800370688,
+          "heapUsed_inicio_bytes": 350322528
+        }
+      ],
+      "mediana": {
+        "ms": 153.054,
+        "heapUsed_pico_observado_bytes": 420650584,
+        "RSS_pico_observado_fase_bytes": 565129216,
+        "RSS_pico_processo_bytes": 800133120,
+        "heapUsed_inicio_bytes": 350322528
+      }
+    },
+    "index": {
+      "rodadas": [
+        {
+          "ms": 174.802,
+          "heapUsed_pico_observado_bytes": 423540936,
+          "RSS_pico_observado_fase_bytes": 574976000,
+          "RSS_pico_processo_bytes": 800063488,
+          "heapUsed_inicio_bytes": 350322592
+        },
+        {
+          "ms": 172.438,
+          "heapUsed_pico_observado_bytes": 423540888,
+          "RSS_pico_observado_fase_bytes": 574308352,
+          "RSS_pico_processo_bytes": 800235520,
+          "heapUsed_inicio_bytes": 350322480
+        },
+        {
+          "ms": 177.709,
+          "heapUsed_pico_observado_bytes": 423540936,
+          "RSS_pico_observado_fase_bytes": 575725568,
+          "RSS_pico_processo_bytes": 800460800,
+          "heapUsed_inicio_bytes": 350322592
+        }
+      ],
+      "mediana": {
+        "ms": 174.802,
+        "heapUsed_pico_observado_bytes": 423540936,
+        "RSS_pico_observado_fase_bytes": 574976000,
+        "RSS_pico_processo_bytes": 800235520,
+        "heapUsed_inicio_bytes": 350322592
+      }
+    },
+    "series": {
+      "rodadas": [
+        {
+          "ms": 633.407,
+          "heapUsed_pico_observado_bytes": 514151304,
+          "RSS_pico_observado_fase_bytes": 673681408,
+          "RSS_pico_processo_bytes": 849580032,
+          "heapUsed_inicio_bytes": 353567512
+        },
+        {
+          "ms": 637.714,
+          "heapUsed_pico_observado_bytes": 518378304,
+          "RSS_pico_observado_fase_bytes": 679358464,
+          "RSS_pico_processo_bytes": 849764352,
+          "heapUsed_inicio_bytes": 353567352
+        },
+        {
+          "ms": 621.192,
+          "heapUsed_pico_observado_bytes": 515881792,
+          "RSS_pico_observado_fase_bytes": 676032512,
+          "RSS_pico_processo_bytes": 850206720,
+          "heapUsed_inicio_bytes": 353574976
+        }
+      ],
+      "mediana": {
+        "ms": 633.407,
+        "heapUsed_pico_observado_bytes": 515881792,
+        "RSS_pico_observado_fase_bytes": 676032512,
+        "RSS_pico_processo_bytes": 849764352,
+        "heapUsed_inicio_bytes": 353567512
+      }
+    }
+  },
+  "classes": {
+    "live": 1813,
+    "movie": 47984,
+    "episode": 330576,
+    "radio": 0
+  },
+  "listas_app": {
+    "live_incluindo_radio": 1813,
+    "movies": 47984,
+    "episodes_para_series": 330576
+  },
+  "matriz_verdade_x_classe": {
+    "live": {
+      "live": 0,
+      "movie": 0,
+      "episode": 0,
+      "radio": 0
+    },
+    "movie": {
+      "live": 0,
+      "movie": 47984,
+      "episode": 5,
+      "radio": 0
+    },
+    "series": {
+      "live": 0,
+      "movie": 0,
+      "episode": 330571,
+      "radio": 0
+    },
+    "ausente": {
+      "live": 1813,
+      "movie": 0,
+      "episode": 0,
+      "radio": 0
+    },
+    "multipla": {
+      "live": 0,
+      "movie": 0,
+      "episode": 0,
+      "radio": 0
+    },
+    "invalida": {
+      "live": 0,
+      "movie": 0,
+      "episode": 0,
+      "radio": 0
+    }
+  },
+  "comparacao": {
+    "avaliados": 378560,
+    "divergencias": 5,
+    "sem_referencia_univoca": 1813
+  },
+  "top10_padroes_divergentes": [
+    {
+      "verdade": "movie",
+      "classe": "episode",
+      "ano_parenteses": false,
+      "SxxExx": true,
+      "NxNN": false,
+      "extensao": ".mp4",
+      "tvg_id": false,
+      "catchup": false,
+      "arquivo_broadcast": false,
+      "radio": false,
+      "contagem": 3
+    },
+    {
+      "verdade": "movie",
+      "classe": "episode",
+      "ano_parenteses": false,
+      "SxxExx": false,
+      "NxNN": true,
+      "extensao": ".mp4",
+      "tvg_id": false,
+      "catchup": false,
+      "arquivo_broadcast": false,
+      "radio": false,
+      "contagem": 2
+    }
+  ],
+  "series": {
+    "quantidade": 10118,
+    "episodios_listados": 300714,
+    "episodios_por_serie": {
+      "min": 1,
+      "mediana": 12,
+      "p90": 72,
+      "max": 1877
+    },
+    "linhas_episode_fora": 0,
+    "linhas_caminho_series_fora": 0,
+    "series_um_episodio": 338,
+    "linhas_folded": 29862,
+    "conservacao_linhas": true
+  },
+  "grupos": {
+    "distintos_por_classe": {
+      "live": 66,
+      "movie": 31,
+      "episode": 28,
+      "radio": 0
+    },
+    "total_distintos": 120,
+    "misturam_classes": 5
+  }
+}

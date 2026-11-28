@@ -1,0 +1,19 @@
+{
+  "schema": "a8z-autorizacao-v1",
+  "plan_id": "PLAN-011-m3u-experiencia-uso",
+  "autorizado_em": "2026-11-28T18:23:35.347Z",
+  "pedido_literal": "Revise o plano e depois inicie a execucao autonoma dele. Pode executar usando o Sonnet e o Haiku, com o effort de acordo com a necessidade da tarefa; tentar manter medium e low",
+  "executor": "claude",
+  "modelo": "sonnet/haiku medium-low",
+  "ambiente": "local",
+  "worktree": true,
+  "worktree_path": "E:/Github/monorepo-others/worktrees/iptvnator/plan-011",
+  "tasks": "todas",
+  "inicio": "automatico",
+  "handoff_base": null,
+  "revisao": {
+    "estado": "atual",
+    "docs_sha256": "306057923c844a5346c776686d3b39ac5e7bc21ffd00480b55b19e9ebce1cf4f"
+  },
+  "historico": []
+}
