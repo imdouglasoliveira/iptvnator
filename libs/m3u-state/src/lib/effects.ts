@@ -248,7 +248,11 @@ export class PlaylistEffects {
                             channel.url,
                             activePlaylist
                         );
-                        if (!payload) {
+                        // Without the detail page nothing else could start it.
+                        const deferred =
+                            action.deferPlayback &&
+                            settings?.m3uVodDetails !== false;
+                        if (!payload || deferred) {
                             return;
                         }
 

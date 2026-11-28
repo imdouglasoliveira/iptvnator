@@ -53,13 +53,10 @@ export function m3uCatalogSectionOf(
 /**
  * The action that opens a row handed over through navigation state.
  *
- * A live channel is only selected: it has a row in the list the handoff
- * lands on, and "open stream on double click" users start it from there.
- * A film or episode has no such row while the split is in effect — the All
- * and Groups views render live channels only — so for an external player
- * nothing on screen could start it (the detail shell offers Play for inline
- * players alone). Those rows carry the playback request with them. The
- * Favorites and Recent views list every stored row, so they keep selecting.
+ * A film opens its detail and never plays by itself: the detail's Watch
+ * button starts it, inline or external, so the action defers any external
+ * launch. An episode has no list row while the split is in effect, so it
+ * carries the playback request. A live channel is only selected.
  */
 export function handoffAction(
     channel: Channel,
@@ -67,10 +64,15 @@ export function handoffAction(
     catalog: { splitsCatalog(): boolean }
 ) {
     const kind = classifyM3uEntry(channel);
+    const splits = catalog.splitsCatalog();
+    if (splits && kind === 'movie') {
+        return ChannelActions.setActiveChannel({
+            channel,
+            deferPlayback: true,
+        });
+    }
     const hasNoListRow =
-        !isM3uCollectionView(view) &&
-        catalog.splitsCatalog() &&
-        (kind === 'movie' || kind === 'episode');
+        !isM3uCollectionView(view) && splits && kind === 'episode';
     return ChannelActions.setActiveChannel(
         hasNoListRow ? { channel, startPlayback: true } : { channel }
     );

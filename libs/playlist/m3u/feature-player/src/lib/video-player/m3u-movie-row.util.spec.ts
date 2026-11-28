@@ -83,13 +83,16 @@ describe('handoffAction', () => {
     const film = row('http://h.example/movie/u/p/7.mkv', 'Sandline (2019)');
     const live = row('http://h.example/live/u/p/1.m3u8', 'KANAL ORNEK 1');
 
-    it('requests playback for a film or episode the live list does not show', () => {
+    it('opens a film the live list does not show for its detail, without playing', () => {
         expect(handoffAction(film, 'all', split)).toEqual(
             ChannelActions.setActiveChannel({
                 channel: film,
-                startPlayback: true,
+                deferPlayback: true,
             })
         );
+    });
+
+    it('requests playback for an episode the live list does not show', () => {
         expect(handoffAction(SERIAL, 'all', split).startPlayback).toBe(true);
     });
 
@@ -98,7 +101,10 @@ describe('handoffAction', () => {
             ChannelActions.setActiveChannel({ channel });
         expect(handoffAction(live, 'all', split)).toEqual(select(live));
         expect(handoffAction(film, 'all', unsplit)).toEqual(select(film));
-        expect(handoffAction(film, 'recent', split)).toEqual(select(film));
+    });
+
+    it('still defers a film the Recent view lists', () => {
+        expect(handoffAction(film, 'recent', split).deferPlayback).toBe(true);
     });
 });
 
