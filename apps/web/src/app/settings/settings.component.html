@@ -84,7 +84,10 @@
                             [streamFormatEnum]="streamFormatEnum"
                             [isDesktop]="isDesktop"
                             [supportsManagedExternalPlayers]="
-                                supportsManagedExternalPlayers
+                                externalPlayers.offered()
+                            "
+                            [supportsExternalPlayerBridge]="
+                                externalPlayers.bridge
                             "
                             [supportsExternalPlayerPathSettings]="
                                 supportsExternalPlayerPathSettings

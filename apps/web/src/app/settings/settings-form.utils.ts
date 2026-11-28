@@ -74,6 +74,7 @@ export function createSettingsForm(
 ) {
     const form = formBuilder.group({
         player: [VideoPlayer.Auto],
+        externalPlayersEnabled: false,
         webPlayerSharedControls: true,
         playerAmbientMode: false,
         detailTrailerBackdrop: false,
@@ -264,6 +265,12 @@ export function reconcileEpgFormArray(
     return formArray.getRawValue();
 }
 
+/** An external player cannot stay saved while the external players switch is off. */
+function resolveSavedPlayer(player: VideoPlayer | null | undefined, externalEnabled: boolean): VideoPlayer {
+    const isExternal = player === VideoPlayer.VLC || player === VideoPlayer.MPV;
+    return !player || (isExternal && !externalEnabled) ? VideoPlayer.Auto : player;
+}
+
 export function createSettingsFromFormValue(
     settingsForm: SettingsForm,
     currentSettings: Settings
@@ -274,7 +281,11 @@ export function createSettingsFromFormValue(
         : (currentSettings.epgUrl ?? []);
 
     return {
-        player: value.player ?? VideoPlayer.Auto,
+        externalPlayersEnabled: value.externalPlayersEnabled === true,
+        player: resolveSavedPlayer(
+            value.player,
+            value.externalPlayersEnabled === true
+        ),
         webPlayerSharedControls: value.webPlayerSharedControls ?? true,
         playerAmbientMode: value.playerAmbientMode ?? false,
         detailTrailerBackdrop: value.detailTrailerBackdrop ?? false,

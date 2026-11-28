@@ -20,6 +20,30 @@ describe('settings form utils — strip country prefix', () => {
         ).toBe(false);
     });
 
+    it('defaults external players to off and keeps an explicit opt-in', () => {
+        const form = createSettingsForm(new FormBuilder(), true);
+        expect(form.get('externalPlayersEnabled')?.value).toBe(false);
+        expect(
+            createSettingsFromFormValue(form, {} as Settings)
+                .externalPlayersEnabled
+        ).toBe(false);
+        form.patchValue({
+            externalPlayersEnabled: true,
+            player: VideoPlayer.VLC,
+        });
+        const on = createSettingsFromFormValue(form, {} as Settings);
+        expect(on.externalPlayersEnabled).toBe(true);
+        expect(on.player).toBe(VideoPlayer.VLC);
+    });
+
+    it('never saves VLC or MPV while external players are off', () => {
+        const form = createSettingsForm(new FormBuilder(), true);
+        form.patchValue({ player: VideoPlayer.MPV });
+        expect(
+            createSettingsFromFormValue(form, {} as Settings).player
+        ).toBe(VideoPlayer.Auto);
+    });
+
     it('defaults the light mode to auto and keeps an explicit choice', () => {
         const form = createSettingsForm(new FormBuilder(), true);
         expect(form.get('lowEndMode')?.value).toBe('auto');

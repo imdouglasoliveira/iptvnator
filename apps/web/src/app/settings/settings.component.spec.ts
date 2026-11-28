@@ -421,7 +421,7 @@ describe('SettingsComponent', () => {
             partialBridgeFixture.detectChanges();
 
             expect(partialBridgeComponent.isDesktop).toBe(true);
-            expect(partialBridgeComponent.supportsManagedExternalPlayers).toBe(
+            expect(partialBridgeComponent.externalPlayers.bridge).toBe(
                 false
             );
             expect(
@@ -514,9 +514,19 @@ describe('SettingsComponent', () => {
                 launchOnlyBridgeFixture.componentInstance;
             stubSettingsSideEffects(launchOnlyBridgeComponent);
             launchOnlyBridgeFixture.detectChanges();
+            const offers = (id: VideoPlayer) =>
+                launchOnlyBridgeComponent
+                    .players()
+                    .some((player) => player.id === id);
+
+            expect(offers(VideoPlayer.MPV)).toBe(false);
+            expect(offers(VideoPlayer.VLC)).toBe(false);
+            launchOnlyBridgeComponent.settingsForm
+                .get('externalPlayersEnabled')
+                ?.setValue(true);
 
             expect(
-                launchOnlyBridgeComponent.supportsManagedExternalPlayers
+                launchOnlyBridgeComponent.externalPlayers.bridge
             ).toBe(true);
             expect(
                 launchOnlyBridgeComponent.supportsExternalPlayerPathSettings

@@ -22,6 +22,15 @@ export const PLAYBACK_SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] =
             ],
         },
         {
+            id: 'external-players',
+            section: 'playback',
+            labelKey: 'SETTINGS.EXTERNAL_PLAYERS',
+            descriptionKey: 'SETTINGS.EXTERNAL_PLAYERS_DESCRIPTION',
+            keywords: [...MPV, ...VLC, 'window'],
+            requires: ['external-player-bridge'],
+            fallbackId: 'video-player',
+        },
+        {
             id: 'web-player-shared-controls',
             section: 'playback',
             labelKey: 'SETTINGS.WEB_PLAYER_SHARED_CONTROLS',

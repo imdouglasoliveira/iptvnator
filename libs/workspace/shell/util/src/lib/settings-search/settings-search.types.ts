@@ -15,6 +15,8 @@ export type SettingsSearchRequirement =
     | 'm3u-priority-open'
     | 'portal-connectivity-guard'
     | 'managed-external-players'
+    /** The desktop can launch VLC and MPV, so the opt-in switch exists. */
+    | 'external-player-bridge'
     | 'external-player-paths'
     | 'vod-multi-source'
     /** Probed lazily; false until `ensureEmbeddedMpvSupportLoaded` resolves. */

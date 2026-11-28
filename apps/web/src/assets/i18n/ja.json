@@ -832,6 +832,8 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "再生中のストリームが切断されると、埋め込みプレーヤーは間隔を延ばしながら最大 6 回まで再読み込みを試み、その後あきらめます。一度も開始しなかったストリームには、引き続き手動の再試行が必要です。",
         "VOD_AUTO_FAILOVER": "再生エラー時にソースを自動切り替え",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "映画の再生に失敗したとき、同じ作品が別のプレイリストにもある場合は自動的にそちらへ切り替え、再生位置を引き継ぎます。標準では無効です。別のソースでは吹き替えが異なる場合があるため、切り替え時は必ず通知されます。",
+        "EXTERNAL_PLAYERS": "External players",
+        "EXTERNAL_PLAYERS_DESCRIPTION": "Show VLC and MPV, which open in a separate window, in the player selector, the open-in menus and playback recovery. Off by default.",
         "M3U_CATALOG_TABS": "映画とシリーズのセクション",
         "M3U_CATALOG_TABS_DESCRIPTION": "映画やエピソードを含むプレイリストで、すべての項目をライブチャンネルとして表示する代わりに、映画とシリーズのセクションを分けて表示します。",
         "NAV_PARENTAL": "ペアレンタルロック",

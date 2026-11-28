@@ -1,4 +1,5 @@
 import { isSettingsSaveShortcut } from './settings-save-shortcut';
+import { externalPlayersOf } from './settings-external-players';
 import { Store } from '@ngrx/store';
 import {
     PlaylistActions,
@@ -191,8 +192,7 @@ export class SettingsComponent
     readonly isPwa = this.runtime.isPwa;
     readonly supportsDesktopFileSave = this.runtime.supportsDesktopFileSave;
     readonly supportsEpg = this.form.supportsEpg;
-    readonly supportsManagedExternalPlayers =
-        this.runtime.supportsManagedExternalPlayers;
+    readonly externalPlayers = externalPlayersOf(this.form.form, this.runtime);
     readonly supportsExternalPlayerPathSettings =
         this.runtime.supportsExternalPlayerPathSettings;
     readonly supportsVodMultiSource = this.vodSourceDiscovery.isAvailable;
@@ -214,7 +214,7 @@ export class SettingsComponent
     readonly players = computed(() =>
         buildSettingsPlayerOptions({
             supportsEmbeddedMpv: this.embeddedMpv.supported(),
-            supportsManagedExternalPlayers: this.supportsManagedExternalPlayers,
+            supportsManagedExternalPlayers: this.externalPlayers.offered(),
         })
     );
 

@@ -34,7 +34,7 @@ export class LowEndModeService {
         );
     }
 
-    /** Applies the body class and runs the one-time VLC default, after settings load. */
+    /** Applies the body class and runs the one-time player migration, after settings load. */
     async start(): Promise<void> {
         if (this.started) {
             return;
@@ -50,26 +50,20 @@ export class LowEndModeService {
             { injector: this.injector }
         );
         await this.settings.loadSettings();
-        await this.migratePlayerToVlc();
+        await this.migratePlayerMode();
     }
 
-    private async migratePlayerToVlc(): Promise<void> {
-        if (
-            !this.effective() ||
-            this.settings.lowEndPlayerMigrated?.() === true
-        ) {
+    // Replaces the retired light-mode VLC default; runs once, in any runtime.
+    private async migratePlayerMode(): Promise<void> {
+        if (this.settings.playerModeMigratedV1?.() === true) {
             return;
         }
-        if (!(await this.runtime.isVlcInstalled())) {
-            return;
-        }
-        // The user may have changed mode or player while the probe ran.
-        if (!this.effective() || this.settings.lowEndPlayerMigrated?.() === true) {
-            return;
-        }
+        const player = this.settings.player();
+        const external = player === VideoPlayer.VLC || player === VideoPlayer.MPV;
+        const keep = this.settings.externalPlayersEnabled?.() === true;
         await this.settings.updateSettings({
-            player: VideoPlayer.VLC,
-            lowEndPlayerMigrated: true,
+            ...(external && !keep ? { player: VideoPlayer.Auto } : {}),
+            playerModeMigratedV1: true,
         });
     }
 }

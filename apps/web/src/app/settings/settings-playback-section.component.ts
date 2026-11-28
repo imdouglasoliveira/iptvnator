@@ -72,6 +72,8 @@ export class SettingsPlaybackSectionComponent {
     /** Frame-copy engine is what the current app run actually uses */
     readonly frameCopyActive = input(false);
     readonly supportsManagedExternalPlayers = input(false);
+    /** The desktop can launch VLC and MPV, so the opt-in switch is worth showing. */
+    readonly supportsExternalPlayerBridge = input(false);
     readonly supportsExternalPlayerPathSettings = input(false);
     /**
      * Cross-playlist movie matching is Electron-only, so the auto-failover
