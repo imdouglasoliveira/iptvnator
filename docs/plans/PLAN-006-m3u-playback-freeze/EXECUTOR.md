@@ -1,5 +1,7 @@
 # EXECUTOR do PLAN-006 (subagentes Sonnet/Haiku)
 
+handoff_base: 54de0c2c6
+
 Voce implementa UMA task do PLAN-006 na worktree indicada no seu prompt. Leia antes:
 - `E:/Github/monorepo-others/packages/iptvnator/docs/plans/PLAN-006-m3u-playback-freeze/plan.md` (decisoes D-01..D-06 e a tabela de tasks).
 - `E:/Github/monorepo-others/packages/iptvnator/docs/plans/PLAN-006-m3u-playback-freeze/discovery/desenho-codex.md` (desenho tecnico por correcao C-1..C-5, com arquivo:linha).
