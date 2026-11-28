@@ -4,6 +4,7 @@ import {
     NotificationService,
     RuntimeCapabilitiesService,
 } from '@iptvnator/services';
+import { redactSensitiveData } from '@iptvnator/shared/logging';
 import type {
     M3uCatalogFavoriteInput,
     M3uCatalogFavoriteType,
@@ -63,7 +64,18 @@ export class M3uCatalogFavoriteToggleService {
                 ...request,
                 favorite: !previous,
             });
-        } catch {
+        } catch (error) {
+            console.error(
+                JSON.stringify(
+                    redactSensitiveData({
+                        event: 'm3u-catalog-favorite-toggle-failed',
+                        error:
+                            error instanceof Error
+                                ? error.message
+                                : String(error),
+                    })
+                )
+            );
             this.active.set(previous);
             this.injector.get(NotificationService).error('PORTALS.FAVORITE_SAVE_FAILED');
         } finally {

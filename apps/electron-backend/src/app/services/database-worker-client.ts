@@ -16,6 +16,7 @@ import {
     summarizeForTrace,
     trace,
 } from './debug-trace';
+import { journalWorker } from './error-journal-main';
 import { PERFORMANCE_COUNTER } from './performance-counters';
 import {
     DB_WORKER_SQL_STATEMENTS_MESSAGE_TYPE,
@@ -186,6 +187,7 @@ export class DatabaseWorkerClient {
      */
     async shutdown(): Promise<void> {
         const currentWorker = this.worker;
+        journalWorker(currentWorker, 'db-worker');
         this.detachWorker(new Error('Database worker shut down'));
 
         await currentWorker?.terminate();

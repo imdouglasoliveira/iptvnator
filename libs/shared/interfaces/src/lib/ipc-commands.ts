@@ -176,3 +176,6 @@ export const SOURCE_SYNC_FORGET = 'SOURCE_SYNC:FORGET';
 export const SOURCE_SYNC_REQUEST = 'SOURCE_SYNC:REQUEST';
 export const SOURCE_SYNC_LOCAL_SOURCES = 'DB_GET_STANDALONE_SOURCES';
 export const SOURCE_SYNC_RESUME = 'SOURCE_SYNC:RESUME';
+
+// Error journal (renderer to main, fire and forget)
+export const ERROR_JOURNAL_WRITE = 'ERROR_JOURNAL:WRITE';

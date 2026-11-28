@@ -5,6 +5,7 @@
 
 import { app, dialog, ipcMain, WebContents } from 'electron';
 import { redactSensitiveData } from '@iptvnator/shared/logging';
+import { journalWorker } from '../services/error-journal-main';
 import { writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'url';
 import { Worker } from 'worker_threads';
@@ -70,11 +71,13 @@ function resolvePlaylistRefreshWorker(): Worker {
         appPath: app.getAppPath(),
     });
 
-    return new Worker(pathToFileURL(bootstrap.workerPath), {
+    const worker = new Worker(pathToFileURL(bootstrap.workerPath), {
         workerData: {
             nativeModuleSearchPaths: bootstrap.nativeModuleSearchPaths,
         },
     });
+    journalWorker(worker, 'main', 'playlist-refresh-worker');
+    return worker;
 }
 
 function emitPlaylistRefreshEvent(

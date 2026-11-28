@@ -14,6 +14,7 @@ import type {
 } from '@iptvnator/shared/interfaces';
 import { createAppMenuListener } from './app-menu-listener';
 import { preloadPlatform } from './preload-platform';
+import { preloadErrorJournal } from './preload-error-journal';
 import { preloadPlaylistReads } from './preload-playlist-reads';
 import type {
     ElectronBridgeFavoriteReorderUpdate,
@@ -917,6 +918,7 @@ const electronApi: ElectronBridgeApi = {
     dbUpsertAppPlaylists: (playlists: Playlist[]) =>
         ipcRenderer.invoke('DB_UPSERT_APP_PLAYLISTS', playlists),
     ...preloadPlaylistReads,
+    ...preloadErrorJournal,
     dbUpdatePlaylist: (
         playlistId: string,
         updates: Partial<Playlist> | ElectronBridgePlaylistInput
