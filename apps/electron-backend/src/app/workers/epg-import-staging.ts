@@ -1,4 +1,5 @@
 import type BetterSqlite3 from 'better-sqlite3';
+import type { EpgChannelFilter } from './epg-channel-filter';
 import type { ParsedChannel, ParsedProgram } from './epg-streaming-parser';
 
 type StagingTable = 'epg_import_channels' | 'epg_import_programmes';
@@ -7,6 +8,7 @@ type StagedRow = { sequence: number; payload: string };
 /** Keeps streamed batches off the live guide until the entire XML is valid. */
 export class EpgImportStaging {
     private committed = false;
+    private readonly keptChannelIds = new Set<string>();
     private readonly stageChannels: (rows: ParsedChannel[]) => void;
     private readonly stageProgrammes: (rows: ParsedProgram[]) => void;
 
@@ -16,7 +18,8 @@ export class EpgImportStaging {
             rows: ParsedChannel[],
             clear: boolean
         ) => void,
-        private readonly applyProgrammes: (rows: ParsedProgram[]) => void
+        private readonly applyProgrammes: (rows: ParsedProgram[]) => void,
+        private readonly filter: EpgChannelFilter | null = null
     ) {
         // Connection-private, file-backed tables keep JS memory bounded and
         // hold no live-database write lock while the source is downloading.
@@ -36,12 +39,20 @@ export class EpgImportStaging {
 
     insertChannels(rows: ParsedChannel[]): void {
         this.assertPending();
-        this.stageChannels(rows);
+        const kept = this.filter
+            ? rows.filter((row) => this.filter?.keep(row))
+            : rows;
+        for (const row of kept) this.keptChannelIds.add(row.id);
+        this.stageChannels(kept);
     }
 
     insertPrograms(rows: ParsedProgram[]): void {
         this.assertPending();
-        this.stageProgrammes(rows);
+        this.stageProgrammes(
+            this.filter
+                ? rows.filter((row) => this.keptChannelIds.has(row.channel))
+                : rows
+        );
     }
 
     commit(): void {

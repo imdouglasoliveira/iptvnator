@@ -16,6 +16,11 @@ export interface EpgChannelCandidateIndex {
     readonly byLowerDisplayName: ReadonlyMap<string, EpgChannelMetadata>;
 }
 
+/** The one case-folding rule of EPG matching, shared with the import filter. */
+export function foldEpgKey(value: string): string {
+    return value.toLowerCase();
+}
+
 export function indexEpgChannelCandidates(
     candidates: readonly EpgChannelMetadata[]
 ): EpgChannelCandidateIndex {
@@ -27,9 +32,9 @@ export function indexEpgChannelCandidates(
     for (const candidate of candidates) {
         const { id, displayName } = candidate;
         keepFirst(byId, id, candidate);
-        keepFirst(byLowerId, id.toLowerCase(), candidate);
+        keepFirst(byLowerId, foldEpgKey(id), candidate);
         keepFirst(byDisplayName, displayName, candidate);
-        keepFirst(byLowerDisplayName, displayName.toLowerCase(), candidate);
+        keepFirst(byLowerDisplayName, foldEpgKey(displayName), candidate);
     }
 
     return { byId, byLowerId, byDisplayName, byLowerDisplayName };
@@ -44,7 +49,7 @@ export function resolveEpgChannelCandidate(
     index: EpgChannelCandidateIndex,
     channelId: string
 ): EpgChannelMetadata | null {
-    const lowerChannelId = channelId.toLowerCase();
+    const lowerChannelId = foldEpgKey(channelId);
     return (
         index.byId.get(channelId) ??
         index.byLowerId.get(lowerChannelId) ??

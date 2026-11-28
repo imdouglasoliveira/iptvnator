@@ -4,6 +4,7 @@ import {
     ELECTRON_BRIDGE_SECURITY_ERROR_CODES,
     ElectronBridgeSecurityErrorCode,
     ElectronBridgeTrustOptions,
+    EpgRefreshOptions,
 } from '@iptvnator/shared/interfaces';
 import { parentPort, workerData } from 'worker_threads';
 import type { Readable } from 'node:stream';
@@ -61,7 +62,7 @@ interface WorkerMessage {
     type: 'FETCH_EPG' | 'FORCE_FETCH' | 'CLEAR_EPG' | 'CLEAR_EPG_SOURCE';
     url?: string;
     sourceUrl?: string;
-    options?: ElectronBridgeTrustOptions;
+    options?: ElectronBridgeTrustOptions & EpgRefreshOptions;
 }
 
 interface WorkerResponse {
@@ -96,7 +97,7 @@ const PROGRAM_BATCH_SIZE = 1000;
  */
 async function fetchAndParseEpgStreaming(
     url: string,
-    options: ElectronBridgeTrustOptions = {}
+    options: ElectronBridgeTrustOptions & EpgRefreshOptions = {}
 ): Promise<void> {
     epgLogger.log(loggerLabel, 'Fetching EPG source');
 
@@ -108,7 +109,12 @@ async function fetchAndParseEpgStreaming(
 
     try {
         decodedStream = await openEpgSourceStream(url, options);
-        const staged = epgDb.createImport(url);
+        const staged = epgDb.createImport(
+            url,
+            options.epgOnlyPlaylistChannels === false
+                ? null
+                : epgDb.loadChannelFilter()
+        );
 
         const parser = new StreamingEpgParser(
             (channels) => staged.insertChannels(channels),

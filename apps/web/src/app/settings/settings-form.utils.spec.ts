@@ -357,6 +357,25 @@ describe('settings form utils — EPG display without XMLTV sources', () => {
         expect(form.invalid).toBe(true);
     });
 
+    it('defaults the playlist-only guide filter on and saves an explicit opt-out', () => {
+        const form = createSettingsForm(formBuilder, true);
+        expect(form.get('epgOnlyPlaylistChannels')?.value).toBe(true);
+        expect(
+            createSettingsFromFormValue(form, {} as Settings)
+                .epgOnlyPlaylistChannels
+        ).toBe(true);
+        form.patchValue({ epgOnlyPlaylistChannels: false });
+        expect(
+            createSettingsFromFormValue(form, {} as Settings)
+                .epgOnlyPlaylistChannels
+        ).toBe(false);
+        expect(
+            createSettingsForm(formBuilder, false, true).get(
+                'epgOnlyPlaylistChannels'
+            )
+        ).toBeNull();
+    });
+
     it('keeps every EPG control where XMLTV sources exist (desktop)', () => {
         const form = createSettingsForm(formBuilder, true);
 

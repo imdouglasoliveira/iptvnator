@@ -79,6 +79,7 @@ export const DEFAULT_SETTINGS = {
     epgViewMode: 'timeline',
     epgOffsetMinutes: 0,
     epgRefreshHours: EPG_REFRESH_HOURS_DEFAULT,
+    epgOnlyPlaylistChannels: true,
     dashboardRails: DEFAULT_DASHBOARD_RAILS_SETTINGS,
     preferUploadedEpgOverXtream: false,
     trustedPrivateNetworkEpgUrls: [],

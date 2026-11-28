@@ -663,6 +663,8 @@
         "EPG_REFRESH_HOURS_HINT": "A source is imported again only after this many hours. A failed import waits 6 hours. Refresh forces it at any time.",
         "EPG_REFRESH_HOURS_UNIT": "h",
         "EPG_REFRESH_HOURS_ERROR": "Enter a whole number of hours between 6 and 720.",
+        "EPG_ONLY_PLAYLIST_CHANNELS_TITLE": "Import only channels in my lists",
+        "EPG_ONLY_PLAYLIST_CHANNELS_HINT": "The guide keeps only channels found in your lists or mapped by hand, which keeps the database small. Turn it off to import every channel of the source; the next import applies the change.",
         "EPG_VIEW_MODE_DESCRIPTION": "プレーヤー下部の番組表の表示方法を選択します。横方向のタイムライン形式か、縦方向の1日分のリスト形式かを選べます。",
         "EPG_VIEW_MODE_TIMELINE": "タイムライン",
         "EPG_VIEW_MODE_LIST": "リスト",

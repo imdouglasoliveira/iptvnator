@@ -86,6 +86,10 @@ export class SettingsEpgSectionComponent {
     /** Minutes one stepper click shifts the displayed times by */
     readonly offsetStep = 30;
 
+    get onlyPlaylistChannelsControl(): AbstractControl | null {
+        return this.form().get('epgOnlyPlaylistChannels');
+    }
+
     get refreshHoursControl(): AbstractControl | null {
         return this.form().get('epgRefreshHours');
     }

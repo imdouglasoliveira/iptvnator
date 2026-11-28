@@ -663,6 +663,8 @@
         "EPG_REFRESH_HOURS_HINT": "Uma fonte só é importada de novo depois destas horas. Uma importação com falha espera 6 horas. O botão Atualizar força a importação a qualquer momento.",
         "EPG_REFRESH_HOURS_UNIT": "h",
         "EPG_REFRESH_HOURS_ERROR": "Informe um número inteiro de horas entre 6 e 720.",
+        "EPG_ONLY_PLAYLIST_CHANNELS_TITLE": "Importar só os canais das minhas listas",
+        "EPG_ONLY_PLAYLIST_CHANNELS_HINT": "O guia guarda apenas os canais que estão nas suas listas ou mapeados à mão, o que mantém o banco pequeno. Desligue para importar todos os canais da fonte; a próxima importação aplica a mudança.",
         "EPG_VIEW_MODE_DESCRIPTION": "Escolha como o guia de programação abaixo do reprodutor é exibido: uma faixa horizontal em linha do tempo ou uma lista vertical de um único dia.",
         "EPG_VIEW_MODE_TIMELINE": "Linha do tempo",
         "EPG_VIEW_MODE_LIST": "Lista",

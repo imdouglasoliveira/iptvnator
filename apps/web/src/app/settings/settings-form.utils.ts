@@ -151,6 +151,7 @@ export function createSettingsForm(
         ...(supportsEpg
             ? {
                   preferUploadedEpgOverXtream: false,
+                  epgOnlyPlaylistChannels: true,
                   epgRefreshHours: new FormControl<number>(
                       EPG_REFRESH_HOURS_DEFAULT,
                       [
@@ -192,6 +193,7 @@ export function createSettingsForm(
             'epgViewMode',
             'epgOffsetMinutes',
             'epgRefreshHours',
+            'epgOnlyPlaylistChannels',
             'preferUploadedEpgOverXtream',
         ]) {
             const control = form.get(name);
@@ -342,6 +344,9 @@ export function createSettingsFromFormValue(
         showCoverTitles: value.showCoverTitles !== false,
         epgEnabled: value.epgEnabled ?? currentSettings.epgEnabled ?? true,
         epgUrl,
+        epgOnlyPlaylistChannels:
+            (value.epgOnlyPlaylistChannels ??
+                currentSettings.epgOnlyPlaylistChannels) !== false,
         preferUploadedEpgOverXtream:
             value.preferUploadedEpgOverXtream ??
             currentSettings.preferUploadedEpgOverXtream ??

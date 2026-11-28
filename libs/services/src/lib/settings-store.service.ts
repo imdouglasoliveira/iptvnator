@@ -355,6 +355,8 @@ export const SettingsStore = signalStore(
             getTrustOptions(): ElectronBridgeTrustOptions & EpgRefreshOptions {
                 const settings = this.getSettings();
                 return {
+                    epgOnlyPlaylistChannels:
+                        settings.epgOnlyPlaylistChannels !== false,
                     epgRefreshHours: normalizeEpgRefreshHours(
                         settings.epgRefreshHours
                     ),

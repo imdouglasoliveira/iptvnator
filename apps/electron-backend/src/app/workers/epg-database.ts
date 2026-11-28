@@ -3,6 +3,8 @@ import { getIptvnatorDatabasePath } from '@iptvnator/shared/database/path-utils'
 import type { ParsedChannel, ParsedProgram } from './epg-streaming-parser';
 import { restoreSurvivingChannelMetadata } from './epg-source-metadata';
 import { EpgImportStaging } from './epg-import-staging';
+import { loadEpgChannelFilter } from './epg-channel-filter';
+import type { EpgChannelFilter } from './epg-channel-filter';
 
 /**
  * Database helper for worker-owned EPG operations.
@@ -222,14 +224,23 @@ export class EpgDatabase {
         return insertedCount;
     }
 
-    createImport(sourceUrl: string): EpgImportStaging {
+    /** Null when the lists give nothing to match, which imports everything. */
+    loadChannelFilter(): EpgChannelFilter | null {
+        return loadEpgChannelFilter(this.db);
+    }
+
+    createImport(
+        sourceUrl: string,
+        filter: EpgChannelFilter | null = null
+    ): EpgImportStaging {
         return new EpgImportStaging(
             this.db,
             (channels, clear) =>
                 this.insertChannels(channels, sourceUrl, clear),
             (programmes) => {
                 this.insertPrograms(programmes, sourceUrl, true);
-            }
+            },
+            filter
         );
     }
 

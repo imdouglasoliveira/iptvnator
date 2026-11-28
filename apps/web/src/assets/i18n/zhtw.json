@@ -663,6 +663,8 @@
         "EPG_REFRESH_HOURS_HINT": "A source is imported again only after this many hours. A failed import waits 6 hours. Refresh forces it at any time.",
         "EPG_REFRESH_HOURS_UNIT": "h",
         "EPG_REFRESH_HOURS_ERROR": "Enter a whole number of hours between 6 and 720.",
+        "EPG_ONLY_PLAYLIST_CHANNELS_TITLE": "Import only channels in my lists",
+        "EPG_ONLY_PLAYLIST_CHANNELS_HINT": "The guide keeps only channels found in your lists or mapped by hand, which keeps the database small. Turn it off to import every channel of the source; the next import applies the change.",
         "EPG_VIEW_MODE_DESCRIPTION": "選擇播放器下方節目表的顯示方式：橫向時間軸條，或縱向的單日清單。",
         "EPG_VIEW_MODE_TIMELINE": "時間軸",
         "EPG_VIEW_MODE_LIST": "清單",
