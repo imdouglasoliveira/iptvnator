@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "بيّن القناة اللي خدامة",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "رفع ولا اختار قائمة تشغيل أخرى",
         "ALL_CHANNELS": "جميع القنوات",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "فلتر القنوات حسب المجموعة",
+            "FAVORITES": "المفضلة",
+            "ALL": "الكل",
+            "NO_FAVORITES": "ما كاين حتى قناة مفضلة بعد"
+        },
         "GROUPS": "المجموعات",
         "MANAGE_GROUPS": "تدبير المجموعات",
         "MANAGE_GROUPS_HINT": "استعمل تدبير المجموعات باش توري المجموعات من جديد.",

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialog } from '@angular/material/dialog';
+import { Router, provideRouter } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 import { Channel } from '@iptvnator/shared/interfaces';
 import { ChannelDetailsDialogComponent } from '../channel-details-dialog/channel-details-dialog.component';
@@ -62,6 +63,7 @@ describe('AllChannelsViewComponent', () => {
                 TranslateModule.forRoot(),
             ],
             providers: [
+                provideRouter([]),
                 {
                     provide: MatDialog,
                     useValue: dialog,
@@ -339,5 +341,81 @@ describe('AllChannelsViewComponent', () => {
         expect(
             component.getLogoForChannel(component.filteredChannels()[0])
         ).toBe('https://example.com/guide-news.png');
+    });
+});
+
+describe('AllChannelsViewComponent group filter', () => {
+    let fixture: ComponentFixture<AllChannelsViewComponent>;
+    let component: AllChannelsViewComponent;
+    let router: Router;
+
+    const channels = [
+        createChannel('c1', 'Alpha', 'https://example.test/a.m3u8'),
+        createChannel('c2', 'Beta', 'https://example.test/b.m3u8'),
+        createChannel('c3', 'Gamma', 'https://example.test/g.m3u8'),
+    ];
+    channels[0].group = { title: 'Sports' };
+    channels[1].group = { title: 'News' };
+    channels[2].group = { title: 'Sports' };
+
+    beforeEach(async () => {
+        localStorage.removeItem(ALL_CHANNELS_SORT_STORAGE_KEY);
+        await TestBed.configureTestingModule({
+            imports: [
+                AllChannelsViewComponent,
+                NoopAnimationsModule,
+                TranslateModule.forRoot(),
+            ],
+            providers: [provideRouter([{ path: '**', children: [] }])],
+        }).compileComponents();
+        router = TestBed.inject(Router);
+        await router.navigateByUrl('/');
+        fixture = TestBed.createComponent(AllChannelsViewComponent);
+        component = fixture.componentInstance;
+        fixture.componentRef.setInput('channels', channels);
+        fixture.componentRef.setInput('channelEpgMap', new Map());
+        fixture.componentRef.setInput('channelIconMap', new Map());
+        fixture.componentRef.setInput('progressTick', 0);
+        fixture.componentRef.setInput('shouldShowEpg', false);
+        fixture.componentRef.setInput('itemSize', 52);
+        fixture.componentRef.setInput(
+            'favoriteIds',
+            new Set([channels[1].url])
+        );
+        fixture.detectChanges();
+    });
+
+    it('lists every channel without a group in the URL', () => {
+        expect(component.filteredChannels()).toEqual(channels);
+    });
+
+    it('filters by the group in the URL', async () => {
+        await router.navigateByUrl('/?group=Sports');
+        fixture.detectChanges();
+        expect(component.filteredChannels().map((c) => c.id)).toEqual([
+            'c1',
+            'c3',
+        ]);
+    });
+
+    it('filters by favorites', async () => {
+        await router.navigateByUrl('/?group=__favorites__');
+        fixture.detectChanges();
+        expect(component.filteredChannels().map((c) => c.id)).toEqual(['c2']);
+    });
+
+    it('writes the chosen group to ?group= and clears it for All', async () => {
+        component.selectGroup('News');
+        await fixture.whenStable();
+        expect(router.url).toBe('/?group=News');
+        component.selectGroup(null);
+        await fixture.whenStable();
+        expect(router.url).toBe('/');
+    });
+
+    it('ignores a group the playlist does not have', async () => {
+        await router.navigateByUrl('/?group=Missing');
+        fixture.detectChanges();
+        expect(component.filteredChannels()).toEqual(channels);
     });
 });

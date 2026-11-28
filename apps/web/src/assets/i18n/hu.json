@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Jelenleg lejátszott csatorna megjelenítése",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Másik lejátszási lista feltöltése vagy kiválasztása",
         "ALL_CHANNELS": "Összes csatorna",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Csatornák szűrése csoport szerint",
+            "FAVORITES": "Kedvencek",
+            "ALL": "Összes",
+            "NO_FAVORITES": "Még nincs kedvenc csatorna"
+        },
         "GROUPS": "Csoportok",
         "MANAGE_GROUPS": "Csoportok kezelése",
         "MANAGE_GROUPS_HINT": "A korábban elrejtett csoportokat a Csoportok kezelése lehetőséggel jelenítheti meg újra.",

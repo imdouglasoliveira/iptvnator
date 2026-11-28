@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Відобразити поточний канал",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Завантажити або обрати інший плейлист",
         "ALL_CHANNELS": "Всі канали",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Фільтр каналів за групою",
+            "FAVORITES": "Обране",
+            "ALL": "Усі",
+            "NO_FAVORITES": "Обраних каналів поки немає"
+        },
         "GROUPS": "Групи",
         "MANAGE_GROUPS": "Керування групами",
         "MANAGE_GROUPS_HINT": "Використовуйте «Керування групами», щоб знову відобразити групи.",

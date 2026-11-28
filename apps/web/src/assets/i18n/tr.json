@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Oynatılan kanalı göster",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Dosya yükle veya başka bir oynatma listesi seçin",
         "ALL_CHANNELS": "Tüm kanallar",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Kanalları gruba göre filtrele",
+            "FAVORITES": "Favoriler",
+            "ALL": "Tümü",
+            "NO_FAVORITES": "Henüz favori kanal yok"
+        },
         "GROUPS": "Gruplar",
         "MANAGE_GROUPS": "Grupları yönet",
         "MANAGE_GROUPS_HINT": "Grupları tekrar göstermek için grupları yönet seçeneğini kullanın.",

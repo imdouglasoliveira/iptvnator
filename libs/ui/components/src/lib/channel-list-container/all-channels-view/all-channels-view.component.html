@@ -60,8 +60,23 @@
     <div class="all-channels-divider"></div>
 }
 
+<app-live-group-filter
+    [channels]="channels()"
+    [favoriteIds]="favoriteIds()"
+    [selected]="activeGroup()"
+    (selectedChange)="selectGroup($event)"
+/>
+
 <div id="all-channels" class="channel-list">
-    @if (filteredChannels().length === 0 && searchTerm()) {
+    @if (
+        filteredChannels().length === 0 && favoritesSelected() && !searchTerm()
+    ) {
+        <app-state-view
+            variant="empty"
+            size="panel"
+            [heading]="'CHANNELS.LIVE_GROUP_FILTER.NO_FAVORITES' | translate"
+        />
+    } @else if (filteredChannels().length === 0 && searchTerm()) {
         <app-state-view
             variant="no-results"
             size="panel"
