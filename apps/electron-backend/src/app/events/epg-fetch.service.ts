@@ -1,7 +1,17 @@
 import { epgLogger } from '../util/epg-logger';
 import { epgSourceGeneration, requestEpgSource } from './epg-source-generation';
 import { eq } from 'drizzle-orm';
-import { ElectronBridgeTrustOptions } from '@iptvnator/shared/interfaces';
+import {
+    ElectronBridgeTrustOptions,
+    EPG_REFRESH_HOURS_DEFAULT,
+    EpgRefreshOptions,
+    normalizeEpgRefreshHours,
+} from '@iptvnator/shared/interfaces';
+import {
+    isRecentFailure,
+    readEpgAttempt,
+    writeEpgAttempt,
+} from './epg-attempt-mark';
 import { getDatabase } from '../database/connection';
 import * as schema from '../database/schema';
 import { epgWorkerService } from './epg-worker.service';
@@ -15,7 +25,7 @@ import { epgWorkerService } from './epg-worker.service';
 const loggerLabel = '[EPG Events]';
 
 /** Age after which stored EPG data is refetched. */
-export const EPG_FRESHNESS_MAX_AGE_HOURS = 12;
+export const EPG_FRESHNESS_MAX_AGE_HOURS = EPG_REFRESH_HOURS_DEFAULT;
 
 export interface EpgFreshnessResult {
     staleUrls: string[];
@@ -40,7 +50,7 @@ export async function checkEpgFreshness(
     const staleUrls: string[] = [];
     const freshUrls: string[] = [];
     const cutoffTime = new Date(
-        Date.now() - maxAgeHours * 60 * 60 * 1000
+        Date.now() - normalizeEpgRefreshHours(maxAgeHours) * 60 * 60 * 1000
     ).toISOString();
 
     try {
@@ -65,6 +75,9 @@ export async function checkEpgFreshness(
             if (isFresh) {
                 freshUrls.push(url);
                 epgWorkerService.markFetchedUrl(url);
+            } else if (isRecentFailure(await readEpgAttempt(db, url))) {
+                // Not fresh, but a recent failure holds the retry back.
+                freshUrls.push(url);
             } else {
                 staleUrls.push(url);
             }
@@ -90,14 +103,22 @@ export async function checkEpgFreshness(
     return { staleUrls, freshUrls };
 }
 
+async function recordAttempt(url: string, ok: boolean): Promise<void> {
+    try {
+        await writeEpgAttempt(url, ok);
+    } catch (error) {
+        epgLogger.error(loggerLabel, 'Could not record EPG attempt:', error);
+    }
+}
+
 /**
  * Handle EPG fetch from URLs
- * Automatically skips URLs with fresh data (less than 12 hours old)
+ * Skips URLs fresh within `epgRefreshHours` or that failed in the last 6 h
  * Processes URLs sequentially to avoid SQLite database locking issues
  */
 export async function handleFetchEpg(
     urls: string[],
-    options: ElectronBridgeTrustOptions = {},
+    options: ElectronBridgeTrustOptions & EpgRefreshOptions = {},
     force = false
 ): Promise<EpgFetchResult> {
     const validUrls = urls
@@ -120,7 +141,7 @@ export async function handleFetchEpg(
 
     const { staleUrls, freshUrls } = force
         ? { staleUrls: currentUrls, freshUrls: [] }
-        : await checkEpgFreshness(currentUrls, EPG_FRESHNESS_MAX_AGE_HOURS);
+        : await checkEpgFreshness(currentUrls, options.epgRefreshHours ?? EPG_FRESHNESS_MAX_AGE_HOURS);
 
     if (staleUrls.length === 0) {
         return {
@@ -173,7 +194,12 @@ export async function handleFetchEpg(
                 );
                 continue;
             }
+            // Started without waiting so the worker spawns at once; the final
+            // mark chains after it, keeping the writes in order.
+            const started = recordAttempt(url, false);
             await epgWorkerService.fetchEpgFromUrl(url, options, force);
+            await started;
+            await recordAttempt(url, epgWorkerService.hasFetchedUrl(url));
         } catch (error) {
             epgLogger.error(loggerLabel, 'Error fetching EPG source:', error);
             errors.push(error instanceof Error ? error.message : String(error));

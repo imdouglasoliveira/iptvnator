@@ -22,7 +22,11 @@ import {
     normalizeDashboardRailsSettings,
     normalizeEmbeddedMpvExtraOptions,
     normalizeExternalPlayerArguments,
+    EPG_REFRESH_HOURS_DEFAULT,
+    EPG_REFRESH_HOURS_MAX,
+    EPG_REFRESH_HOURS_MIN,
     normalizeEpgOffsetMinutes,
+    normalizeEpgRefreshHours,
     normalizeParentalLockRelockMinutes,
     normalizeStartupWindowMode,
     normalizeSystemTheme,
@@ -143,7 +147,20 @@ export function createSettingsForm(
         portalConnectivityGuard: true,
         coverSize: 'medium' as CoverSize,
         showCoverTitles: true,
-        ...(supportsEpg ? { preferUploadedEpgOverXtream: false } : {}),
+        ...(supportsEpg
+            ? {
+                  preferUploadedEpgOverXtream: false,
+                  epgRefreshHours: new FormControl<number>(
+                      EPG_REFRESH_HOURS_DEFAULT,
+                      [
+                          Validators.required,
+                          Validators.min(EPG_REFRESH_HOURS_MIN),
+                          Validators.max(EPG_REFRESH_HOURS_MAX),
+                          Validators.pattern(/^\d+$/),
+                      ]
+                  ),
+              }
+            : {}),
         // View mode and offset shape every guide, a portal's own included.
         ...(supportsEpgDisplay
             ? {
@@ -173,6 +190,7 @@ export function createSettingsForm(
             'epgUrl',
             'epgViewMode',
             'epgOffsetMinutes',
+            'epgRefreshHours',
             'preferUploadedEpgOverXtream',
         ]) {
             const control = form.get(name);
@@ -321,6 +339,9 @@ export function createSettingsFromFormValue(
             value.epgViewMode ?? currentSettings.epgViewMode ?? 'timeline',
         epgOffsetMinutes: normalizeEpgOffsetMinutes(
             value.epgOffsetMinutes ?? currentSettings.epgOffsetMinutes
+        ),
+        epgRefreshHours: normalizeEpgRefreshHours(
+            value.epgRefreshHours ?? currentSettings.epgRefreshHours
         ),
         trustedPrivateNetworkEpgUrls:
             currentSettings.trustedPrivateNetworkEpgUrls ?? [],

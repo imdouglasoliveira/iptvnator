@@ -320,6 +320,8 @@ export interface Settings {
      * like `epgViewMode`.
      */
     epgOffsetMinutes?: number;
+    /** Hours before a source imports again (default 24, minimum 6). */
+    epgRefreshHours?: number;
     /** Per-rail dashboard visibility preferences. Missing keys default on. */
     dashboardRails?: DashboardRailsSettings;
     /**

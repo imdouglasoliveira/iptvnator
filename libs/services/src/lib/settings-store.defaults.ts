@@ -2,11 +2,13 @@ import {
     DEFAULT_DASHBOARD_RAILS_SETTINGS,
     DEFAULT_PARENTAL_LOCK_RELOCK_MINUTES,
     DEFAULT_TMDB_SETTINGS,
+    EPG_REFRESH_HOURS_DEFAULT,
     Language,
     normalizeAppLanguage,
     normalizeAppUpdateChannel,
     normalizeDashboardRailsSettings,
     normalizeEpgOffsetMinutes,
+    normalizeEpgRefreshHours,
     normalizeParentalLockRelockMinutes,
     normalizeTheme,
     normalizeStartupWindowMode,
@@ -73,6 +75,7 @@ export const DEFAULT_SETTINGS = {
     showCoverTitles: true,
     epgViewMode: 'timeline',
     epgOffsetMinutes: 0,
+    epgRefreshHours: EPG_REFRESH_HOURS_DEFAULT,
     dashboardRails: DEFAULT_DASHBOARD_RAILS_SETTINGS,
     preferUploadedEpgOverXtream: false,
     trustedPrivateNetworkEpgUrls: [],
@@ -154,6 +157,13 @@ export function normalizeSettingsPatch(
                   ),
               }
             : {}),
+        ...(settings.epgRefreshHours !== undefined
+            ? {
+                  epgRefreshHours: normalizeEpgRefreshHours(
+                      settings.epgRefreshHours
+                  ),
+              }
+            : {}),
         ...(settings.parentalLockEnabled !== undefined
             ? {
                   parentalLockEnabled: settings.parentalLockEnabled === true,
@@ -223,6 +233,7 @@ export function snapshotSettings(current: Settings) {
             epgOffsetMinutes: normalizeEpgOffsetMinutes(
                 current.epgOffsetMinutes
             ),
+            epgRefreshHours: normalizeEpgRefreshHours(current.epgRefreshHours),
             dashboardRails: normalizeDashboardRailsSettings(
                 current.dashboardRails
             ),

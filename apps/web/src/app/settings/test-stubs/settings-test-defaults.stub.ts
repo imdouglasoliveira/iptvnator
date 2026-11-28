@@ -73,5 +73,6 @@ export const DEFAULT_SETTINGS = {
     preferUploadedEpgOverXtream: false,
     epgViewMode: 'timeline',
     epgOffsetMinutes: 0,
+    epgRefreshHours: 24,
     tmdb: { enabled: false, apiKey: '' },
 };

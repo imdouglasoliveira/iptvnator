@@ -44,6 +44,7 @@ export const SETTINGS_CONTROL_SECTIONS: Readonly<Record<string, string>> = {
     epgUrl: 'epg',
     epgViewMode: 'epg',
     epgOffsetMinutes: 'epg',
+    epgRefreshHours: 'epg',
     preferUploadedEpgOverXtream: 'epg',
     showDashboard: 'dashboard',
     dashboardRails: 'dashboard',

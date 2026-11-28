@@ -8,6 +8,7 @@ import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { LazySnackBar } from '@iptvnator/services/lazy-snack-bar';
 import { Router } from '@angular/router';
 import { Actions } from '@ngrx/effects';
+import type { Action } from '@ngrx/store';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import {
     DefaultLangChangeEvent,
@@ -23,7 +24,7 @@ import {
     WORKSPACE_SHELL_ACTIONS,
 } from '@iptvnator/workspace/shell/util';
 import { MockProvider } from 'ng-mocks';
-import { EMPTY, of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import {
     DataService,
     EpgSourceSettingsService,
@@ -42,7 +43,7 @@ import {
     Theme,
     VideoPlayer,
 } from '@iptvnator/shared/interfaces';
-import { PlaylistActions } from '@iptvnator/m3u-state';
+import { ChannelActions, PlaylistActions } from '@iptvnator/m3u-state';
 import { AppComponent } from './app.component';
 import { AppDateLocaleService } from './app-date-locales';
 import { ElectronServiceStub } from './services/electron.service.stub';
@@ -104,8 +105,18 @@ describe('AppComponent', () => {
     let translateService: TranslateService;
     let runtimeCapabilities: Partial<RuntimeCapabilitiesService>;
     let epgBridge: EpgBridgeStub;
+    let actionStream: Subject<Action>;
+
+    const openList = () =>
+        actionStream.next(
+            ChannelActions.setChannels({
+                channels: [{ id: 'c1' } as never],
+                playlistId: 'p1',
+            })
+        );
 
     beforeEach(waitForAsync(() => {
+        actionStream = new Subject<Action>();
         runtimeCapabilities = {
             isElectron: true,
         };
@@ -135,7 +146,7 @@ describe('AppComponent', () => {
                 }),
                 {
                     provide: Actions,
-                    useValue: new Actions(EMPTY),
+                    useFactory: () => new Actions(actionStream),
                 },
                 {
                     provide: DataService,
@@ -304,17 +315,36 @@ describe('AppComponent', () => {
             const dateLocales = TestBed.inject(AppDateLocaleService);
 
             component.initSettings();
+            openList();
             await fixture.whenStable();
 
             expect(dateLocales.use).toHaveBeenCalledWith(Language.SPANISH);
             expect(settingsService.changeTheme).toHaveBeenCalledWith(
                 Theme.DarkTheme
             );
-            expect(epgBridge.checkFreshness).toHaveBeenCalledWith(urls, 12);
+            expect(epgBridge.checkFreshness).toHaveBeenCalledWith(urls, 24);
             expect(epgService.fetchEpg).toHaveBeenCalledWith(urls);
             expect(snackBar.open).not.toHaveBeenCalled();
         }
     );
+
+    it('waits for the list to open before checking EPG freshness', async () => {
+        const urls = [guideUrl];
+        jest.spyOn(TestBed.inject(SettingsStore), 'epgUrl').mockReturnValue(
+            urls
+        );
+        settingsService.getValueFromLocalStorage.mockReturnValue(
+            of({ ...DEFAULT_SETTINGS, epgUrl: urls })
+        );
+
+        component.initSettings();
+        await fixture.whenStable();
+        expect(epgBridge.checkFreshness).not.toHaveBeenCalled();
+
+        openList();
+        await fixture.whenStable();
+        expect(epgBridge.checkFreshness).toHaveBeenCalledWith(urls, 24);
+    });
 
     it('normalizes legacy Portuguese before applying the startup language', () => {
         const settings: Settings = {
@@ -349,8 +379,10 @@ describe('AppComponent', () => {
                 })
         );
         component.initSettings();
+        openList();
         await Promise.resolve();
-        expect(epgBridge.checkFreshness).toHaveBeenCalledWith(urls, 12);
+        await Promise.resolve();
+        expect(epgBridge.checkFreshness).toHaveBeenCalledWith(urls, 24);
         const sources = TestBed.inject(EpgSourceSettingsService);
         sources.revision.update((value) => value + 1);
         sources.changed$.next();

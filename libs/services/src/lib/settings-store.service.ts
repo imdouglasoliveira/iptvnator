@@ -20,6 +20,7 @@ import { firstValueFrom } from 'rxjs';
 import {
     DEFAULT_TMDB_SETTINGS,
     ElectronBridgeTrustOptions,
+    EpgRefreshOptions,
     EpgViewMode,
     Settings,
     STORE_KEY,
@@ -27,6 +28,7 @@ import {
     normalizeAppLanguage,
     normalizeTheme,
     normalizeEpgOffsetMinutes,
+    normalizeEpgRefreshHours,
     normalizeDashboardRailsSettings,
     normalizeParentalLockRelockMinutes,
 } from '@iptvnator/shared/interfaces';
@@ -71,6 +73,9 @@ export const SettingsStore = signalStore(
         resolvedEpgOffsetMinutes: computed(() =>
             normalizeEpgOffsetMinutes(store.epgOffsetMinutes?.())
         ),
+        resolvedEpgRefreshHours: computed(() =>
+            normalizeEpgRefreshHours(store.epgRefreshHours?.())
+        ),
     })),
     withMethods((store, storage = inject(StorageMap)) => {
         const epgSources = inject(EpgSourceSettingsService);
@@ -112,6 +117,9 @@ export const SettingsStore = signalStore(
                             theme: normalizeTheme(storedSettings.theme),
                             epgOffsetMinutes: normalizeEpgOffsetMinutes(
                                 storedSettings.epgOffsetMinutes
+                            ),
+                            epgRefreshHours: normalizeEpgRefreshHours(
+                                storedSettings.epgRefreshHours
                             ),
                             ...resolveDefaultOnSettings(storedSettings),
                             dashboardRails: normalizeDashboardRailsSettings(
@@ -337,9 +345,12 @@ export const SettingsStore = signalStore(
                 );
             },
 
-            getTrustOptions(): ElectronBridgeTrustOptions {
+            getTrustOptions(): ElectronBridgeTrustOptions & EpgRefreshOptions {
                 const settings = this.getSettings();
                 return {
+                    epgRefreshHours: normalizeEpgRefreshHours(
+                        settings.epgRefreshHours
+                    ),
                     trustedPrivateNetworkEpgUrls:
                         settings.trustedPrivateNetworkEpgUrls ?? [],
                     trustedInsecureTlsHosts:

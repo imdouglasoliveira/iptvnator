@@ -1,4 +1,5 @@
 import { ABOUT_SETTINGS_SEARCH_ENTRIES } from './settings-search-entries-about';
+import { EPG_REFRESH_SETTINGS_SEARCH_ENTRIES } from './settings-search-entries-epg-refresh';
 import { PLAYBACK_SETTINGS_SEARCH_ENTRIES } from './settings-search-entries-playback';
 import { SettingsSearchEntry } from './settings-search.types';
 
@@ -185,6 +186,7 @@ export const SETTINGS_SEARCH_ENTRIES: readonly SettingsSearchEntry[] = [
         keywords: ['epg', 'timezone', 'time shift', 'offset', 'hours'],
         requires: ['epg-display'],
     },
+    ...EPG_REFRESH_SETTINGS_SEARCH_ENTRIES,
     {
         id: 'epg-sources',
         fallbackId: 'epg-enabled',

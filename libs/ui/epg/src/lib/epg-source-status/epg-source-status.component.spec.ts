@@ -5,6 +5,7 @@ import {
     EpgProgressService,
     EpgRuntimeBridgeService,
 } from '@iptvnator/epg/data-access';
+import { SettingsStore } from '@iptvnator/services';
 import { EpgSourceStatusComponent } from './epg-source-status.component';
 
 /** Writable double for the bridge's read-only capability getters. */
@@ -39,6 +40,10 @@ describe('EpgSourceStatusComponent', () => {
                     provide: EpgRuntimeBridgeService,
                     useValue: epgBridge,
                 },
+                {
+                    provide: SettingsStore,
+                    useValue: { resolvedEpgRefreshHours: () => 24 },
+                },
             ],
         }).compileComponents();
     });
@@ -71,7 +76,7 @@ describe('EpgSourceStatusComponent', () => {
         fixture.detectChanges();
         await fixture.whenStable();
 
-        expect(epgBridge.checkFreshness).toHaveBeenCalledWith([url], 12);
+        expect(epgBridge.checkFreshness).toHaveBeenCalledWith([url], 24);
         expect(component.status()).toBe('fresh');
     });
 });
