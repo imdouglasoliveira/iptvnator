@@ -479,5 +479,22 @@ pnpm run serve:backend:embedded-mpv
 This explicitly permits Homebrew for the local native build and enables the
 experiment. It is not a release path.
 
+On Windows, stage the pinned runtime before a local installer build. Without
+it, `make` packages `embedded-mpv-unavailable.txt` and Settings offers no
+Embedded MPV:
+
+```bash
+export PATH="/c/Windows/System32:/c/Program Files/7-Zip:$PATH"
+node tools/embedded-mpv/stage-windows-runtime-archive.mjs \
+  "$(node -p 'require("./tools/embedded-mpv/windows-runtime-pin.json").asset.url')" \
+  "$(node -p 'require("./tools/embedded-mpv/windows-runtime-pin.json").asset.sha256')"
+pnpm nx run electron-backend:build-embedded-mpv
+```
+
+The archive is `.7z`: Git Bash's GNU `tar` cannot read it, so the Windows
+`tar` (libarchive) or 7-Zip must come first on `PATH`. The build needs the
+Visual Studio C++ tools, and Smart App Control must be off for the unsigned
+local helper to start.
+
 See `docs/architecture/embedded-mpv-native.md` for the runtime capability,
 fallback, controls, and packaged-release contracts.
