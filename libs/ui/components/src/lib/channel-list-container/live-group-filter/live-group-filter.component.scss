@@ -1,0 +1,44 @@
+@use '../../../../../styles/app-controls' as controls;
+
+:host {
+    display: block;
+    flex-shrink: 0;
+    min-width: 0;
+}
+
+// One row that scrolls sideways: hundreds of groups never wrap or stretch the list.
+.live-group-filter {
+    display: flex;
+    gap: var(--app-space-1);
+    padding: 0 var(--app-space-4) var(--app-space-2);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.live-group-chip {
+    @include controls.segment;
+    flex: 0 0 auto;
+    max-width: 14rem;
+    border: 1px solid var(--app-line-strong);
+    white-space: nowrap;
+
+    &.is-selected {
+        @include controls.segment-selected;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--mat-sys-primary);
+        outline-offset: 1px;
+    }
+}
+
+.live-group-chip__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.live-group-chip__count {
+    color: var(--app-muted-color);
+    font-size: var(--app-text-xs);
+    font-variant-numeric: tabular-nums;
+}

@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Afficher la chaîne en cours",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Transférer ou choisir une autre liste de lecture",
         "ALL_CHANNELS": "Toutes les chaînes",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Filtrer les chaînes par groupe",
+            "FAVORITES": "Favoris",
+            "ALL": "Toutes",
+            "NO_FAVORITES": "Aucune chaîne favorite pour l'instant"
+        },
         "GROUPS": "Groupes",
         "MANAGE_GROUPS": "Gérer les groupes",
         "MANAGE_GROUPS_HINT": "Utilisez la gestion des groupes pour réafficher les groupes.",

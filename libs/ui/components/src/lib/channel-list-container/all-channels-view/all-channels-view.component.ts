@@ -11,6 +11,8 @@ import {
     signal,
     viewChild,
 } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { queryParamSignal } from '@iptvnator/portal/shared/util';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -44,6 +46,12 @@ import {
     MenuItemRadioDirective,
 } from '../../menu-item-radio/menu-item-radio.directive';
 import { StateViewComponent } from '@iptvnator/ui/state';
+import { LiveGroupFilterComponent } from '../live-group-filter/live-group-filter.component';
+import {
+    LIVE_FAVORITES_GROUP,
+    buildLiveGroupCounts,
+    filterChannelsByLiveGroup,
+} from '../live-group-filter/live-group-filter.util';
 
 const ALL_CHANNELS_SORT_STORAGE_KEY = 'm3u-all-channels-sort-mode';
 
@@ -59,6 +67,7 @@ export type { ChannelEpgMetadata } from '../epg-enrichment.util';
         ChannelContextMenuComponent,
         ChannelScrollFocusDirective,
         ChannelListItemComponent,
+        LiveGroupFilterComponent,
         MatButtonModule,
         MatIconModule,
         MatMenuModule,
@@ -74,6 +83,8 @@ export class AllChannelsViewComponent {
     private readonly dialog = inject(MatDialog);
     private readonly epgBridge = inject(EpgRuntimeBridgeService);
     private readonly settingsStore = inject(SettingsStore);
+    private readonly router = inject(Router);
+    private readonly route = inject(ActivatedRoute);
     get supportsEpgMapping(): boolean {
         return (
             this.epgPreferences.enabled() && this.epgBridge.supportsEpgMapping
@@ -135,13 +146,45 @@ export class AllChannelsViewComponent {
         getPlaylistChannelSortModeLabelKey(this.allChannelsSortMode())
     );
 
+    private readonly groupParam = queryParamSignal<string | null>(
+        this.route,
+        'group',
+        (value) => value || null
+    );
+    private readonly groupTitles = computed(
+        () => new Set(buildLiveGroupCounts(this.channels()).map((g) => g.title))
+    );
+    /** The `?group=` selection, or null when it is absent or not in this playlist. */
+    readonly activeGroup = computed(() => {
+        const group = this.groupParam();
+        return group === LIVE_FAVORITES_GROUP ||
+            this.groupTitles().has(group ?? '')
+            ? group
+            : null;
+    });
+    readonly favoritesSelected = computed(
+        () => this.activeGroup() === LIVE_FAVORITES_GROUP
+    );
+
+    selectGroup(group: string | null): void {
+        void this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: { group },
+            queryParamsHandling: 'merge',
+        });
+    }
+
     /**
      * Filtered and sorted channels. Playlist order keeps the original input
      * reference when there is no search term, so large lists avoid cloning.
      */
     readonly filteredChannels = computed(() => {
         const term = foldSearchText(this.searchTerm().trim());
-        const channels = this.channels();
+        const channels = filterChannelsByLiveGroup(
+            this.channels(),
+            this.activeGroup(),
+            this.favoriteIds()
+        );
         const filteredChannels = term
             ? channels.filter((ch) =>
                   foldSearchText(ch.name ?? '').includes(term)

@@ -1,0 +1,38 @@
+<div
+    class="live-group-filter"
+    role="group"
+    [attr.aria-label]="'CHANNELS.LIVE_GROUP_FILTER.LABEL' | translate"
+>
+    <button
+        type="button"
+        class="live-group-chip"
+        [class.is-selected]="selected() === favoritesGroup"
+        [attr.aria-pressed]="selected() === favoritesGroup"
+        (click)="selectedChange.emit(favoritesGroup)"
+    >
+        {{ 'CHANNELS.LIVE_GROUP_FILTER.FAVORITES' | translate }}
+        <span class="live-group-chip__count">{{ favoriteCount() }}</span>
+    </button>
+    <button
+        type="button"
+        class="live-group-chip"
+        [class.is-selected]="selected() === null"
+        [attr.aria-pressed]="selected() === null"
+        (click)="selectedChange.emit(null)"
+    >
+        {{ 'CHANNELS.LIVE_GROUP_FILTER.ALL' | translate }}
+        <span class="live-group-chip__count">{{ channels().length }}</span>
+    </button>
+    @for (group of groups(); track group.title) {
+        <button
+            type="button"
+            class="live-group-chip"
+            [class.is-selected]="selected() === group.title"
+            [attr.aria-pressed]="selected() === group.title"
+            (click)="selectedChange.emit(group.title)"
+        >
+            <span class="live-group-chip__title">{{ group.title }}</span>
+            <span class="live-group-chip__count">{{ group.count }}</span>
+        </button>
+    }
+</div>

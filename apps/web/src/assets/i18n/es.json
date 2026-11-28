@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Mostrar el canal en reproducción",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Carga o selecciona una lista de reproducción",
         "ALL_CHANNELS": "Todos los canales",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Filtrar canales por grupo",
+            "FAVORITES": "Favoritos",
+            "ALL": "Todos",
+            "NO_FAVORITES": "Aún no hay canales favoritos"
+        },
         "GROUPS": "Grupos",
         "MANAGE_GROUPS": "Gestionar grupos",
         "MANAGE_GROUPS_HINT": "Usa gestionar grupos para volver a mostrar los grupos.",

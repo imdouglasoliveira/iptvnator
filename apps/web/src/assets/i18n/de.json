@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Laufenden Sender anzeigen",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Neue Playlist hochladen oder eine andere aussuchen",
         "ALL_CHANNELS": "Alle Sender",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Kanäle nach Gruppe filtern",
+            "FAVORITES": "Favoriten",
+            "ALL": "Alle",
+            "NO_FAVORITES": "Noch keine Lieblingskanäle"
+        },
         "GROUPS": "Gruppen",
         "MANAGE_GROUPS": "Gruppen verwalten",
         "MANAGE_GROUPS_HINT": "Verwenden Sie \"Gruppen verwalten\", um Gruppen wieder einzublenden.",

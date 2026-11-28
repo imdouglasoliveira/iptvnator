@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "显示正在播放的频道",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "上传或选择其他播放列表",
         "ALL_CHANNELS": "所有频道",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "按分组筛选频道",
+            "FAVORITES": "收藏",
+            "ALL": "全部",
+            "NO_FAVORITES": "暂无收藏的频道"
+        },
         "GROUPS": "分组",
         "MANAGE_GROUPS": "管理分组",
         "MANAGE_GROUPS_HINT": "使用「管理分组」可重新显示分组。",

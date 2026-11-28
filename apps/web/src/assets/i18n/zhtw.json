@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "顯示正在播放的頻道",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "上傳或選擇其他播放清單",
         "ALL_CHANNELS": "所有頻道",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "依群組篩選頻道",
+            "FAVORITES": "我的最愛",
+            "ALL": "全部",
+            "NO_FAVORITES": "尚無我的最愛頻道"
+        },
         "GROUPS": "群組",
         "MANAGE_GROUPS": "管理群組",
         "MANAGE_GROUPS_HINT": "請使用「管理群組」重新顯示群組。",

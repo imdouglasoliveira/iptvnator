@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Huidige zender tonen",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Upload of selecteer een andere afspeellijst",
         "ALL_CHANNELS": "Alle kanalen",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Zenders filteren op groep",
+            "FAVORITES": "Favorieten",
+            "ALL": "Alle",
+            "NO_FAVORITES": "Nog geen favoriete zenders"
+        },
         "GROUPS": "Groepen",
         "MANAGE_GROUPS": "Groepen beheren",
         "MANAGE_GROUPS_HINT": "Gebruik 'Groepen beheren' om groepen weer te tonen.",

@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "Show playing channel",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "Upload or select other playlist",
         "ALL_CHANNELS": "All channels",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "Filter channels by group",
+            "FAVORITES": "Favorites",
+            "ALL": "All",
+            "NO_FAVORITES": "No favorite channels yet"
+        },
         "GROUPS": "Groups",
         "MANAGE_GROUPS": "Manage groups",
         "MANAGE_GROUPS_HINT": "Use manage groups to show groups again.",

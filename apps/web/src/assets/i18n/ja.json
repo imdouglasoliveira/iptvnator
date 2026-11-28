@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "再生中のチャンネルを表示",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "アップロードまたは他のプレイリストを選択",
         "ALL_CHANNELS": "すべてのチャンネル",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "グループでチャンネルを絞り込む",
+            "FAVORITES": "お気に入り",
+            "ALL": "すべて",
+            "NO_FAVORITES": "お気に入りのチャンネルはまだありません"
+        },
         "GROUPS": "グループ",
         "MANAGE_GROUPS": "グループを管理",
         "MANAGE_GROUPS_HINT": "グループを再表示するには「グループを管理」を使用してください。",

@@ -1203,6 +1203,12 @@
         "SHOW_PLAYING_CHANNEL": "إظهار القناة قيد التشغيل",
         "UPLOAD_OR_SELECT_OTHER_PLAYLIST": "تحميل أو اختيار قائمة أخرى",
         "ALL_CHANNELS": "جميع القنوات",
+        "LIVE_GROUP_FILTER": {
+            "LABEL": "تصفية القنوات حسب المجموعة",
+            "FAVORITES": "المفضلة",
+            "ALL": "الكل",
+            "NO_FAVORITES": "لا توجد قنوات مفضلة بعد"
+        },
         "GROUPS": "المجموعات",
         "MANAGE_GROUPS": "إدارة المجموعات",
         "MANAGE_GROUPS_HINT": "استخدم إدارة المجموعات لإظهار المجموعات مرة أخرى.",
