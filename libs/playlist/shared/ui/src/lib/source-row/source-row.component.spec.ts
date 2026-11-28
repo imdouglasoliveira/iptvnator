@@ -3,6 +3,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { TranslateModule } from '@ngx-translate/core';
 import { SourceStatusService } from '@iptvnator/portal/shared/data-access';
+import { SettingsStore } from '@iptvnator/services';
 import { PlaylistMeta, SourceStatus } from '@iptvnator/shared/interfaces';
 import { SourceClock } from './source-clock';
 import { SourceRowComponent } from './source-row.component';
@@ -26,6 +27,8 @@ const LOCAL: PlaylistMeta = {
 describe('SourceRowComponent', () => {
     let fixture: ComponentFixture<SourceRowComponent>;
     let statuses: Map<string, SourceStatus>;
+    let defaultPlaylistId: ReturnType<typeof signal<string | null>>;
+    let updateSettings: jest.Mock;
     let statusService: {
         statusOf: jest.Mock;
         tracks: jest.Mock;
@@ -48,6 +51,8 @@ describe('SourceRowComponent', () => {
 
     beforeEach(() => {
         statuses = new Map();
+        defaultPlaylistId = signal<string | null>(null);
+        updateSettings = jest.fn().mockResolvedValue(undefined);
         statusService = {
             statusOf: jest.fn((p: PlaylistMeta) =>
                 p.url || p.serverUrl ? (statuses.get(p._id) ?? null) : null
@@ -64,6 +69,10 @@ describe('SourceRowComponent', () => {
             ],
             providers: [
                 { provide: SourceStatusService, useValue: statusService },
+                {
+                    provide: SettingsStore,
+                    useValue: { defaultPlaylistId, updateSettings },
+                },
             ],
         });
     });
@@ -225,5 +234,51 @@ describe('SourceRowComponent', () => {
     it('does not check the source when told not to', () => {
         render(M3U, { checkHealth: false });
         expect(statusService.ensureChecked).not.toHaveBeenCalled();
+    });
+
+    describe('default playlist', () => {
+        const tag = (element: HTMLElement) =>
+            element.querySelector('.source-row__tag--neutral');
+
+        it('marks only the playlist chosen as default', () => {
+            defaultPlaylistId.set('m3u');
+
+            expect(tag(render(M3U))).not.toBeNull();
+            expect(tag(render(LOCAL))).toBeNull();
+        });
+
+        it('marks it and replaces the previous mark', () => {
+            defaultPlaylistId.set('other');
+            render(M3U);
+            fixture.componentInstance.toggleDefault();
+
+            expect(updateSettings).toHaveBeenCalledWith({
+                defaultPlaylistId: 'm3u',
+            });
+        });
+
+        it('clears the mark of the playlist that holds it', () => {
+            defaultPlaylistId.set('m3u');
+            render(M3U);
+            fixture.componentInstance.toggleDefault();
+
+            expect(updateSettings).toHaveBeenCalledWith({
+                defaultPlaylistId: null,
+            });
+        });
+
+        it('offers the action to M3U sources only', () => {
+            render(M3U);
+            expect(fixture.componentInstance.canBeDefault()).toBe(true);
+
+            render({
+                ...M3U,
+                _id: 'xt',
+                serverUrl: 'http://portal.test',
+                username: 'user',
+                password: 'secret',
+            });
+            expect(fixture.componentInstance.canBeDefault()).toBe(false);
+        });
     });
 });

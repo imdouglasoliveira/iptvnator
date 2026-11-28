@@ -2325,6 +2325,9 @@
                 "EDIT": "Bewerken…",
                 "COPY_URL": "URL kopiëren",
                 "OPEN": "Openen",
+                "DEFAULT_TAG": "Default",
+                "SET_DEFAULT": "Always open this list",
+                "CLEAR_DEFAULT": "Stop opening this list on launch",
                 "CHANNELS_ONE": "1 zender"
             },
             "STATUS": "Bereikbaarheid",

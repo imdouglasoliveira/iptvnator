@@ -17,6 +17,11 @@ export class WorkspaceStartupPreferencesService {
         await this.settingsStore.loadSettings();
 
         const showDashboard = this.showDashboard();
+        const defaultPath = await this.resolveDefaultPlaylistPath();
+        if (defaultPath) {
+            return defaultPath;
+        }
+
         const firstViewPath = this.getFirstAvailableWorkspacePath(showDashboard);
 
         if (this.startupBehavior() !== StartupBehavior.RestoreLastView) {
@@ -27,6 +32,38 @@ export class WorkspaceStartupPreferencesService {
             (await this.getValidatedLastRestorablePath(showDashboard)) ??
             firstViewPath
         );
+    }
+
+    /** The marked playlist's route, or null; a deleted playlist clears the mark. */
+    private async resolveDefaultPlaylistPath(): Promise<string | null> {
+        const playlistId = this.settingsStore.defaultPlaylistId?.();
+        if (!playlistId) {
+            return null;
+        }
+
+        try {
+            const playlists = await firstValueFrom(
+                this.playlistsService.getAllPlaylists()
+            );
+            if (!playlists.some((playlist) => playlist._id === playlistId)) {
+                await this.settingsStore
+                    .updateSettings({ defaultPlaylistId: null })
+                    .catch(() => undefined);
+                return null;
+            }
+        } catch {
+            return null;
+        }
+
+        const stored = this.readLastRestorablePath();
+        const route = stored ? parseWorkspaceShellRoute(stored) : null;
+        const section =
+            route?.kind === 'portal' &&
+            route.context?.provider === 'playlists' &&
+            route.context.playlistId === playlistId
+                ? route.section
+                : null;
+        return `/workspace/playlists/${playlistId}/${section ?? 'all'}`;
     }
 
     async resolveDashboardPath(): Promise<string> {

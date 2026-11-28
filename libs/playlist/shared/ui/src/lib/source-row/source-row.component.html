@@ -39,6 +39,11 @@
     >
         <div class="source-row__title">
             <span class="source-row__name">{{ name() }}</span>
+            @if (isDefault()) {
+                <span class="source-row__tag source-row__tag--neutral">{{
+                    'WORKSPACE.SOURCES.ROW.DEFAULT_TAG' | translate
+                }}</span>
+            }
             @if (tag(); as tag) {
                 <span
                     class="source-row__tag"
@@ -244,6 +249,21 @@
             <button mat-menu-item type="button" (click)="recheck()">
                 <mat-icon>network_check</mat-icon>
                 <span>{{ 'SOURCE_HEALTH.RECHECK' | translate }}</span>
+            </button>
+        }
+        @if (canBeDefault()) {
+            <button
+                mat-menu-item
+                type="button"
+                (click)="toggleDefault()"
+            >
+                <mat-icon>{{ isDefault() ? 'close' : 'push_pin' }}</mat-icon>
+                <span>{{
+                    (isDefault()
+                        ? 'WORKSPACE.SOURCES.ROW.CLEAR_DEFAULT'
+                        : 'WORKSPACE.SOURCES.ROW.SET_DEFAULT'
+                    ) | translate
+                }}</span>
             </button>
         }
         <mat-divider />

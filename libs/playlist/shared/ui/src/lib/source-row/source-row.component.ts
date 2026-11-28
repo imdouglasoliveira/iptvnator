@@ -23,7 +23,7 @@ import { MatTooltip } from '@angular/material/tooltip';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { normalizeDateLocale } from '@iptvnator/pipes';
 import { SourceStatusService } from '@iptvnator/portal/shared/data-access';
-import { injectTranslationTick } from '@iptvnator/services';
+import { injectTranslationTick, SettingsStore } from '@iptvnator/services';
 import {
     isPortalAccountPlaylist,
     PlaylistMeta,
@@ -74,6 +74,7 @@ export class SourceRowComponent {
     private readonly languageTick = injectTranslationTick();
     private readonly clipboard = inject(Clipboard);
     private readonly notifications = inject(NotificationService);
+    private readonly settingsStore = inject(SettingsStore);
     private readonly menuTrigger = viewChild(MatMenuTrigger);
 
     readonly playlist = input.required<PlaylistMeta>();
@@ -115,6 +116,15 @@ export class SourceRowComponent {
     });
     readonly canRecheck = computed(() =>
         this.statusService.tracks(this.playlist())
+    );
+    /** Only M3U sources can open the app on launch. */
+    readonly canBeDefault = computed(
+        () => !isPortalAccountPlaylist(this.playlist())
+    );
+    readonly isDefault = computed(
+        () =>
+            this.canBeDefault() &&
+            this.settingsStore.defaultPlaylistId?.() === this.playlist()._id
     );
     readonly copyUrl = computed(() => sourceCopyUrl(this.playlist()));
     readonly hasAccountInfo = computed(() =>
@@ -193,6 +203,13 @@ export class SourceRowComponent {
             event.preventDefault();
             this.refreshRequested.emit();
         }
+    }
+
+    /** One playlist at a time: marking another replaces the previous mark. */
+    toggleDefault(): void {
+        void this.settingsStore.updateSettings({
+            defaultPlaylistId: this.isDefault() ? null : this.playlist()._id,
+        });
     }
 
     recheck(): void {
