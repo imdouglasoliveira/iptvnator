@@ -171,3 +171,15 @@ workers built by `build-worker.js` (esbuild, `node18`) were already native. On
 inlined `__awaiter` gone); neither main-process CPU time to `did-finish-load`
 nor the J1 launch journey's wall-clock changed measurably in an interleaved
 A/B, and J1's counters were identical.
+
+## Error journal
+
+The main process, the workers and the renderer (`ErrorHandler` and
+`console-message`) append errors to `userData/logs/errors.jsonl`, one JSON
+line each (`apps/electron-backend/src/app/services/error-journal.ts`). At 2 MB
+the file rotates to `errors.1.jsonl` and `errors.2.jsonl` (3 files in all,
+the oldest is dropped), and at most 200 lines per minute are written; the lines
+over it are counted in `dropped`. Every field goes through
+`redactSensitiveData` from `@iptvnator/shared/logging` and is length-capped,
+so URLs, credentials and titles do not reach the file. Read it first when a user
+reports a silent failure.

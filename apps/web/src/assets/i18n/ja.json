@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "変更がなければ更新をスキップ",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "デスクトップアプリで、ソースが変わっていないM3Uプレイリストを再構築しません。",
         "LOW_END_MODE": "軽量モード",
-        "LOW_END_MODE_DESCRIPTION": "ぼかし、アニメーション、大きな影、背景画像をなくして、低スペックのパソコンでも快適に動かします。自動は、メモリ4.5 GB以下または2コア以下のパソコンで有効になり、VLCがあれば一度だけ既定のプレーヤーにします。",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "自動",
         "LOW_END_MODE_ON": "オン",
         "LOW_END_MODE_OFF": "オフ",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "エピソードの終了直前に、プレーヤーの隅に次のエピソードを表示します。",
         "FULLSCREEN_CHANNEL_PANEL": "全画面表示でのチャンネル・エピソードリスト",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "全画面表示中に左端にマウスを置く、クリックする、または C キーを押すと、ライブ配信のチャンネルリストやシリーズのエピソードリストが表示され、全画面表示のまま切り替えられます。",
-        "STREAM_FORMAT_DESCRIPTION": "デフォルトのストリーム形式を選択（Xtream）",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "アプリケーションの言語を選択",
         "THEME_DESCRIPTION": "アプリケーションの視覚テーマを選択",
         "THEME_ACCENT": "アクセントカラー",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "アプリケーションの現在のバージョン",
         "ABOUT_SUBTITLE": "バージョン、プロジェクトのリンク、IPTVnatorをサポートする方法。",
         "EMBEDDED_MPV_NOTICE_TITLE": "組み込みMPVランタイム",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "デスクトップ版のビルドには、実験的な組み込みMPVプレーヤー用のlibmpvおよびFFmpegライブラリを同梱できます。MPVアプリを別途インストールする必要はありません。フォールバックとして外部MPVおよびVLCも引き続き利用できます。",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "プロジェクトとコミュニティ",
         "COMMUNITY_DESCRIPTION": "リポジトリにスターを付けたり、ブログを読んだり、Telegramグループに参加して最新情報やサポートを受け取れます。",
         "LINK_BLOG": "ブログ",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "メディア処理",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "このストリームのコンテナはブラウザプレーヤーでサポートされていない可能性があります",
-            "DESCRIPTION": "ブラウザプレーヤーでは、このコンテナをアプリ内でデコードできない場合があります。より広いコーデック対応が必要な場合は、ストリーム URL をコピーして MPV、VLC、IINA などの外部プレーヤーで開いてください。"
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "このストリームのコーデックはブラウザプレーヤーでサポートされていない可能性があります",
-            "DESCRIPTION": "このストリームには、ブラウザプレーヤーでデコードできない可能性があるコーデックが含まれています。ストリーム URL をコピーして、MPV、VLC、IINA などの外部プレーヤーで開いてください。"
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "ブラウザプレーヤーでこのストリームをデコードできませんでした",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "ブラウザプレーヤーがこのストリームにアクセスできませんでした",
-            "DESCRIPTION": "リクエストが CORS、混在コンテンツ、またはプロバイダーのヘッダー/プロキシ制限でブロックされている可能性があります。MPV または VLC なら、ブラウザプレーヤーのアクセス制限を回避できることがあります。",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "リクエストが CORS、混在コンテンツ、またはプロバイダーのヘッダー/プロキシ制限でブロックされている可能性があります。PWA は外部プレーヤーを直接起動できないため、「ストリーム URL をコピー」を使い、MPV、VLC、IINA などのプレーヤーで手動で開いてください。"
         },
         "UNTRANSFERABLE_DESCRIPTION": "この保護されたストリームには、ストリーム URL と一緒に引き渡せない再生設定が必要です。",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "動画は外部プレーヤーのウィンドウで再生中です。",
-            "INSTALL_HINT": "MPV または VLC がシステムに正しくインストールされていることを確認してください。",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "インストール手順",
             "DONT_SHOW_AGAIN": "今後表示しない"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "バージョン {{version}} の変更点",
         "SERVER_MIGRATION": "サーバーに移すと、どのデバイスでも使えます",
         "EXTERNAL_PLAYER_TITLE": "外部プレーヤーで再生中",
-        "EXTERNAL_PLAYER": "ストリームは MPV または VLC の別ウィンドウで再生されます",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "シーズン {{season}} · 第 {{episode}} 話",
         "EPISODE": "第 {{episode}} 話",
         "TRAILER": "YouTube から再生",

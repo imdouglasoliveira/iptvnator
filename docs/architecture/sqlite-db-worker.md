@@ -918,6 +918,19 @@ unique identity `(playlist_id, type, xtream_id)` makes a repeated write one row.
   Without the bridge methods (PWA) `RuntimeCapabilitiesService.supportsM3uCatalogFavorites`
   is false and the heart keeps using the JSON through `FavoritesActions`.
 
+### Busy retry on the favorite write
+
+`DB_M3U_CATALOG_FAVORITE_SET` runs through `setM3uCatalogFavoriteWithRetry`,
+which wraps the write in `withBusyRetry`
+(`database/operations/busy-retry.ts`). While the EPG import holds the write
+lock, SQLite answers `SQLITE_BUSY`; each attempt sets `busy_timeout` to
+250 ms (restored afterwards) and the write is one `immediate` transaction.
+Between attempts the worker waits on a timer with growing, jittered delays
+(100 ms to 2 s), so it keeps serving other messages; the total budget is 60 s,
+after which the error carries `retried`. The favorites snapshot update runs
+after the commit. The renderer heart is optimistic until the answer, and a
+failure goes to the error journal.
+
 ## M3U Catalog Snapshots
 
 Large M3U playlists persist a derived catalog snapshot in SQLite so reopening a
