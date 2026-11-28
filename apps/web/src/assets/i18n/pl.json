@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Pomijaj odświeżanie, gdy nic się nie zmieniło",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "W aplikacji na komputer nie buduje ponownie listy M3U, gdy jej źródło się nie zmieniło.",
         "LOW_END_MODE": "Tryb lekki",
-        "LOW_END_MODE_DESCRIPTION": "Usuwa rozmycie, animacje, duże cienie i obrazy tła, aby aplikacja działała lepiej na słabych komputerach. Automatyczny włącza go na komputerach z pamięcią do 4,5 GB lub 2 rdzeniami, a potem jednorazowo ustawia VLC jako domyślny odtwarzacz, jeśli jest zainstalowany.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Automatyczny",
         "LOW_END_MODE_ON": "Włączony",
         "LOW_END_MODE_OFF": "Wyłączony",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "Pokazuj następny odcinek w rogu odtwarzacza krótko przed końcem odcinka.",
         "FULLSCREEN_CHANNEL_PANEL": "Lista kanałów i odcinków w trybie pełnoekranowym",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "W trybie pełnoekranowym przytrzymaj mysz przy lewej krawędzi, kliknij ją lub naciśnij C, aby wysunąć listę kanałów transmisji na żywo lub listę odcinków serialu i przełączać bez wychodzenia z pełnego ekranu.",
-        "STREAM_FORMAT_DESCRIPTION": "Wybierz domyślny format strumienia (xtream)",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Wybierz język aplikacji",
         "THEME_DESCRIPTION": "Wybierz motyw wizualny aplikacji",
         "THEME_ACCENT": "Kolor akcentu",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Aktualna wersja aplikacji",
         "ABOUT_SUBTITLE": "Wersja, linki do projektu i sposoby wsparcia IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Środowisko wbudowanego MPV",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Wersje desktopowe mogą zawierać dołączone biblioteki libmpv i FFmpeg dla eksperymentalnego wbudowanego odtwarzacza MPV. Użytkownicy nie muszą oddzielnie instalować aplikacji MPV; zewnętrzne MPV i VLC pozostają dostępne jako odtwarzacze zapasowe.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Projekt i społeczność",
         "COMMUNITY_DESCRIPTION": "Daj gwiazdkę repozytorium, czytaj bloga lub dołącz do grupy Telegram, aby otrzymywać aktualizacje i pomoc.",
         "LINK_BLOG": "Blog",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Przetwarzanie multimediów",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "Ten kontener strumienia prawdopodobnie nie jest obsługiwany przez odtwarzacz przeglądarkowy",
-            "DESCRIPTION": "Odtwarzacz przeglądarkowy może nie zdekodować tego kontenera bezpośrednio w aplikacji. Skopiuj URL strumienia i otwórz go w zewnętrznym odtwarzaczu, takim jak MPV, VLC lub IINA, aby skorzystać z szerszej obsługi kodeków."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "Ten kodek strumienia prawdopodobnie nie jest obsługiwany przez odtwarzacz przeglądarkowy",
-            "DESCRIPTION": "Strumień zgłasza kodeki, których odtwarzacz przeglądarkowy może nie zdekodować. Skopiuj URL strumienia i otwórz go w zewnętrznym odtwarzaczu, takim jak MPV, VLC lub IINA."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "Odtwarzacz przeglądarkowy nie mógł zdekodować tego strumienia",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "Odtwarzacz przeglądarkowy nie mógł uzyskać dostępu do tego strumienia",
-            "DESCRIPTION": "Żądanie może być blokowane przez CORS, treści mieszane albo ograniczenia dostawcy dotyczące nagłówków lub proxy. MPV lub VLC często potrafią ominąć ograniczenia dostępu odtwarzacza przeglądarkowego.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "Żądanie może być blokowane przez CORS, treści mieszane albo ograniczenia dostawcy dotyczące nagłówków lub proxy. PWA nie może bezpośrednio uruchamiać zewnętrznych odtwarzaczy; użyj akcji „Kopiuj URL strumienia” i otwórz go ręcznie w MPV, VLC, IINA lub innym odtwarzaczu."
         },
         "UNTRANSFERABLE_DESCRIPTION": "Ten chroniony strumień wymaga konfiguracji odtwarzania, której nie można przenieść razem z URL-em strumienia.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "Wideo jest odtwarzane w oknie zewnętrznego odtwarzacza.",
-            "INSTALL_HINT": "Upewnij się, że MPV lub VLC jest poprawnie zainstalowany w systemie.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Instrukcje instalacji",
             "DONT_SHOW_AGAIN": "Nie pokazuj ponownie"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "Zmiany w wersji {{version}}",
         "SERVER_MIGRATION": "Przenieś je na serwer, aby używać ich na każdym urządzeniu",
         "EXTERNAL_PLAYER_TITLE": "Odtwarzanie w zewnętrznym odtwarzaczu",
-        "EXTERNAL_PLAYER": "Strumień jest odtwarzany w MPV lub VLC, w osobnym oknie",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "Sezon {{season}} · Odcinek {{episode}}",
         "EPISODE": "Odcinek {{episode}}",
         "TRAILER": "Odtwarzane z YouTube",

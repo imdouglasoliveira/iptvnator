@@ -2668,6 +2668,34 @@ whole-list lookups. The renderer reads it through the preload
 (`isM3uActiveOnlyEpgDisabled`) on every call; the web runtime has no bridge, so
 it always uses the active-only path.
 
+## Default playlist and live group filter
+
+- **Default playlist.** `Settings.defaultPlaylistId` (null by default) is set
+  by "Always open this list" in the source row menu and shown as a mark in the
+  settings. `WorkspaceStartupPreferencesService.resolveInitialWorkspacePath`
+  checks it first, before the last route and the first-view choice, and opens
+  `/workspace/playlists/<id>/<section>`, with the remembered section of that
+  list or `all`. A mark whose playlist no longer exists is cleared. The rail
+  keeps the remembered sections (Movies and Series) while the list loads, and an
+  empty row set is no longer read as a count of zero. List load time itself is
+  PLAN-010.
+- **Live group filter.** "All channels" has a bar with Favorites, All and the
+  playlist groups (`live-group-filter`), each with its count; the choice
+  filters the existing virtual list beside the player. It lives in the URL as
+  `?group=<group title>`, and Favorites uses `?group=__favorites__`
+  (`LIVE_FAVORITES_GROUP`). A value that is not a group of the list is
+  ignored, so Back restores the group and a stale link shows every channel.
+- **EPG of the lists' channels only.** `Settings.epgOnlyPlaylistChannels`
+  (on by default, off restores the full import) makes the XMLTV import filter
+  channels in staging, before the commit: it keeps a channel that matches a
+  `tvg-id`, `tvg-name` or name of the lists, a manual mapping or an Xtream
+  id, and imports everything if the set cannot be built
+  (`workers/epg-channel-filter.ts`).
+- **EPG refresh.** A source refreshes at most every `Settings.epgRefreshHours`
+  (default 24, from 6 to 720; `libs/shared/interfaces/src/lib/epg-refresh.util.ts`).
+  A failed or interrupted import waits `EPG_FAILURE_RETRY_HOURS` (6 h). The
+  startup check runs after the list opens, not during the opening.
+
 ## Desktop source health
 
 The source switcher and Sources rows share `SourceHealthService` in portal

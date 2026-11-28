@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Пропускаць абнаўленне, калі нічога не змянілася",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "У праграме для камп'ютара не перабудоўваць плэйліст M3U, калі яго крыніца не змянілася.",
         "LOW_END_MODE": "Лёгкі рэжым",
-        "LOW_END_MODE_DESCRIPTION": "Выдаляе размыццё, анімацыі, вялікія цені і фонавыя відарысы, каб лепш працаваць на слабых кампутарах. Аўтаматычны рэжым уключаецца на кампутарах з памяццю да 4,5 ГБ або 2 ядрамі, а потым адзін раз робіць VLC плэерам па змаўчанні, калі ён усталяваны.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Аўтаматычна",
         "LOW_END_MODE_ON": "Уключана",
         "LOW_END_MODE_OFF": "Выключана",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "Паказваць наступны эпізод у куце плэера незадоўга да канца эпізоду.",
         "FULLSCREEN_CHANNEL_PANEL": "Спіс каналаў і серый у поўнаэкранным рэжыме",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "Навядзіце мыш на левы край, націсніце на яго або націсніце C у поўнаэкранным рэжыме, каб паказаць спіс каналаў прамога эфіру або спіс серый серыяла і пераключыцца, не выходзячы з поўнаэкраннага рэжыму.",
-        "STREAM_FORMAT_DESCRIPTION": "Выберыце фармат патоку па змаўчанні (xtream)",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Выбраць мову праграмы",
         "THEME_DESCRIPTION": "Выбраць візуальную тэму афармлення",
         "THEME_ACCENT": "Колер акцэнту",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Бягучая версія праграмы",
         "ABOUT_SUBTITLE": "Версія, спасылкі праекта і спосабы падтрымаць IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Асяроддзе ўбудаванага MPV",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Зборкі для настольных платформаў могуць уключаць убудаваныя бібліятэкі libmpv і FFmpeg для эксперыментальнага ўбудаванага прайгравальніка MPV. Карыстальнікам не трэба ўсталёўваць праграму MPV асобна; знешнія MPV і VLC застаюцца даступнымі ў якасці запасных прайгравальнікаў.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Праект і супольнасць",
         "COMMUNITY_DESCRIPTION": "Пастаўце зорку рэпазіторыю, чытайце блог або далучайцеся да Telegram-групы для абнаўленняў і дапамогі.",
         "LINK_BLOG": "Блог",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Апрацоўка медыяданых",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "Кантэйнер гэтага патоку, верагодна, не падтрымліваецца браўзерным плэерам",
-            "DESCRIPTION": "Браўзерны плэер можа не здолець дэкадаваць гэты кантэйнер унутры праграмы. Скапіюйце URL патоку і адкрыйце яго ў знешнім плэеры, напрыклад MPV, VLC або IINA, для шырэйшай падтрымкі кодэкаў."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "Кодэк гэтага патоку, верагодна, не падтрымліваецца браўзерным плэерам",
-            "DESCRIPTION": "Паток паведамляе кодэкі, якія браўзерны плэер можа не здолець дэкадаваць. Скапіюйце URL патоку і адкрыйце яго ў знешнім плэеры, напрыклад MPV, VLC або IINA."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "Браўзерны плэер не змог дэкадаваць гэты паток",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "Браўзерны плэер не змог атрымаць доступ да гэтага патоку",
-            "DESCRIPTION": "Запыт можа быць заблакаваны CORS, змяшаным змесцівам або абмежаваннямі загалоўкаў/проксі правайдэра. MPV або VLC часта могуць абысці абмежаванні доступу браўзернага плэера.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "Запыт можа быць заблакаваны CORS, змяшаным змесцівам або абмежаваннямі загалоўкаў/проксі правайдэра. PWA не можа запускаць знешнія плэеры непасрэдна; скарыстайцеся дзеяннем капіявання URL патоку і адкрыйце яго ўручную ў MPV, VLC, IINA або іншым плэеры."
         },
         "UNTRANSFERABLE_DESCRIPTION": "Гэты абаронены паток патрабуе канфігурацыі прайгравання, якую нельга перадаць разам з URL патоку.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "Відэа прайграецца ў акне знешняга плэера.",
-            "INSTALL_HINT": "Пераканайцеся, што MPV або VLC правільна ўсталяваны ў вашай сістэме.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Інструкцыі па ўсталяванні",
             "DONT_SHOW_AGAIN": "Больш не паказваць"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "Змены ў версіі {{version}}",
         "SERVER_MIGRATION": "Перанясіце іх на сервер, каб карыстацца на ўсіх прыладах",
         "EXTERNAL_PLAYER_TITLE": "Прайграванне ў знешнім плэеры",
-        "EXTERNAL_PLAYER": "Струмень прайграецца ў MPV або VLC, у асобным акне",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "Сезон {{season}} · Серыя {{episode}}",
         "EPISODE": "Серыя {{episode}}",
         "TRAILER": "Прайграецца з YouTube",

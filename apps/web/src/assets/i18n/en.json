@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Skip refreshes when nothing changed",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "In the desktop app, do not rebuild an M3U playlist when its source has not changed.",
         "LOW_END_MODE": "Light mode",
-        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores, and then makes VLC the default player once if it is installed.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Automatic",
         "LOW_END_MODE_ON": "On",
         "LOW_END_MODE_OFF": "Off",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "Show the next episode in the player's corner shortly before an episode ends.",
         "FULLSCREEN_CHANNEL_PANEL": "Channel and episode list in fullscreen",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "Rest the mouse on the left edge, click it, or press C while in fullscreen to slide in the channel list of a live stream or the episode list of a series and switch without leaving fullscreen.",
-        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails in MPV, VLC or Embedded MPV, stop the player, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Select language of the application",
         "THEME_DESCRIPTION": "Select visual theme of the application",
         "THEME_ACCENT": "Accent color",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Current version of the application",
         "ABOUT_SUBTITLE": "Version, project links and ways to support IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Embedded MPV runtime",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; external MPV and VLC remain available as fallback players.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Project & community",
         "COMMUNITY_DESCRIPTION": "Star the repository, read the blog or join the Telegram group for updates and help.",
         "LINK_BLOG": "Blog",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Media processing",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "This stream container is likely unsupported by the browser player",
-            "DESCRIPTION": "The browser player may not decode this container inline. Copy the stream URL and open it in an external player such as MPV, VLC, or IINA for broader codec support."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "This stream codec is likely unsupported by the browser player",
-            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Copy the stream URL and open it in an external player such as MPV, VLC, or IINA."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "The browser player could not decode this stream",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "The browser player could not access this stream",
-            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. MPV or VLC can often bypass browser-player access limits.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. The PWA cannot launch external players directly; use the Copy stream URL action and open it manually in MPV, VLC, IINA, or another player."
         },
         "UNTRANSFERABLE_DESCRIPTION": "This protected stream requires playback configuration that cannot be transferred with the stream URL.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "The video is playing in the external player window.",
-            "INSTALL_HINT": "Make sure that MPV or VLC is installed correctly on your system.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Installation instructions",
             "DONT_SHOW_AGAIN": "Don't show again"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "Changes in version {{version}}",
         "SERVER_MIGRATION": "Move them to the server to use them on every device",
         "EXTERNAL_PLAYER_TITLE": "Playing in external player",
-        "EXTERNAL_PLAYER": "The stream plays in MPV or VLC, in its own window",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "Season {{season}} · Episode {{episode}}",
         "EPISODE": "Episode {{episode}}",
         "TRAILER": "Plays from YouTube",

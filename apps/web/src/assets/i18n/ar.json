@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "تخطي التحديث عند عدم وجود تغيير",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "في تطبيق سطح المكتب، لا تعِد بناء قائمة M3U إذا لم يتغير مصدرها.",
         "LOW_END_MODE": "الوضع الخفيف",
-        "LOW_END_MODE_DESCRIPTION": "يزيل التمويه والحركات والظلال الكبيرة وصور الخلفية ليعمل بشكل أفضل على الأجهزة الضعيفة. يفعّله الوضع التلقائي للأجهزة بذاكرة حتى 4.5 غيغابايت أو نواتين، ثم يجعل VLC المشغّل الافتراضي مرة واحدة إن كان مثبتاً.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "تلقائي",
         "LOW_END_MODE_ON": "مفعّل",
         "LOW_END_MODE_OFF": "متوقف",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "عرض الحلقة التالية في زاوية المشغل قبل انتهاء الحلقة بقليل.",
         "FULLSCREEN_CHANNEL_PANEL": "قائمة القنوات والحلقات في وضع ملء الشاشة",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "ضع الماوس على الحافة اليسرى أو انقر عليها أو اضغط C في وضع ملء الشاشة لإظهار قائمة قنوات البث المباشر أو قائمة حلقات المسلسل والتبديل دون مغادرة وضع ملء الشاشة.",
-        "STREAM_FORMAT_DESCRIPTION": "اختر تنسيق البث الافتراضي (xtream)",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "اختر لغة التطبيق",
         "THEME_DESCRIPTION": "اختر السمة البصرية للتطبيق",
         "THEME_ACCENT": "لون التمييز",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "الإصدار الحالي للتطبيق",
         "ABOUT_SUBTITLE": "الإصدار وروابط المشروع وطرق دعم IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "بيئة تشغيل MPV المضمّنة",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "يمكن أن تتضمن إصدارات سطح المكتب مكتبتي libmpv و FFmpeg المرفقتين لمشغل MPV المضمّن التجريبي. لا يحتاج المستخدمون إلى تثبيت تطبيق MPV بشكل منفصل؛ ويبقى MPV و VLC الخارجيان متاحين كمشغلين احتياطيين.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "المشروع والمجتمع",
         "COMMUNITY_DESCRIPTION": "ضع نجمة على المستودع، أو اقرأ المدونة، أو انضم إلى مجموعة Telegram للحصول على التحديثات والمساعدة.",
         "LINK_BLOG": "المدونة",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "معالجة الوسائط",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "قد لا تكون حاوية هذا البث مدعومة في مشغل المتصفح",
-            "DESCRIPTION": "قد لا يستطيع مشغل المتصفح فك ترميز هذه الحاوية داخل التطبيق. انسخ رابط البث وافتحه في مشغل خارجي مثل MPV أو VLC أو IINA للحصول على دعم أوسع للترميزات."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "قد لا يكون ترميز هذا البث مدعومًا في مشغل المتصفح",
-            "DESCRIPTION": "يعلن هذا البث عن ترميزات قد لا يستطيع مشغل المتصفح فك ترميزها. انسخ رابط البث وافتحه في مشغل خارجي مثل MPV أو VLC أو IINA."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "تعذر على مشغل المتصفح فك ترميز هذا البث",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "تعذر على مشغل المتصفح الوصول إلى هذا البث",
-            "DESCRIPTION": "قد يكون الطلب محظورًا بسبب CORS أو المحتوى المختلط أو قيود الترويسات/الوكيل لدى المزود. يستطيع MPV أو VLC غالبًا تجاوز قيود وصول مشغل المتصفح.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "قد يكون الطلب محظورًا بسبب CORS أو المحتوى المختلط أو قيود الترويسات/الوكيل لدى المزود. لا يمكن لتطبيق PWA تشغيل المشغلات الخارجية مباشرة؛ استخدم إجراء نسخ رابط البث وافتحه يدويًا في MPV أو VLC أو IINA أو مشغل آخر."
         },
         "UNTRANSFERABLE_DESCRIPTION": "يتطلب هذا البث المحمي إعداد تشغيل لا يمكن نقله مع رابط البث.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "يتم تشغيل الفيديو في نافذة المشغل الخارجي.",
-            "INSTALL_HINT": "تأكد من تثبيت MPV أو VLC بشكل صحيح على نظامك.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "تعليمات التثبيت",
             "DONT_SHOW_AGAIN": "عدم الإظهار مرة أخرى"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "التغييرات في الإصدار {{version}}",
         "SERVER_MIGRATION": "انقلها إلى الخادم لاستخدامها على كل جهاز",
         "EXTERNAL_PLAYER_TITLE": "التشغيل في مشغل خارجي",
-        "EXTERNAL_PLAYER": "يُشغَّل البث في MPV أو VLC في نافذة مستقلة",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "الموسم {{season}} · الحلقة {{episode}}",
         "EPISODE": "الحلقة {{episode}}",
         "TRAILER": "يُشغَّل من YouTube",

@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Vernieuwen overslaan als er niets is veranderd",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "In de desktop-app een M3U-afspeellijst niet opnieuw opbouwen als de bron niet is veranderd.",
         "LOW_END_MODE": "Lichte modus",
-        "LOW_END_MODE_DESCRIPTION": "Verwijdert vervaging, animaties, grote schaduwen en achtergrondafbeeldingen zodat de app beter draait op zwakke computers. Automatisch zet dit aan bij computers met maximaal 4,5 GB geheugen of 2 kernen en maakt daarna eenmalig VLC de standaardspeler, als die is geïnstalleerd.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Automatisch",
         "LOW_END_MODE_ON": "Aan",
         "LOW_END_MODE_OFF": "Uit",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "Toon de volgende aflevering in de hoek van de speler kort voordat een aflevering eindigt.",
         "FULLSCREEN_CHANNEL_PANEL": "Zender- en afleveringenlijst in volledig scherm",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "Laat de muis op de linkerrand rusten, klik erop of druk op C in volledig scherm om de zenderlijst van een live-uitzending of de afleveringenlijst van een serie te tonen en te wisselen zonder het volledige scherm te verlaten.",
-        "STREAM_FORMAT_DESCRIPTION": "Selecteer het standaard streamformaat (xtream)",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Selecteer de taal van de applicatie",
         "THEME_DESCRIPTION": "Kies het visuele thema van de applicatie",
         "THEME_ACCENT": "Accentkleur",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Huidige versie van de applicatie",
         "ABOUT_SUBTITLE": "Versie, projectlinks en manieren om IPTVnator te ondersteunen.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Ingebedde MPV-runtime",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop-builds kunnen meegeleverde libmpv- en FFmpeg-bibliotheken bevatten voor de experimentele Embedded MPV-speler. Gebruikers hoeven de MPV-app niet apart te installeren; externe MPV en VLC blijven beschikbaar als terugvalspelers.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Project & community",
         "COMMUNITY_DESCRIPTION": "Geef de repository een ster, lees de blog of word lid van de Telegram-groep voor updates en hulp.",
         "LINK_BLOG": "Blog",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Mediaverwerking",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "Deze streamcontainer wordt waarschijnlijk niet ondersteund door de browserspeler",
-            "DESCRIPTION": "De browserspeler kan deze container mogelijk niet inline decoderen. Kopieer de stream-URL en open deze in een externe speler zoals MPV, VLC of IINA voor bredere codec-ondersteuning."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "Deze streamcodec wordt waarschijnlijk niet ondersteund door de browserspeler",
-            "DESCRIPTION": "De stream meldt codecs die de browserspeler mogelijk niet kan decoderen. Kopieer de stream-URL en open deze in een externe speler zoals MPV, VLC of IINA."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "De browserspeler kon deze stream niet decoderen",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "De browserspeler kon deze stream niet openen",
-            "DESCRIPTION": "De aanvraag kan worden geblokkeerd door CORS, gemengde inhoud of beperkingen van de provider voor headers of proxy. MPV of VLC kan toegangsbeperkingen van de browserspeler vaak omzeilen.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "De aanvraag kan worden geblokkeerd door CORS, gemengde inhoud of beperkingen van de provider voor headers of proxy. De PWA kan externe spelers niet rechtstreeks starten; gebruik Stream-URL kopiëren en open deze handmatig in MPV, VLC, IINA of een andere speler."
         },
         "UNTRANSFERABLE_DESCRIPTION": "Deze beveiligde stream vereist afspeelconfiguratie die niet met de stream-URL kan worden overgedragen.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "De video wordt afgespeeld in het venster van de externe speler.",
-            "INSTALL_HINT": "Controleer of MPV of VLC correct op uw systeem is geïnstalleerd.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Installatie-instructies",
             "DONT_SHOW_AGAIN": "Niet meer tonen"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "Wijzigingen in versie {{version}}",
         "SERVER_MIGRATION": "Verplaats ze naar de server om ze op elk apparaat te gebruiken",
         "EXTERNAL_PLAYER_TITLE": "Afspelen in externe speler",
-        "EXTERNAL_PLAYER": "De stream speelt in MPV of VLC, in een eigen venster",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "Seizoen {{season}} · Aflevering {{episode}}",
         "EPISODE": "Aflevering {{episode}}",
         "TRAILER": "Speelt af via YouTube",

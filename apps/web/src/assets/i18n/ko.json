@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "변경이 없으면 새로고침 건너뛰기",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "데스크톱 앱에서 소스가 바뀌지 않은 M3U 재생목록은 다시 만들지 않습니다.",
         "LOW_END_MODE": "경량 모드",
-        "LOW_END_MODE_DESCRIPTION": "흐림 효과, 애니메이션, 큰 그림자, 배경 이미지를 없애 사양이 낮은 컴퓨터에서 더 잘 동작합니다. 자동은 메모리 4.5 GB 이하 또는 2코어 이하 컴퓨터에서 켜지고, VLC가 설치되어 있으면 한 번만 기본 플레이어로 지정합니다.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "자동",
         "LOW_END_MODE_ON": "켜짐",
         "LOW_END_MODE_OFF": "꺼짐",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "에피소드가 끝나기 직전에 플레이어 모서리에 다음 에피소드를 표시합니다.",
         "FULLSCREEN_CHANNEL_PANEL": "전체 화면에서 채널 및 에피소드 목록",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "전체 화면에서 마우스를 왼쪽 가장자리에 두거나 클릭하거나 C 키를 누르면 라이브 방송의 채널 목록이나 시리즈의 에피소드 목록이 나타나 전체 화면을 벗어나지 않고 전환할 수 있습니다.",
-        "STREAM_FORMAT_DESCRIPTION": "기본 스트림 형식 선택 (xtream)",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "애플리케이션 언어 선택",
         "THEME_DESCRIPTION": "애플리케이션의 시각적 테마 선택",
         "THEME_ACCENT": "강조 색상",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "애플리케이션의 현재 버전",
         "ABOUT_SUBTITLE": "버전, 프로젝트 링크 및 IPTVnator를 후원하는 방법.",
         "EMBEDDED_MPV_NOTICE_TITLE": "내장 MPV 런타임",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "데스크톱 빌드에는 실험적인 내장 MPV 플레이어를 위해 번들된 libmpv 및 FFmpeg 라이브러리가 포함될 수 있습니다. 사용자는 MPV 앱을 별도로 설치할 필요가 없으며, 외부 MPV와 VLC는 폴백 플레이어로 계속 사용할 수 있습니다.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "프로젝트 및 커뮤니티",
         "COMMUNITY_DESCRIPTION": "저장소에 별표를 누르거나, 블로그를 읽거나, Telegram 그룹에 참여하여 업데이트와 도움을 받으세요.",
         "LINK_BLOG": "블로그",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "미디어 처리",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "이 스트림 컨테이너는 브라우저 플레이어에서 지원되지 않을 수 있습니다",
-            "DESCRIPTION": "브라우저 플레이어가 이 컨테이너를 앱 안에서 디코딩하지 못할 수 있습니다. 더 넓은 코덱 지원이 필요하면 스트림 URL을 복사해 MPV, VLC, IINA 같은 외부 플레이어에서 여세요."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "이 스트림 코덱은 브라우저 플레이어에서 지원되지 않을 수 있습니다",
-            "DESCRIPTION": "이 스트림에는 브라우저 플레이어가 디코딩하지 못할 수 있는 코덱이 포함되어 있습니다. 스트림 URL을 복사해 MPV, VLC, IINA 같은 외부 플레이어에서 여세요."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "브라우저 플레이어가 이 스트림을 디코딩하지 못했습니다",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "브라우저 플레이어가 이 스트림에 접근할 수 없습니다",
-            "DESCRIPTION": "요청이 CORS, 혼합 콘텐츠 또는 제공업체의 헤더/프록시 제한으로 차단되었을 수 있습니다. MPV 또는 VLC는 브라우저 플레이어의 접근 제한을 우회할 수 있는 경우가 많습니다.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "요청이 CORS, 혼합 콘텐츠 또는 제공업체의 헤더/프록시 제한으로 차단되었을 수 있습니다. PWA는 외부 플레이어를 직접 실행할 수 없으므로, 스트림 URL 복사 작업을 사용한 뒤 MPV, VLC, IINA 또는 다른 플레이어에서 수동으로 여세요."
         },
         "UNTRANSFERABLE_DESCRIPTION": "이 보호된 스트림에는 스트림 URL과 함께 전달할 수 없는 재생 구성이 필요합니다.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "외부 플레이어 창에서 비디오를 재생하고 있습니다.",
-            "INSTALL_HINT": "시스템에 MPV 또는 VLC가 올바르게 설치되어 있는지 확인하세요.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "설치 안내",
             "DONT_SHOW_AGAIN": "다시 표시 안 함"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "버전 {{version}}의 변경 사항",
         "SERVER_MIGRATION": "서버로 옮기면 모든 기기에서 사용할 수 있습니다",
         "EXTERNAL_PLAYER_TITLE": "외부 플레이어에서 재생 중",
-        "EXTERNAL_PLAYER": "스트림은 MPV 또는 VLC의 별도 창에서 재생됩니다",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "시즌 {{season}} · {{episode}}화",
         "EPISODE": "{{episode}}화",
         "TRAILER": "YouTube에서 재생",

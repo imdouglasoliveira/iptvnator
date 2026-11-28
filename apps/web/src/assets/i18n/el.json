@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Παράλειψη ανανέωσης όταν δεν άλλαξε κάτι",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "Στην εφαρμογή υπολογιστή, δεν ξαναχτίζει τη λίστα M3U όταν η πηγή της δεν έχει αλλάξει.",
         "LOW_END_MODE": "Ελαφρύς τρόπος",
-        "LOW_END_MODE_DESCRIPTION": "Αφαιρεί θόλωμα, κινούμενα εφέ, μεγάλες σκιές και εικόνες φόντου για καλύτερη απόδοση σε αδύναμους υπολογιστές. Το Αυτόματο τον ενεργοποιεί σε υπολογιστές με έως 4,5 GB μνήμης ή 2 πυρήνες και μετά ορίζει μία φορά το VLC ως προεπιλεγμένο πρόγραμμα αναπαραγωγής, αν είναι εγκατεστημένο.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Αυτόματο",
         "LOW_END_MODE_ON": "Ενεργό",
         "LOW_END_MODE_OFF": "Ανενεργό",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "Εμφάνιση του επόμενου επεισοδίου στη γωνία του προγράμματος αναπαραγωγής λίγο πριν το τέλος ενός επεισοδίου.",
         "FULLSCREEN_CHANNEL_PANEL": "Λίστα καναλιών και επεισοδίων σε πλήρη οθόνη",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "Αφήστε το ποντίκι στην αριστερή άκρη, κάντε κλικ σε αυτήν ή πατήστε C σε πλήρη οθόνη για να εμφανίσετε τη λίστα καναλιών μιας ζωντανής ροής ή τη λίστα επεισοδίων μιας σειράς και να αλλάξετε χωρίς να βγείτε από την πλήρη οθόνη.",
-        "STREAM_FORMAT_DESCRIPTION": "Επιλογή προεπιλεγμένης μορφής ροής (xtream)",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Επιλέξτε τη γλώσσα της εφαρμογής",
         "THEME_DESCRIPTION": "Επιλέξτε οπτικό θέμα της εφαρμογής",
         "THEME_ACCENT": "Χρώμα έμφασης",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Τρέχουσα έκδοση της εφαρμογής",
         "ABOUT_SUBTITLE": "Έκδοση, σύνδεσμοι έργου και τρόποι υποστήριξης του IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Ενσωματωμένος χρόνος εκτέλεσης MPV",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Οι εκδόσεις desktop μπορούν να περιλαμβάνουν τις ενσωματωμένες βιβλιοθήκες libmpv και FFmpeg για το πειραματικό ενσωματωμένο πρόγραμμα αναπαραγωγής MPV. Οι χρήστες δεν χρειάζεται να εγκαταστήσουν ξεχωριστά την εφαρμογή MPV· τα εξωτερικά MPV και VLC παραμένουν διαθέσιμα ως εναλλακτικά προγράμματα αναπαραγωγής.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Έργο και κοινότητα",
         "COMMUNITY_DESCRIPTION": "Δώστε αστέρι στο αποθετήριο, διαβάστε το blog ή συμμετέχετε στην ομάδα Telegram για ενημερώσεις και βοήθεια.",
         "LINK_BLOG": "Blog",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Επεξεργασία πολυμέσων",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "Αυτό το container ροής πιθανότατα δεν υποστηρίζεται από τον player του browser",
-            "DESCRIPTION": "Ο player του browser μπορεί να μην αποκωδικοποιεί αυτό το container εντός της εφαρμογής. Αντιγράψτε το URL της ροής και ανοίξτε το σε εξωτερικό player όπως MPV, VLC ή IINA για ευρύτερη υποστήριξη codecs."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "Αυτό το codec ροής πιθανότατα δεν υποστηρίζεται από τον player του browser",
-            "DESCRIPTION": "Η ροή δηλώνει codecs που ο player του browser μπορεί να μην αποκωδικοποιεί. Αντιγράψτε το URL της ροής και ανοίξτε το σε εξωτερικό player όπως MPV, VLC ή IINA."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "Ο player του browser δεν μπόρεσε να αποκωδικοποιήσει αυτή τη ροή",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "Ο player του browser δεν μπόρεσε να αποκτήσει πρόσβαση σε αυτή τη ροή",
-            "DESCRIPTION": "Το αίτημα μπορεί να αποκλείεται από CORS, μικτό περιεχόμενο ή περιορισμούς header/proxy του παρόχου. Το MPV ή το VLC συχνά μπορούν να παρακάμψουν τα όρια πρόσβασης του προγράμματος αναπαραγωγής του browser.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "Το αίτημα μπορεί να αποκλείεται από CORS, μικτό περιεχόμενο ή περιορισμούς header/proxy του παρόχου. Το PWA δεν μπορεί να ανοίξει απευθείας εξωτερικούς players· χρησιμοποιήστε την ενέργεια Αντιγραφή URL ροής και ανοίξτε το χειροκίνητα σε MPV, VLC, IINA ή άλλο player."
         },
         "UNTRANSFERABLE_DESCRIPTION": "Αυτή η προστατευμένη ροή απαιτεί ρύθμιση αναπαραγωγής που δεν μπορεί να μεταφερθεί μαζί με το URL της ροής.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "Το βίντεο αναπαράγεται στο παράθυρο του εξωτερικού προγράμματος αναπαραγωγής.",
-            "INSTALL_HINT": "Βεβαιωθείτε ότι το MPV ή το VLC είναι σωστά εγκατεστημένο στο σύστημά σας.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Οδηγίες εγκατάστασης",
             "DONT_SHOW_AGAIN": "Να μην εμφανιστεί ξανά"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "Αλλαγές στην έκδοση {{version}}",
         "SERVER_MIGRATION": "Μετακινήστε τες στον διακομιστή για να τις χρησιμοποιείτε σε κάθε συσκευή",
         "EXTERNAL_PLAYER_TITLE": "Αναπαραγωγή σε εξωτερικό πρόγραμμα",
-        "EXTERNAL_PLAYER": "Η ροή παίζει στο MPV ή στο VLC, σε δικό της παράθυρο",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "Σεζόν {{season}} · Επεισόδιο {{episode}}",
         "EPISODE": "Επεισόδιο {{episode}}",
         "TRAILER": "Αναπαράγεται από το YouTube",

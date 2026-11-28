@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "无变化时跳过刷新",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "在桌面应用中，M3U 播放列表的来源未变化时不重新构建。",
         "LOW_END_MODE": "轻量模式",
-        "LOW_END_MODE_DESCRIPTION": "去除模糊、动画、大阴影和背景图片，让配置较低的电脑运行更流畅。自动模式会在内存不超过 4.5 GB 或只有 2 核的电脑上开启，并在已安装 VLC 时一次性将其设为默认播放器。",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "自动",
         "LOW_END_MODE_ON": "开",
         "LOW_END_MODE_OFF": "关",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "在剧集即将结束时，在播放器角落显示下一集。",
         "FULLSCREEN_CHANNEL_PANEL": "全屏时的频道和剧集列表",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "全屏时将鼠标停在左边缘、点击它或按 C 键，即可滑出直播的频道列表或剧集的分集列表，无需退出全屏即可切换。",
-        "STREAM_FORMAT_DESCRIPTION": "选择默认的流格式（xtream）",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "选择应用程序的语言",
         "THEME_DESCRIPTION": "选择应用程序的视觉主题",
         "THEME_ACCENT": "强调色",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "应用程序的当前版本",
         "ABOUT_SUBTITLE": "版本、项目链接以及支持 IPTVnator 的方式。",
         "EMBEDDED_MPV_NOTICE_TITLE": "嵌入式 MPV 运行时",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "桌面构建版本可包含捆绑的 libmpv 和 FFmpeg 库，用于实验性的嵌入式 MPV 播放器。用户无需单独安装 MPV 应用；外部 MPV 和 VLC 仍可作为备用播放器使用。",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "项目与社区",
         "COMMUNITY_DESCRIPTION": "为仓库点星、阅读博客或加入 Telegram 群组，以获取更新和帮助。",
         "LINK_BLOG": "博客",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "媒体处理",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "浏览器播放器可能不支持此流容器",
-            "DESCRIPTION": "浏览器播放器可能无法在应用内解码此容器。复制流 URL，并用 MPV、VLC 或 IINA 等外部播放器打开，可获得更广泛的编解码支持。"
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "浏览器播放器可能不支持此流编码",
-            "DESCRIPTION": "该流声明的编解码器可能无法被浏览器播放器解码。复制流 URL，并用 MPV、VLC 或 IINA 等外部播放器打开。"
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "浏览器播放器无法解码此流",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "浏览器播放器无法访问此流",
-            "DESCRIPTION": "请求可能被 CORS、混合内容或提供商的请求头/代理限制阻止。MPV 或 VLC 通常可以绕过浏览器播放器的访问限制。",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "请求可能被 CORS、混合内容或提供商的请求头/代理限制阻止。PWA 无法直接启动外部播放器；请使用“复制流 URL”操作，并手动在 MPV、VLC、IINA 或其他播放器中打开。"
         },
         "UNTRANSFERABLE_DESCRIPTION": "此受保护的流需要无法随流 URL 一起传递的播放配置。",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "视频正在外部播放器窗口中播放。",
-            "INSTALL_HINT": "请确保您的系统上已正确安装 MPV 或 VLC。",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "安装说明",
             "DONT_SHOW_AGAIN": "不再显示"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "版本 {{version}} 的变更",
         "SERVER_MIGRATION": "移到服务器后即可在所有设备上使用",
         "EXTERNAL_PLAYER_TITLE": "正在外部播放器中播放",
-        "EXTERNAL_PLAYER": "流在 MPV 或 VLC 的独立窗口中播放",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "第 {{season}} 季 · 第 {{episode}} 集",
         "EPISODE": "第 {{episode}} 集",
         "TRAILER": "从 YouTube 播放",

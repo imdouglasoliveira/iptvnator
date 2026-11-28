@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Пропускати оновлення, якщо нічого не змінилося",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "У застосунку для комп'ютера не перебудовувати плейлист M3U, якщо його джерело не змінилося.",
         "LOW_END_MODE": "Легкий режим",
-        "LOW_END_MODE_DESCRIPTION": "Прибирає розмиття, анімації, великі тіні та фонові зображення, щоб застосунок краще працював на слабких комп'ютерах. Автоматичний режим вмикається на комп'ютерах із пам'яттю до 4,5 ГБ або 2 ядрами, а потім один раз робить VLC програвачем за замовчуванням, якщо він установлений.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Автоматично",
         "LOW_END_MODE_ON": "Увімк.",
         "LOW_END_MODE_OFF": "Вимк.",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "Відображати наступну серію у кутку плеєра незадовго до завершення серії.",
         "FULLSCREEN_CHANNEL_PANEL": "Список каналів та серій у повноекранному режимі",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "У повноекранному режимі наведіть курсор миші на лівий край екрану, клацніть мишею або натисніть клавішу C, щоб відкрити список каналів або список епізодів серіалу, щоб перемикатися між ними, не виходячи з повноекранного режиму.",
-        "STREAM_FORMAT_DESCRIPTION": "Система автоматично обирає формат HLS. Якщо у плеєрах MPV, VLC або вбудованого MPV не вдається відтворити пряму трансляцію, зупиніть програвач, виберіть файл у форматі ts, збережіть його та знову відкрийте канал. Веб-плеєри можуть спробувати відтворити рекламований TS-потік один раз після першої помилки HLS HTTP.",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Оберіть мову застосунка",
         "THEME_DESCRIPTION": "Оберіть візуальну тему інтерфейсу застосунка",
         "THEME_ACCENT": "Колір акценту",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Поточна версія застосунку",
         "ABOUT_SUBTITLE": "Версія, посилання на проєкт і способи підтримки IPTVnator.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Середовище виконання вбудованого MPV",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Збірки для настільних платформ можуть включати бібліотеки libmpv та FFmpeg для експериментального вбудованого MPV-плеєра. Встановлювати окремо застосунок MPV не потрібно; зовнішні MPV та VLC все ще доступні як резервні плеєри.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Проєкт та спільнота",
         "COMMUNITY_DESCRIPTION": "Додайте репозиторій до обраного, читайте блог або приєднуйтесь до групи в Telegram для оновлень та допомоги.",
         "LINK_BLOG": "Блог",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Обробка медіаданих",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "Цей контейнер потоку, ймовірно, не підтримується плеєром браузера",
-            "DESCRIPTION": "Браузерний плеєр може не декодувати цей контейнер всередині застосунка. Скопіюйте URL потоку і відкрийте його у зовнішньому плеєрі, наприклад MPV, VLC або IINA, які мають підтримку більшої кількості кодеків."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "Ймовірно, цей кодек потоку не підтримується плеєром браузера",
-            "DESCRIPTION": "Потік містить кодеки, які браузерний плеєр може не розшифрувати. Скопіюйте URL-адресу потоку та відкрийте її у зовнішньому програвачі, наприклад MPV, VLC або IINA."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "Плеєр браузера не зміг розкодувати цей потікк",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "Плеєр браузера не зміг отримати доступ до цього потоку",
-            "DESCRIPTION": "Запит може бути заблокований через CORS, змішаний вміст або обмеження заголовків/проксі провайдера. MPV або VLC часто можуть обійти обмеження доступу плеєра браузера.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "Запит може бути заблокований через CORS, змішаний контент або обмеження заголовків/проксі провайдера. PWA не може безпосередньо запускати зовнішні плеєри; використовуйте дію «Скопіювати URL потоку» та відкрийте його вручну в MPV, VLC, IINA або іншому плеєрі."
         },
         "UNTRANSFERABLE_DESCRIPTION": "Цей захищений потік вимагає конфігурації відтворення, яку неможливо передати разом із URL потоку.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "Відео відтворюється у вікні зовнішнього плеєра.",
-            "INSTALL_HINT": "Переконайтеся, що MPV або VLC правильно встановлено у вашій системі.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Інструкція по встановленню",
             "DONT_SHOW_AGAIN": "Більше не відображати"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "Зміни у версії {{version}}",
         "SERVER_MIGRATION": "Перенесіть їх на сервер, щоб користуватися на всіх пристроях",
         "EXTERNAL_PLAYER_TITLE": "Відтворення в зовнішньому плеєрі",
-        "EXTERNAL_PLAYER": "Потік відтворюється в MPV або VLC, в окремому вікні",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "Сезон {{season}} · Серія {{episode}}",
         "EPISODE": "Серія {{episode}}",
         "TRAILER": "Відтворюється з YouTube",

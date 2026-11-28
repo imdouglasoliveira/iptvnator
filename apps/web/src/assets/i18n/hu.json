@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Frissítés kihagyása, ha nincs változás",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "Az asztali alkalmazásban nem építi újra az M3U-listát, ha a forrása nem változott.",
         "LOW_END_MODE": "Könnyű mód",
-        "LOW_END_MODE_DESCRIPTION": "Eltávolítja az elmosást, az animációkat, a nagy árnyékokat és a háttérképeket, hogy gyengébb gépeken is jól fusson. Az automatikus mód legfeljebb 4,5 GB memóriájú vagy 2 magos gépeken kapcsol be, majd egyszer a VLC-t állítja alapértelmezett lejátszónak, ha telepítve van.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Automatikus",
         "LOW_END_MODE_ON": "Be",
         "LOW_END_MODE_OFF": "Ki",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "A következő epizód megjelenítése a lejátszó sarkában, röviddel az aktuális rész vége előtt.",
         "FULLSCREEN_CHANNEL_PANEL": "Csatorna- és epizódlista teljes képernyőn",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "Teljes képernyős módban vigye az egérmutatót a bal szélre, kattintson oda, vagy nyomja meg a C billentyűt. Megjelenik az élő adások csatornalistája vagy a sorozat epizódlistája, így a teljes képernyős mód elhagyása nélkül válthat.",
-        "STREAM_FORMAT_DESCRIPTION": "Az Automatikus beállítás elsősorban a HLS-formátumot használja. Ha az élő adás nem indul el az MPV, a VLC vagy a beágyazott MPV lejátszóval, állítsa le a lejátszást, válassza a TS-formátumot, mentse a beállítást, majd nyissa meg újra a csatornát. A böngészős lejátszók az első HLS-alapú HTTP-hiba után egyszer megpróbálhatják a forrás által jelzett TS-formátumot.",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Az alkalmazás nyelvének kiválasztása",
         "THEME_DESCRIPTION": "Az alkalmazás megjelenési témájának kiválasztása",
         "THEME_ACCENT": "Kiemelőszín",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Az alkalmazás jelenlegi verziója",
         "ABOUT_SUBTITLE": "Verzióadatok, a projekt hivatkozásai és az IPTVnator támogatási lehetőségei.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Beágyazott MPV-futtatókörnyezet",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Az asztali kiadások tartalmazhatják a kísérleti beágyazott MPV-lejátszóhoz szükséges libmpv- és FFmpeg-könyvtárakat. A felhasználóknak nem kell külön telepíteniük az MPV alkalmazást; szükség esetén továbbra is használható külső MPV- vagy VLC-lejátszó.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Projekt és közösség",
         "COMMUNITY_DESCRIPTION": "Jelölje csillaggal a GitHub-adattárat, olvassa a blogot, vagy csatlakozzon a Telegram-csoporthoz frissítésekért és segítségért.",
         "LINK_BLOG": "Blog",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Médiafeldolgozás",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "Ezt az adatfolyam-konténert a böngészős lejátszó valószínűleg nem támogatja",
-            "DESCRIPTION": "Előfordulhat, hogy a böngészős lejátszó nem tudja helyben dekódolni ezt a konténerformátumot. Másolja ki az adatfolyam URL-jét, és nyissa meg szélesebb kodektámogatást nyújtó külső lejátszóban, például MPV-ben, VLC-ben vagy IINA-ban."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "Ezt az adatfolyam-kodeket a böngészős lejátszó valószínűleg nem támogatja",
-            "DESCRIPTION": "Az adatfolyam olyan kodekeket jelez, amelyeket a böngészős lejátszó nem biztos, hogy dekódolni tud. Másolja ki az adatfolyam URL-jét, és nyissa meg külső lejátszóban, például MPV-ben, VLC-ben vagy IINA-ban."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "A böngészős lejátszó nem tudta dekódolni ezt az adatfolyamot",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "A böngészős lejátszó nem tudott hozzáférni ehhez az adatfolyamhoz",
-            "DESCRIPTION": "A kérést a CORS-korlátozások, a vegyes tartalom vagy a szolgáltató HTTP-fejlécekre és proxykra vonatkozó szabályai blokkolhatják. Az MPV vagy a VLC gyakran megkerüli a böngészős lejátszó hozzáférési korlátozásait.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "A kérést a CORS-korlátozások, a vegyes tartalom vagy a szolgáltató HTTP-fejlécekre és proxykra vonatkozó szabályai blokkolhatják. A PWA nem tud közvetlenül külső lejátszót indítani. Másolja ki az adatfolyam URL-címét, majd nyissa meg kézzel az MPV, a VLC, az IINA vagy más lejátszó segítségével."
         },
         "UNTRANSFERABLE_DESCRIPTION": "A védett adatfolyam lejátszásához olyan beállítások is szükségesek, amelyeket önmagában az URL-címmel nem lehet átadni.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "A videó lejátszása a külső lejátszó ablakában történik.",
-            "INSTALL_HINT": "Ellenőrizze, hogy az MPV vagy a VLC megfelelően telepítve van-e a rendszerén.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Telepítési útmutató",
             "DONT_SHOW_AGAIN": "Ne jelenjen meg újra"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "Változások – {{version}}",
         "SERVER_MIGRATION": "Helyezze át a lejátszási listákat a kiszolgálóra, hogy minden eszközéről elérhesse őket.",
         "EXTERNAL_PLAYER_TITLE": "Lejátszás külső lejátszóban",
-        "EXTERNAL_PLAYER": "A lejátszás az MPV vagy a VLC külön ablakában történik.",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "{{season}}. évad · {{episode}}. rész",
         "EPISODE": "{{episode}}. rész",
         "TRAILER": "Lejátszás a YouTube-ról",

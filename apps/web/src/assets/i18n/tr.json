@@ -476,7 +476,7 @@
         "M3U_CONDITIONAL_REFRESH": "Değişiklik yoksa yenilemeyi atla",
         "M3U_CONDITIONAL_REFRESH_DESCRIPTION": "Masaüstü uygulamasında kaynağı değişmemiş bir M3U listesini yeniden oluşturmaz.",
         "LOW_END_MODE": "Hafif mod",
-        "LOW_END_MODE_DESCRIPTION": "Zayıf bilgisayarlarda daha iyi çalışmak için bulanıklığı, animasyonları, büyük gölgeleri ve arka plan görsellerini kaldırır. Otomatik, en fazla 4,5 GB belleği veya 2 çekirdeği olan bilgisayarlarda bunu açar, ardından VLC kuruluysa bir kez varsayılan oynatıcı yapar.",
+        "LOW_END_MODE_DESCRIPTION": "Removes blur, animations, large shadows and background images to run better on weak computers. Automatic turns it on for computers with up to 4.5 GB of memory or 2 cores.",
         "LOW_END_MODE_AUTO": "Otomatik",
         "LOW_END_MODE_ON": "Açık",
         "LOW_END_MODE_OFF": "Kapalı",
@@ -641,7 +641,7 @@
         "PLAYER_UP_NEXT_CARD_DESCRIPTION": "Bölüm bitmeden kısa süre önce sıradaki bölümü oynatıcının köşesinde göster.",
         "FULLSCREEN_CHANNEL_PANEL": "Tam ekranda kanal ve bölüm listesi",
         "FULLSCREEN_CHANNEL_PANEL_DESCRIPTION": "Tam ekrandayken fareyi sol kenara getirin, tıklayın veya C tuşuna basın; canlı yayının kanal listesi ya da dizinin bölüm listesi açılır ve tam ekrandan çıkmadan geçiş yapabilirsiniz.",
-        "STREAM_FORMAT_DESCRIPTION": "Varsayılan yayın formatını seçin (xtream)",
+        "STREAM_FORMAT_DESCRIPTION": "Auto prefers HLS. If live playback fails, select ts, save and reopen the channel. Web players can try advertised TS once after an initial HLS HTTP failure.",
         "LANGUAGE_DESCRIPTION": "Uygulamanın dilini seçin",
         "THEME_DESCRIPTION": "Uygulamanın görünüm temasını seçin",
         "THEME_ACCENT": "Vurgu rengi",
@@ -685,7 +685,7 @@
         "VERSION_DESCRIPTION": "Uygulamanın geçerli sürümü",
         "ABOUT_SUBTITLE": "Sürüm, proje bağlantıları ve IPTVnator'u desteklemenin yolları.",
         "EMBEDDED_MPV_NOTICE_TITLE": "Gömülü MPV çalışma zamanı",
-        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Masaüstü sürümleri, deneysel Gömülü MPV oynatıcı için paketlenmiş libmpv ve FFmpeg kitaplıklarını içerebilir. Kullanıcıların MPV uygulamasını ayrıca kurmasına gerek yoktur; harici MPV ve VLC, yedek oynatıcı olarak kullanılabilir kalır.",
+        "EMBEDDED_MPV_NOTICE_DESCRIPTION": "Desktop builds can include bundled libmpv and FFmpeg libraries for the experimental Embedded MPV player. Users do not need to install the MPV app separately; the Automatic player switches to it when a format needs it.",
         "COMMUNITY": "Proje ve topluluk",
         "COMMUNITY_DESCRIPTION": "Depoyu yıldızlayın, blogu okuyun veya güncellemeler ve yardım için Telegram grubuna katılın.",
         "LINK_BLOG": "Blog",
@@ -1100,11 +1100,11 @@
         "STAGE_MEDIA": "Medya işleme",
         "UNSUPPORTED_CONTAINER": {
             "TITLE": "Bu akış kapsayıcısı muhtemelen tarayıcı oynatıcısı tarafından desteklenmiyor",
-            "DESCRIPTION": "Tarayıcı oynatıcısı bu kapsayıcıyı uygulama içinde çözemeyebilir. Daha geniş kodek desteği için akış URL’sini kopyalayıp MPV, VLC veya IINA gibi harici bir oynatıcıda açın."
+            "DESCRIPTION": "The browser player may not decode this container inline. Use the Automatic player, which switches to Embedded MPV for broader codec support, or copy the stream URL."
         },
         "UNSUPPORTED_CODEC": {
             "TITLE": "Bu akış kodeği muhtemelen tarayıcı oynatıcısı tarafından desteklenmiyor",
-            "DESCRIPTION": "Akış, tarayıcı oynatıcısının çözemeyebileceği kodekler bildiriyor. Akış URL’sini kopyalayın ve MPV, VLC veya IINA gibi harici bir oynatıcıda açın."
+            "DESCRIPTION": "The stream advertises codecs that the browser player may not decode. Use the Automatic player, which switches to Embedded MPV, or copy the stream URL."
         },
         "MEDIA_DECODE_ERROR": {
             "TITLE": "Tarayıcı oynatıcısı bu akışın kodunu çözemedi",
@@ -1120,7 +1120,7 @@
         },
         "BROWSER_ACCESS_ERROR": {
             "TITLE": "Tarayıcı oynatıcısı bu akışa erişemedi",
-            "DESCRIPTION": "İstek CORS, karma içerik veya sağlayıcı başlığı/proxy kısıtlamaları nedeniyle engellenmiş olabilir. MPV veya VLC çoğu zaman tarayıcı oynatıcısının erişim sınırlarını aşabilir.",
+            "DESCRIPTION": "The request may be blocked by CORS, mixed content, or provider header/proxy restrictions. Embedded MPV can often bypass browser-player access limits.",
             "PWA_DESCRIPTION": "İstek CORS, karma içerik veya sağlayıcı başlığı/proxy kısıtlamaları nedeniyle engellenmiş olabilir. PWA harici oynatıcıları doğrudan başlatamaz; Akış URL’sini kopyala eylemini kullanın ve MPV, VLC, IINA veya başka bir oynatıcıda el ile açın."
         },
         "UNTRANSFERABLE_DESCRIPTION": "Bu korumalı akış, akış URL’siyle aktarılamayan bir oynatma yapılandırması gerektiriyor.",
@@ -2583,7 +2583,7 @@
         },
         "INFO_DIALOG": {
             "PLAYING": "Video harici oynatıcı penceresinde oynatılıyor.",
-            "INSTALL_HINT": "MPV veya VLC’nin sisteminizde doğru şekilde kurulu olduğundan emin olun.",
+            "INSTALL_HINT": "Make sure the external player is installed correctly, or switch to the Automatic player in Settings > Playback.",
             "INSTALL_INSTRUCTIONS": "Kurulum talimatları",
             "DONT_SHOW_AGAIN": "Bir daha gösterme"
         }
@@ -2874,7 +2874,7 @@
         "RELEASE_NOTES_VERSION": "{{version}} sürümündeki değişiklikler",
         "SERVER_MIGRATION": "Her cihazda kullanmak için onları sunucuya taşıyın",
         "EXTERNAL_PLAYER_TITLE": "Harici oynatıcıda oynatılıyor",
-        "EXTERNAL_PLAYER": "Yayın MPV veya VLC'de kendi penceresinde oynatılır",
+        "EXTERNAL_PLAYER": "The stream plays in an external player, in its own window",
         "EPISODE_SEASON": "Sezon {{season}} · Bölüm {{episode}}",
         "EPISODE": "Bölüm {{episode}}",
         "TRAILER": "YouTube'dan oynatılır",
