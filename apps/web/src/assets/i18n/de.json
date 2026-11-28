@@ -2325,6 +2325,9 @@
                 "EDIT": "Bearbeiten…",
                 "COPY_URL": "URL kopieren",
                 "OPEN": "Öffnen",
+                "DEFAULT_TAG": "Default",
+                "SET_DEFAULT": "Always open this list",
+                "CLEAR_DEFAULT": "Stop opening this list on launch",
                 "CHANNELS_ONE": "1 Sender"
             },
             "STATUS": "Status (Erreichbarkeit)",

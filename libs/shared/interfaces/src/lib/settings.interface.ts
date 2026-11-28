@@ -230,6 +230,8 @@ export interface Settings {
     showDashboard: boolean;
     startupBehavior: StartupBehavior;
     startupBehaviorMigrated?: boolean;
+    /** The one M3U playlist the app opens on launch; null or missing means none. */
+    defaultPlaylistId?: string | null;
     /**
      * Desktop window presentation at launch: normal (last size), maximized,
      * or fullscreen. Electron only and applied on the next launch; a missing

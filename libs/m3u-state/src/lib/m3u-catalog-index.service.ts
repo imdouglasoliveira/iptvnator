@@ -178,7 +178,12 @@ export class M3uCatalogIndexService implements M3uCatalogSectionsSource {
      * emptied it.
      */
     sectionsOf(playlistId: string): M3uCatalogSectionFlags | null {
-        if (!this.loading() && this.rowsPlaylistId() === playlistId) {
+        // Empty rows are not a count: reading them as zero would erase the memory the rail shows meanwhile.
+        if (
+            !this.loading() &&
+            this.rowsPlaylistId() === playlistId &&
+            this.channels().length > 0
+        ) {
             const { movie, episode } =
                 this.currentSnapshot()?.counts ?? this.storedIndex().counts;
             const sections = { movies: movie > 0, series: episode > 0 };

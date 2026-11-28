@@ -2325,6 +2325,9 @@
                 "EDIT": "Editar…",
                 "COPY_URL": "Copiar URL",
                 "OPEN": "Abrir",
+                "DEFAULT_TAG": "Padrão",
+                "SET_DEFAULT": "Abrir sempre esta lista",
+                "CLEAR_DEFAULT": "Parar de abrir esta lista ao iniciar",
                 "CHANNELS_ONE": "1 canal"
             },
             "STATUS": "Status",

@@ -212,6 +212,24 @@ describe('M3uCatalogIndexService', () => {
             ).toEqual({ movies: false, series: false });
         });
 
+        it('keeps the remembered sections while the rows are still empty', () => {
+            const remembered = { 'pl-a': { movies: true, series: true } };
+            localStorage.setItem(
+                'm3u-catalog-sections-v1',
+                JSON.stringify(remembered)
+            );
+            channels.set([]);
+
+            expect(
+                TestBed.inject(M3uCatalogIndexService).sectionsOf('pl-a')
+            ).toEqual({ movies: true, series: true });
+            expect(
+                JSON.parse(
+                    localStorage.getItem('m3u-catalog-sections-v1') ?? '{}'
+                )
+            ).toEqual(remembered);
+        });
+
         it('answers from the rows while they belong to that playlist', () => {
             channels.set([LIVE, MOVIE]);
             const service = TestBed.inject(M3uCatalogIndexService);

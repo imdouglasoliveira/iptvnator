@@ -49,6 +49,7 @@ export const DEFAULT_SETTINGS = {
     showDashboard: true,
     startupBehavior: StartupBehavior.RestoreLastView,
     startupBehaviorMigrated: false,
+    defaultPlaylistId: null,
     startupWindowMode: 'normal',
     updateChannel: 'stable',
     appUpdateCheckOnStartup: false,

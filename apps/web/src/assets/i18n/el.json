@@ -2325,6 +2325,9 @@
                 "EDIT": "Επεξεργασία…",
                 "COPY_URL": "Αντιγραφή URL",
                 "OPEN": "Άνοιγμα",
+                "DEFAULT_TAG": "Default",
+                "SET_DEFAULT": "Always open this list",
+                "CLEAR_DEFAULT": "Stop opening this list on launch",
                 "CHANNELS_ONE": "1 κανάλι"
             },
             "STATUS": "Κατάσταση",

@@ -2325,6 +2325,9 @@
                 "EDIT": "Editar…",
                 "COPY_URL": "Copiar URL",
                 "OPEN": "Abrir",
+                "DEFAULT_TAG": "Default",
+                "SET_DEFAULT": "Always open this list",
+                "CLEAR_DEFAULT": "Stop opening this list on launch",
                 "CHANNELS_ONE": "1 canal"
             },
             "STATUS": "Estado",

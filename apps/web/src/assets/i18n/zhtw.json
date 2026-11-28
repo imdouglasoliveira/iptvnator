@@ -2325,6 +2325,9 @@
                 "EDIT": "編輯…",
                 "COPY_URL": "複製 URL",
                 "OPEN": "開啟",
+                "DEFAULT_TAG": "Default",
+                "SET_DEFAULT": "Always open this list",
+                "CLEAR_DEFAULT": "Stop opening this list on launch",
                 "CHANNELS_ONE": "1 個頻道"
             },
             "STATUS": "狀態",
