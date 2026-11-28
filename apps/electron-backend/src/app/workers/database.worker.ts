@@ -19,7 +19,7 @@ import { readStandaloneSources } from '../database/operations/standalone-sources
 import {
     copyAllM3uCatalogFavoritesFromJson,
     getM3uCatalogFavoriteIds,
-    setM3uCatalogFavorite,
+    setM3uCatalogFavoriteWithRetry,
 } from '../database/operations/m3u-catalog-favorites.operations';
 import { getM3uFavoritesSnapshot } from '../database/operations/m3u-favorites-snapshot.operations';
 import {
@@ -449,7 +449,8 @@ async function executeRequest(
     message: DbWorkerRequestMessage,
     scheduleM3uSnapshot: ScheduleM3uSnapshot,
     preRegisteredState?: ActiveOperationState,
-    performanceCapture: WorkerPerformanceCapture | null = null
+    performanceCapture: WorkerPerformanceCapture | null = null,
+    afterResponse: (task: () => void) => void = (task) => task()
 ) {
     const db = await getWorkerDatabase();
 
@@ -1189,9 +1190,10 @@ async function executeRequest(
             return getAllGlobalFavorites(db);
 
         case 'DB_M3U_CATALOG_FAVORITE_SET':
-            return setM3uCatalogFavorite(
+            return setM3uCatalogFavoriteWithRetry(
                 db,
-                message.payload as M3uCatalogFavoriteSetRequest
+                message.payload as M3uCatalogFavoriteSetRequest,
+                afterResponse
             );
 
         case 'DB_M3U_CATALOG_FAVORITE_IDS':
@@ -1462,7 +1464,8 @@ parentPort.on('message', async (message: DbWorkerIncomingMessage) => {
                         message,
                         scheduleM3uSnapshot,
                         preRegisteredOperation?.state,
-                        performanceCapture
+                        performanceCapture,
+                        (task) => afterResponse.push(task)
                     )
             );
         } finally {

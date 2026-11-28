@@ -16,6 +16,7 @@ import {
 } from '@iptvnator/shared/m3u-utils/catalog';
 import { redactSensitiveData } from '@iptvnator/shared/logging';
 import type { AppDatabase } from '../database.types';
+import { type BusyRetryOptions, withBusyRetry } from './busy-retry';
 import { parseStoredFavorites } from './m3u-activity.operations';
 import {
     m3uPlaylistType,
@@ -65,12 +66,12 @@ function writeJsonFavorites(
     tx: Pick<AppDatabase, 'select' | 'update' | 'insert' | 'all'>,
     request: M3uCatalogFavoriteSetRequest,
     rawFavorites: string | null
-): void {
+): string | null {
     const current = parseStoredFavorites(rawFavorites);
-    if (!current) return;
+    if (!current) return null;
     const next = nextFavorites(current, request);
     if (next.length === current.length && next.every((v, i) => v === current[i]))
-        return;
+        return null;
     const encoded = JSON.stringify(next);
     const result = tx
         .update(stored)
@@ -84,17 +85,25 @@ function writeJsonFavorites(
         .run();
     if (result.changes !== 1)
         throw new Error('m3u_catalog_favorite_cas_conflict');
-    updateM3uFavoritesSnapshot(tx, request.playlistId, rawFavorites, encoded);
+    return encoded;
 }
 
+export type AfterCommit = (task: () => void) => void;
+
+/** `afterCommit` receives the snapshot refresh, which reads the payload and must not hold the write lock. */
 export function setM3uCatalogFavorite(
     db: AppDatabase,
-    request: M3uCatalogFavoriteSetRequest
+    request: M3uCatalogFavoriteSetRequest,
+    afterCommit: AfterCommit = (task) => task()
 ): M3uCatalogFavoriteSetResult {
     if (!isValidRequest(request))
         throw new Error('invalid_m3u_catalog_favorite');
     ensureM3uCatalogFavoritesCopied(db, request.playlistId);
-    return db.transaction((tx): M3uCatalogFavoriteSetResult => {
+    const written: { previous: string | null; encoded: string | null } = {
+        previous: null,
+        encoded: null,
+    };
+    const result = db.transaction((tx): M3uCatalogFavoriteSetResult => {
         const row = tx
             .select({ favorites: stored.favorites })
             .from(stored)
@@ -136,9 +145,29 @@ export function setM3uCatalogFavorite(
                 )
                 .run();
         }
-        writeJsonFavorites(tx, request, row.favorites);
+        written.previous = row.favorites;
+        written.encoded = writeJsonFavorites(tx, request, row.favorites);
         return { favoriteId };
-    });
+    }, { behavior: 'immediate' });
+    const { previous, encoded } = written;
+    if (encoded !== null)
+        afterCommit(() =>
+            updateM3uFavoritesSnapshot(db, request.playlistId, previous, encoded)
+        );
+    return result;
+}
+
+export function setM3uCatalogFavoriteWithRetry(
+    db: AppDatabase,
+    request: M3uCatalogFavoriteSetRequest,
+    afterCommit: AfterCommit,
+    options?: BusyRetryOptions
+): Promise<M3uCatalogFavoriteSetResult> {
+    return withBusyRetry(
+        db,
+        () => setM3uCatalogFavorite(db, request, afterCommit),
+        options
+    );
 }
 
 export function getM3uCatalogFavoriteIds(
