@@ -25,7 +25,7 @@ import { MatProgressBar } from '@angular/material/progress-bar';
 import { NotificationService } from '@iptvnator/services/notifications';
 import { MatTooltip } from '@angular/material/tooltip';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import {
     ChannelListSkeletonComponent,
     MenuItemRadioCheckDirective,
@@ -73,6 +73,7 @@ import {
 import { createCollectionModeLabels } from './unified-collection-labels';
 import { setupCollectionLoad } from './unified-collection-load';
 import { createCollectionScopeState } from './unified-collection-scope';
+import { setupContentTypeQuery } from './unified-collection-tab-query';
 import { collectionSkeletonShowsEpg } from './unified-collection-skeleton';
 import { UnifiedCollectionDetailDirective } from './unified-collection-detail.directive';
 import { StateViewComponent } from '@iptvnator/ui/state';
@@ -145,9 +146,15 @@ export class UnifiedCollectionPageComponent implements AfterContentInit {
         getOpenLiveCollectionItemState(window.history.state)
     );
 
+    private readonly tabQuery = setupContentTypeQuery(
+        this.route,
+        () => this.selectedContentType,
+        this.viewStateHistory.current()?.selectedContentType
+    );
+    readonly onContentTypeChange = this.tabQuery.select;
     private readonly contentType = createCollectionContentTypeState(
         this.allItems,
-        this.viewStateHistory.current()?.selectedContentType ?? 'live'
+        this.tabQuery.initial
     );
     readonly selectedContentType = this.contentType.selected;
     readonly liveItems = this.contentType.liveItems;
@@ -301,10 +308,6 @@ export class UnifiedCollectionPageComponent implements AfterContentInit {
 
     onScopeChange(value: CollectionScope): void {
         this.scopeState.select(value);
-    }
-
-    onContentTypeChange(value: CollectionContentType): void {
-        this.selectedContentType.set(value);
     }
 
     goToDashboard(): void {
