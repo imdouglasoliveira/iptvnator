@@ -73,6 +73,7 @@ export class SettingsSearchService {
             'portal-connectivity-guard':
                 runtime.supportsPortalConnectivityGuard,
             'managed-external-players': runtime.supportsManagedExternalPlayers,
+            'external-player-bridge': runtime.supportsExternalPlayerBridge,
             'external-player-paths': runtime.supportsExternalPlayerPathSettings,
             'vod-multi-source': this.vodSourceDiscovery.isAvailable,
             'embedded-mpv': !!this.embeddedMpvSupport()?.supported,

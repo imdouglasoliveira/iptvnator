@@ -18,6 +18,7 @@ export const SETTINGS_CONTROL_SECTIONS: Readonly<Record<string, string>> = {
     optimizations: 'general',
     portalConnectivityGuard: 'general',
     player: 'playback',
+    externalPlayersEnabled: 'playback',
     streamFormat: 'playback',
     showCaptions: 'playback',
     webPlayerSharedControls: 'playback',

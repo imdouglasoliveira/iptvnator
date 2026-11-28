@@ -27,6 +27,9 @@ describe('resolveLowEndMode', () => {
 describe('LowEndModeService', () => {
     let mode: ReturnType<typeof signal<LowEndMode>>;
     let playerDone: ReturnType<typeof signal<boolean>>;
+    let playerSignal: ReturnType<typeof signal<VideoPlayer>>;
+    let migrated: ReturnType<typeof signal<boolean>>;
+    let externalEnabled: ReturnType<typeof signal<boolean>>;
     let updateSettings: jest.Mock;
     let runtime: { lowEndHardware: boolean; isVlcInstalled: jest.Mock };
 
@@ -38,6 +41,9 @@ describe('LowEndModeService', () => {
                     useValue: {
                         lowEndMode: mode,
                         lowEndPlayerMigrated: playerDone,
+                        player: playerSignal,
+                        playerModeMigratedV1: migrated,
+                        externalPlayersEnabled: externalEnabled,
                         loadSettings: jest.fn().mockResolvedValue(undefined),
                         updateSettings,
                     },
@@ -51,6 +57,9 @@ describe('LowEndModeService', () => {
     beforeEach(() => {
         mode = signal<LowEndMode>('auto');
         playerDone = signal(false);
+        playerSignal = signal(VideoPlayer.Auto);
+        migrated = signal(false);
+        externalEnabled = signal(false);
         updateSettings = jest.fn().mockResolvedValue(undefined);
         runtime = {
             lowEndHardware: false,
@@ -99,40 +108,62 @@ describe('LowEndModeService', () => {
         );
     });
 
-    it('moves the player to VLC once when the light mode is on and VLC is installed', async () => {
+    it('does not define VLC for the light mode any more', async () => {
         runtime.lowEndHardware = true;
         await create().start();
-        expect(updateSettings).toHaveBeenCalledTimes(1);
-        expect(updateSettings).toHaveBeenCalledWith({
-            player: VideoPlayer.VLC,
-            lowEndPlayerMigrated: true,
-        });
-    });
-
-    it('does not repeat the move once done, so the user choice stays', async () => {
-        runtime.lowEndHardware = true;
-        playerDone.set(true);
-        await create().start();
-        expect(updateSettings).not.toHaveBeenCalled();
+        expect(updateSettings).not.toHaveBeenCalledWith(
+            expect.objectContaining({ player: VideoPlayer.VLC })
+        );
         expect(runtime.isVlcInstalled).not.toHaveBeenCalled();
     });
 
-    it('does not move the player with the light mode off', async () => {
-        runtime.lowEndHardware = true;
-        mode.set('off');
-        await create().start();
-        expect(updateSettings).not.toHaveBeenCalled();
-    });
+    describe('player mode migration', () => {
+        it.each([VideoPlayer.VLC, VideoPlayer.MPV])(
+            'moves %s to auto once and marks the settings',
+            async (player) => {
+                playerSignal.set(player);
+                await create().start();
+                expect(updateSettings).toHaveBeenCalledTimes(1);
+                expect(updateSettings).toHaveBeenCalledWith({
+                    player: VideoPlayer.Auto,
+                    playerModeMigratedV1: true,
+                });
+            }
+        );
 
-    it('does not move the player on strong hardware in auto mode', async () => {
-        await create().start();
-        expect(updateSettings).not.toHaveBeenCalled();
-    });
+        it('moves the old light mode VLC default to auto as well', async () => {
+            runtime.lowEndHardware = true;
+            playerSignal.set(VideoPlayer.VLC);
+            playerDone.set(true);
+            await create().start();
+            expect(updateSettings).toHaveBeenCalledWith({
+                player: VideoPlayer.Auto,
+                playerModeMigratedV1: true,
+            });
+        });
 
-    it('leaves the player alone when VLC is not installed', async () => {
-        runtime.lowEndHardware = true;
-        runtime.isVlcInstalled.mockResolvedValue(false);
-        await create().start();
-        expect(updateSettings).not.toHaveBeenCalled();
+        it('only marks the settings when the player is not external', async () => {
+            playerSignal.set(VideoPlayer.VideoJs);
+            await create().start();
+            expect(updateSettings).toHaveBeenCalledWith({
+                playerModeMigratedV1: true,
+            });
+        });
+
+        it('does nothing once marked, so a later VLC choice stays', async () => {
+            playerSignal.set(VideoPlayer.VLC);
+            migrated.set(true);
+            await create().start();
+            expect(updateSettings).not.toHaveBeenCalled();
+        });
+
+        it('keeps the player of someone who already turned external players on', async () => {
+            playerSignal.set(VideoPlayer.VLC);
+            externalEnabled.set(true);
+            await create().start();
+            expect(updateSettings).toHaveBeenCalledWith({
+                playerModeMigratedV1: true,
+            });
+        });
     });
 });

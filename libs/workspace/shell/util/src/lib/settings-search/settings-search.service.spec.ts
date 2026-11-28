@@ -36,6 +36,7 @@ interface RuntimeStub {
     supportsM3uPriorityOpen: boolean;
     supportsPortalConnectivityGuard: boolean;
     supportsManagedExternalPlayers: boolean;
+    supportsExternalPlayerBridge: boolean;
     supportsExternalPlayerPathSettings: boolean;
     supportsEmbeddedMpv: boolean;
 }
@@ -65,6 +66,7 @@ function setup(
                     supportsM3uPriorityOpen: false,
                     supportsPortalConnectivityGuard: false,
                     supportsManagedExternalPlayers: false,
+                    supportsExternalPlayerBridge: false,
                     supportsExternalPlayerPathSettings: false,
                     supportsEmbeddedMpv: false,
                     ...runtime,
@@ -99,6 +101,7 @@ const DESKTOP: Partial<RuntimeStub> = {
     supportsM3uPriorityOpen: true,
     supportsPortalConnectivityGuard: true,
     supportsManagedExternalPlayers: true,
+    supportsExternalPlayerBridge: true,
     supportsExternalPlayerPathSettings: true,
 };
 
@@ -206,6 +209,7 @@ describe('SettingsSearchService', () => {
         expect(entries).toContain('epg-view-mode');
         expect(entries).toContain('remote-control-port');
         expect(entries).toContain('mpv-player-path');
+        expect(entries).toContain('external-players');
         expect(entries).toContain('m3u-priority-open');
         expect(entries).not.toContain('vod-auto-failover');
         // Embedded MPV rows wait for the support probe.

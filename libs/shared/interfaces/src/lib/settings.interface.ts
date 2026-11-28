@@ -209,8 +209,12 @@ export interface Settings {
     m3uCatalogTabs?: boolean;
     /** Light interface for weak machines; `auto` follows the hardware check. */
     lowEndMode?: LowEndMode;
-    /** Set once the light mode has switched the player to VLC. */
+    /** Legacy mark of the retired light-mode VLC default; superseded by `playerModeMigratedV1`. */
     lowEndPlayerMigrated?: boolean;
+    /** Offers VLC and MPV (external windows) in the selector, menus and recovery; off by default. */
+    externalPlayersEnabled?: boolean;
+    /** Set once the one-time `vlc`/`mpv` to `auto` move has run. */
+    playerModeMigratedV1?: boolean;
     optimizations?: {
         catalogSnapshot: boolean;
         priorityOpen: boolean;

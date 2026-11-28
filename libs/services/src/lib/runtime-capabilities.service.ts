@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable, Injector } from '@angular/core';
 import { ElectronBridgeApi } from '@iptvnator/shared/interfaces';
+import { SettingsStore } from './settings-store.service';
 
 export type RuntimeEnvironment = 'electron' | 'pwa';
 
@@ -23,6 +24,9 @@ const playbackPositionStorageMethods = [
 
 @Injectable({ providedIn: 'root' })
 export class RuntimeCapabilitiesService {
+    // Plain `new` in unit tests has no injection context: bridge-only then.
+    private readonly injector = this.tryInjectInjector();
+
     get supportsHostedServer(): boolean {
         return this.hasElectronMethod('hostedServerControl') &&
             this.hasElectronMethod('hostedServerAccessCode');
@@ -400,10 +404,16 @@ export class RuntimeCapabilitiesService {
         ].every((methodName) => this.hasElectronMethod(methodName));
     }
 
-    get supportsManagedExternalPlayers(): boolean {
+    /** The desktop bridge can launch VLC and MPV, whatever the user chose. */
+    get supportsExternalPlayerBridge(): boolean {
         return ['openInMpv', 'openInVlc'].every((methodName) =>
             this.hasElectronMethod(methodName)
         );
+    }
+
+    /** The bridge exists and the user turned external players on. */
+    get supportsManagedExternalPlayers(): boolean {
+        return this.supportsExternalPlayerBridge && this.externalPlayersEnabled;
     }
 
     get supportsExternalPlayerPathSettings(): boolean {
@@ -437,6 +447,21 @@ export class RuntimeCapabilitiesService {
             this.supportsXtreamSqliteDataSource ||
             this.hasElectronMethod('xtreamRequest')
         );
+    }
+
+    private get externalPlayersEnabled(): boolean {
+        if (!this.injector) {
+            return true;
+        }
+        return this.injector.get(SettingsStore).externalPlayersEnabled?.() === true;
+    }
+
+    private tryInjectInjector(): Injector | undefined {
+        try {
+            return inject(Injector);
+        } catch {
+            return undefined;
+        }
     }
 
     private hasElectronMethod(methodName: string): boolean {

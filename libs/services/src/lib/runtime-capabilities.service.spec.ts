@@ -1,4 +1,7 @@
+import { signal } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { RuntimeCapabilitiesService } from './runtime-capabilities.service';
+import { SettingsStore } from './settings-store.service';
 
 describe('RuntimeCapabilitiesService', () => {
     const testWindow = window as unknown as {
@@ -733,6 +736,52 @@ describe('RuntimeCapabilitiesService', () => {
         expect(service.isElectron).toBe(true);
         expect(service.supportsXtreamSqliteDataSource).toBe(true);
         expect(service.supportsXtreamSectionNavigation).toBe(true);
+    });
+
+    describe('managed external players', () => {
+        const enabled = signal(false);
+
+        function create(): RuntimeCapabilitiesService {
+            TestBed.configureTestingModule({
+                providers: [
+                    {
+                        provide: SettingsStore,
+                        useValue: { externalPlayersEnabled: enabled },
+                    },
+                ],
+            });
+            return TestBed.inject(RuntimeCapabilitiesService);
+        }
+
+        beforeEach(() => {
+            enabled.set(false);
+            testWindow.electron = {
+                openInMpv: jest.fn(),
+                openInVlc: jest.fn(),
+            };
+        });
+
+        it('stays off while the external players switch is off, even with the bridge', () => {
+            const service = create();
+            expect(service.supportsExternalPlayerBridge).toBe(true);
+            expect(service.supportsManagedExternalPlayers).toBe(false);
+        });
+
+        it('turns on with the switch and follows it live', () => {
+            const service = create();
+            enabled.set(true);
+            expect(service.supportsManagedExternalPlayers).toBe(true);
+            enabled.set(false);
+            expect(service.supportsManagedExternalPlayers).toBe(false);
+        });
+
+        it('stays off without the bridge even with the switch on', () => {
+            const service = create();
+            enabled.set(true);
+            testWindow.electron = { openInMpv: jest.fn() };
+            expect(service.supportsExternalPlayerBridge).toBe(false);
+            expect(service.supportsManagedExternalPlayers).toBe(false);
+        });
     });
 });
 

@@ -832,6 +832,8 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "Wenn ein laufender Stream unterbrochen wird, lädt der eingebettete Player ihn in bis zu 6 Versuchen mit immer längeren Wartezeiten neu, bevor er aufgibt. Ein Stream, der gar nicht erst gestartet ist, erfordert weiterhin ein manuelles „Erneut versuchen“.",
         "VOD_AUTO_FAILOVER": "Quelle bei Wiedergabefehler automatisch wechseln",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "Wenn sich ein Film nicht abspielen lässt und derselbe Film in einer anderen Playlist vorhanden ist, wird automatisch dorthin gewechselt und die Wiedergabeposition beibehalten. Standardmäßig deaktiviert; der Wechsel wird immer angekündigt, da eine andere Quelle eine andere Synchronfassung enthalten kann.",
+        "EXTERNAL_PLAYERS": "External players",
+        "EXTERNAL_PLAYERS_DESCRIPTION": "Show VLC and MPV, which open in a separate window, in the player selector, the open-in menus and playback recovery. Off by default.",
         "M3U_CATALOG_TABS": "Bereiche für Filme und Serien",
         "M3U_CATALOG_TABS_DESCRIPTION": "Zeigt eigene Bereiche für Filme und Serien bei Playlists, die Filme oder Episoden enthalten, statt jeden Eintrag als Live-Kanal zu listen.",
         "NAV_PARENTAL": "Kindersicherung",

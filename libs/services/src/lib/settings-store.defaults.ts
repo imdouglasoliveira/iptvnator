@@ -39,6 +39,8 @@ export const DEFAULT_SETTINGS = {
     m3uCatalogTabs: true,
     lowEndMode: 'auto',
     lowEndPlayerMigrated: false,
+    externalPlayersEnabled: false,
+    playerModeMigratedV1: false,
     optimizations: { catalogSnapshot: true, priorityOpen: true, conditionalRefresh: true },
     streamFormat: StreamFormat.AutoStreamFormat,
     openStreamOnDoubleClick: false,

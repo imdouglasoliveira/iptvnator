@@ -832,6 +832,8 @@
         "EMBEDDED_MPV_AUTO_RECONNECT_DESCRIPTION": "Quando uma transmissão em reprodução é interrompida, o leitor integrado volta a carregá-la com intervalos crescentes, até 6 tentativas. Se a transmissão nunca chegou a iniciar, é necessário utilizar Tentar novamente manualmente.",
         "VOD_AUTO_FAILOVER": "Trocar de fonte automaticamente ao falhar a reprodução",
         "VOD_AUTO_FAILOVER_DESCRIPTION": "Quando um filme falha na reprodução e existe noutra playlist, muda automaticamente para essa fonte e mantém a posição. Desativado por predefinição. A mudança é sempre anunciada porque a outra fonte pode ter uma dobragem diferente.",
+        "EXTERNAL_PLAYERS": "External players",
+        "EXTERNAL_PLAYERS_DESCRIPTION": "Show VLC and MPV, which open in a separate window, in the player selector, the open-in menus and playback recovery. Off by default.",
         "M3U_CATALOG_TABS": "Secções de filmes e séries",
         "M3U_CATALOG_TABS_DESCRIPTION": "Mostra secções separadas de Filmes e Séries para playlists que contêm filmes ou episódios, em vez de listar cada entrada como um canal em direto.",
         "NAV_PARENTAL": "Controlo parental",
