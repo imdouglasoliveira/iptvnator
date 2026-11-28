@@ -12,11 +12,16 @@ import {
     ElectronBridgeTrustOptions,
     EpgChannelMetadata,
     EpgProgram,
+    EpgRefreshOptions,
 } from '@iptvnator/shared/interfaces';
 import { epgQueryService } from './epg-query.service';
 import { epgGuideQueryService } from './epg-guide-query.service';
 import { epgWorkerService } from './epg-worker.service';
-import { checkEpgFreshness, handleFetchEpg } from './epg-fetch.service';
+import {
+    checkEpgFreshness,
+    EPG_FRESHNESS_MAX_AGE_HOURS,
+    handleFetchEpg,
+} from './epg-fetch.service';
 import type { EpgFetchResult, EpgFreshnessResult } from './epg-fetch.service';
 import {
     handleDeleteEpgMapping,
@@ -57,7 +62,10 @@ export default class EpgEvents {
             'FETCH_EPG',
             async (
                 _event,
-                args: { url: string[]; options?: ElectronBridgeTrustOptions }
+                args: {
+                    url: string[];
+                    options?: ElectronBridgeTrustOptions & EpgRefreshOptions;
+                }
             ) => {
                 return await this.handleFetchEpg(args.url, args.options);
             }
@@ -135,7 +143,11 @@ export default class EpgEvents {
                 _event,
                 args:
                     | string
-                    | { url: string; options?: ElectronBridgeTrustOptions }
+                    | {
+                          url: string;
+                          options?: ElectronBridgeTrustOptions &
+                              EpgRefreshOptions;
+                      }
             ) => {
                 const url = typeof args === 'string' ? args : args.url;
                 const options =
@@ -183,7 +195,7 @@ export default class EpgEvents {
             ): Promise<{ staleUrls: string[]; freshUrls: string[] }> => {
                 return this.checkEpgFreshness(
                     args.urls,
-                    args.maxAgeHours ?? 12
+                    args.maxAgeHours ?? EPG_FRESHNESS_MAX_AGE_HOURS
                 );
             }
         );
@@ -263,7 +275,7 @@ export default class EpgEvents {
 
     private static async handleFetchEpg(
         urls: string[],
-        options: ElectronBridgeTrustOptions = {}
+        options: ElectronBridgeTrustOptions & EpgRefreshOptions = {}
     ): Promise<EpgFetchResult> {
         return handleFetchEpg(urls, options);
     }

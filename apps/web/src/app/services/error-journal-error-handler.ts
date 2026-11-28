@@ -1,4 +1,4 @@
-import { ErrorHandler, Injectable, Injector } from '@angular/core';
+import { ErrorHandler, Injectable, Injector, inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Router } from '@angular/router';
 import type { ErrorJournalWriteRequest } from '@iptvnator/shared/interfaces';
 
@@ -27,7 +27,7 @@ function routePattern(injector: Injector): string | undefined {
 /** Forwards to the Electron journal when the bridge exists; the PWA only logs. */
 @Injectable()
 export class ErrorJournalErrorHandler implements ErrorHandler {
-    constructor(private readonly injector: Injector) {}
+    private readonly injector = inject(Injector);
 
     handleError(error: unknown): void {
         const bridge = (

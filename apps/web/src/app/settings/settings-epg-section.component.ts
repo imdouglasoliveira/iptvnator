@@ -86,6 +86,10 @@ export class SettingsEpgSectionComponent {
     /** Minutes one stepper click shifts the displayed times by */
     readonly offsetStep = 30;
 
+    get refreshHoursControl(): AbstractControl | null {
+        return this.form().get('epgRefreshHours');
+    }
+
     get offsetControl(): AbstractControl | null {
         return this.form().get('epgOffsetMinutes');
     }

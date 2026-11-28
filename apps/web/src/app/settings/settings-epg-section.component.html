@@ -180,6 +180,62 @@
                     {{ 'SETTINGS.EPG_SOURCE_FORMATS_HINT' | translate }}
                 </p>
                 <div class="settings-card">
+                    @if (refreshHoursControl) {
+                        <div
+                            class="setting-item"
+                            data-setting-id="epg-refresh-hours"
+                        >
+                            <div class="setting-item__meta">
+                                <h4 id="epg-refresh-hours-label">
+                                    {{
+                                        'SETTINGS.EPG_REFRESH_HOURS_TITLE'
+                                            | translate
+                                    }}
+                                </h4>
+                                <p>
+                                    {{
+                                        'SETTINGS.EPG_REFRESH_HOURS_HINT'
+                                            | translate
+                                    }}
+                                </p>
+                            </div>
+                            <div
+                                class="setting-item__control setting-item__control--stack"
+                            >
+                                <div
+                                    class="settings-stepper"
+                                    [class.settings-stepper--invalid]="
+                                        refreshHoursControl.invalid
+                                    "
+                                >
+                                    <input
+                                        type="number"
+                                        min="6"
+                                        max="720"
+                                        step="1"
+                                        formControlName="epgRefreshHours"
+                                        aria-labelledby="epg-refresh-hours-label"
+                                        data-test-id="epg-refresh-hours"
+                                    />
+                                    <span class="settings-stepper__unit">{{
+                                        'SETTINGS.EPG_REFRESH_HOURS_UNIT'
+                                            | translate
+                                    }}</span>
+                                </div>
+                                @if (refreshHoursControl.invalid) {
+                                    <p
+                                        class="settings-field-error"
+                                        role="alert"
+                                    >
+                                        {{
+                                            'SETTINGS.EPG_REFRESH_HOURS_ERROR'
+                                                | translate
+                                        }}
+                                    </p>
+                                }
+                            </div>
+                        </div>
+                    }
                     <div
                         class="setting-item setting-item--list"
                         data-setting-id="epg-sources"

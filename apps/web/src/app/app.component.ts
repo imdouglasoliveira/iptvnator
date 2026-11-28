@@ -54,6 +54,7 @@ import { AppUpdateNotificationPanelComponent } from './app-update-notification-p
 import { AppStartupStatusComponent } from './app-startup-status.component';
 import { syncDocumentLanguage } from './services/document-language';
 import { SourceSyncStatusComponent } from './source-sync-status.component';
+import { whenListOpened } from './services/epg-startup-gate';
 import { selectXtreamStartupRefreshSources } from './services/xtream-startup-sources';
 
 const debugAppComponent = createDevLogger('AppComponent');
@@ -95,6 +96,7 @@ export class AppComponent implements OnInit {
         return this.runtime.usesCustomWindowControls;
     }
     private actions$ = inject(Actions);
+    private readonly listOpened = whenListOpened(this.actions$);
     private dataService = inject(DataService);
     private readonly dateLocales = inject(AppDateLocaleService);
     private epgBridge = inject(EpgRuntimeBridgeService);
@@ -241,10 +243,11 @@ export class AppComponent implements OnInit {
 
     /**
      * Fetches EPG data only for URLs that have stale or missing data.
-     * Data is considered fresh if updated within the last 12 hours.
+     * Data is fresh within `epgRefreshHours`; it waits for the list to open.
      */
     private async fetchStaleEpgData(): Promise<void> {
         await this.settingsStore.loadSettings();
+        await this.listOpened;
         const urls = this.settingsStore.epgUrl();
         if (urls.length === 0) return;
 
@@ -261,7 +264,10 @@ export class AppComponent implements OnInit {
         }
 
         try {
-            const result = await this.epgBridge.checkFreshness(urls, 12);
+            const result = await this.epgBridge.checkFreshness(
+                urls,
+                this.settingsStore.resolvedEpgRefreshHours()
+            );
 
             if (!result) {
                 await fetchCurrentSources(urls);

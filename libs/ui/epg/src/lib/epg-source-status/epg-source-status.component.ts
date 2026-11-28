@@ -16,6 +16,7 @@ import {
     EpgProgressService,
     EpgRuntimeBridgeService,
 } from '@iptvnator/epg/data-access';
+import { SettingsStore } from '@iptvnator/services';
 
 type BadgeStatus =
     'loading' | 'queued' | 'fresh' | 'stale' | 'error' | 'unknown';
@@ -38,6 +39,7 @@ export class EpgSourceStatusComponent implements OnInit {
 
     private readonly epgProgress = inject(EpgProgressService);
     private readonly epgBridge = inject(EpgRuntimeBridgeService);
+    private readonly settingsStore = inject(SettingsStore);
 
     private readonly freshnessLoaded = signal(false);
     private readonly isFresh = signal(false);
@@ -85,7 +87,10 @@ export class EpgSourceStatusComponent implements OnInit {
         const url = this.url();
         if (!url) return;
 
-        const result = await this.epgBridge.checkFreshness([url], 12);
+        const result = await this.epgBridge.checkFreshness(
+            [url],
+            this.settingsStore.resolvedEpgRefreshHours()
+        );
         this.isFresh.set(result?.freshUrls.includes(url) ?? false);
         this.freshnessLoaded.set(true);
     }
