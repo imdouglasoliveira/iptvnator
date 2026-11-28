@@ -81,6 +81,30 @@
                             [alt]="title"
                         />
                     }
+                    @if (heartState(i); as heart) {
+                        <button
+                            type="button"
+                            class="card-heart"
+                            [class.card-heart--active]="heart === 'on'"
+                            data-test-id="grid-card-heart"
+                            [attr.aria-label]="
+                                (heart === 'on'
+                                    ? 'PORTALS.REMOVE_FROM_FAVORITES'
+                                    : 'PORTALS.ADD_TO_FAVORITES'
+                                ) | translate
+                            "
+                            (click)="onHeartClick($event, item)"
+                            (dblclick)="$event.stopPropagation()"
+                            (keydown.enter)="$event.stopPropagation()"
+                            (keydown.space)="$event.stopPropagation()"
+                        >
+                            <mat-icon>{{
+                                heart === 'on'
+                                    ? appIcons.favorite
+                                    : appIcons.favoriteOutline
+                            }}</mat-icon>
+                        </button>
+                    }
                     @if (postersOnly()) {
                         <!-- Hover/focus caption for the posters-only
                                      wall; pinned open when the cover cannot

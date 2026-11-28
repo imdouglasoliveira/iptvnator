@@ -648,4 +648,78 @@ describe('GridListComponent keyboard access', () => {
             fixture.nativeElement.querySelector('.grid-list__tail')
         ).toBeNull();
     });
+    describe('card heart', () => {
+        const items = [
+            { id: 'a', name: 'Alpha', favoriteId: 11 },
+            { id: 'b', name: 'Beta', favoriteId: 12 },
+        ];
+        const heart = (index = 0): HTMLButtonElement =>
+            fixture.nativeElement.querySelectorAll('.card-heart')[index];
+
+        it('renders no heart without the favoriteIds input', () => {
+            fixture.componentRef.setInput('items', items);
+            fixture.detectChanges();
+
+            expect(fixture.nativeElement.querySelector('.card-heart')).toBeNull();
+            expect(
+                fixture.nativeElement.querySelectorAll('mat-card')
+            ).toHaveLength(2);
+        });
+
+        it('names the button by state and keeps a favorite visible', () => {
+            fixture.componentRef.setInput('items', items);
+            fixture.componentRef.setInput('favoriteIds', new Set([12]));
+            fixture.detectChanges();
+
+            expect(heart(0).tagName).toBe('BUTTON');
+            expect(heart(0).getAttribute('aria-label')).toBe(
+                'PORTALS.ADD_TO_FAVORITES'
+            );
+            expect(heart(0).classList).not.toContain('card-heart--active');
+            expect(heart(1).getAttribute('aria-label')).toBe(
+                'PORTALS.REMOVE_FROM_FAVORITES'
+            );
+            expect(heart(1).classList).toContain('card-heart--active');
+        });
+
+        it('toggles on click without opening the card', () => {
+            fixture.componentRef.setInput('items', items);
+            fixture.componentRef.setInput('favoriteIds', new Set<number>());
+            const toggled = jest.fn();
+            const opened = jest.fn();
+            fixture.componentInstance.heartToggled.subscribe(toggled);
+            fixture.componentInstance.itemClicked.subscribe(opened);
+            fixture.detectChanges();
+
+            heart(1).click();
+
+            expect(toggled).toHaveBeenCalledWith(items[1]);
+            expect(opened).not.toHaveBeenCalled();
+        });
+
+        it('keeps Enter and Space on the heart from reaching the card', () => {
+            fixture.componentRef.setInput('items', items);
+            fixture.componentRef.setInput('favoriteIds', new Set<number>());
+            const opened = jest.fn();
+            fixture.componentInstance.itemClicked.subscribe(opened);
+            fixture.detectChanges();
+
+            for (const key of ['Enter', ' ']) {
+                heart(0).dispatchEvent(
+                    new KeyboardEvent('keydown', { key, bubbles: true })
+                );
+            }
+            heart(0).dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+
+            expect(opened).not.toHaveBeenCalled();
+        });
+
+        it('hides the heart of an item with no favorite id', () => {
+            fixture.componentRef.setInput('items', [{ id: 'c', name: 'Gamma' }]);
+            fixture.componentRef.setInput('favoriteIds', new Set<number>());
+            fixture.detectChanges();
+
+            expect(fixture.nativeElement.querySelector('.card-heart')).toBeNull();
+        });
+    });
 });
