@@ -35,7 +35,9 @@
                     [searchTerm]="searchTerm()"
                     [type]="kind() === 'movie' ? 'vod' : 'series'"
                     [isLoading]="loading()"
+                    [favoriteIds]="heartIds()"
                     (itemClicked)="onCardActivated($event)"
+                    (heartToggled)="onCardHeart($event)"
                 />
             }
         </section>

@@ -9,6 +9,7 @@ import { M3uCatalogIndexService } from '@iptvnator/m3u-state/catalog-index';
 import { M3uSeriesCatalogService } from '@iptvnator/m3u-state/series-catalog';
 import {
     DatabaseService,
+    NotificationService,
     RuntimeCapabilitiesService,
     SettingsStore,
 } from '@iptvnator/services';
@@ -81,6 +82,8 @@ describe('M3uCatalogRouteComponent', () => {
     let remembered: M3uCatalogView | undefined;
     const favoritesSupported = signal(false);
     const readFavoriteIds = jest.fn();
+    const writeFavorite = jest.fn();
+    const notifyError = jest.fn();
 
     const params = (q?: string) => ({ get: () => q ?? null });
 
@@ -161,7 +164,14 @@ describe('M3uCatalogRouteComponent', () => {
                 },
                 {
                     provide: DatabaseService,
-                    useValue: { getM3uCatalogFavoriteIds: readFavoriteIds },
+                    useValue: {
+                        getM3uCatalogFavoriteIds: readFavoriteIds,
+                        setM3uCatalogFavorite: writeFavorite,
+                    },
+                },
+                {
+                    provide: NotificationService,
+                    useValue: { error: notifyError },
                 },
                 {
                     provide: SettingsStore,
@@ -205,6 +215,8 @@ describe('M3uCatalogRouteComponent', () => {
         remembered = undefined;
         favoritesSupported.set(false);
         readFavoriteIds.mockReset().mockResolvedValue([]);
+        writeFavorite.mockReset().mockResolvedValue({ favoriteId: 1 });
+        notifyError.mockReset();
     });
 
     it('lists only the groups of its own kind', async () => {
@@ -883,6 +895,118 @@ describe('M3uCatalogRouteComponent', () => {
             expect(page.categoryItems().map((item) => item.id)).toEqual([
                 'Films',
             ]);
+        });
+        describe('card heart', () => {
+            const heartOf = (
+                fixture: ComponentFixture<M3uCatalogRouteComponentType>,
+                index = 0
+            ): HTMLButtonElement =>
+                fixture.nativeElement.querySelectorAll('.card-heart')[index];
+            const flush = async (
+                fixture: ComponentFixture<M3uCatalogRouteComponentType>
+            ) => {
+                fixture.detectChanges();
+                await fixture.whenStable();
+                fixture.detectChanges();
+            };
+
+            it('favorites a movie from its card and counts it in Favoritos', async () => {
+                channels.set([SANDLINE, GRIDLOCK]);
+                const { fixture, page } = await renderPage('movie');
+                fixture.detectChanges();
+                expect(heartOf(fixture).classList).not.toContain(
+                    'card-heart--active'
+                );
+
+                heartOf(fixture).click();
+                await flush(fixture);
+
+                expect(writeFavorite).toHaveBeenCalledWith({
+                    playlistId: 'pl-1',
+                    type: 'movie',
+                    stableId: m3uMovieStableId(SANDLINE.url),
+                    title: 'Sandline',
+                    posterUrl: null,
+                    backdropUrl: null,
+                    url: SANDLINE.url,
+                    favorite: true,
+                });
+                expect(page.categoryItems()[0].count).toBe(1);
+                expect(heartOf(fixture).classList).toContain(
+                    'card-heart--active'
+                );
+                expect(navigate).not.toHaveBeenCalled();
+            });
+
+            it('unfavorites a movie that is already in Favoritos', async () => {
+                channels.set([SANDLINE]);
+                readFavoriteIds.mockResolvedValue([
+                    m3uMovieStableId(SANDLINE.url),
+                ]);
+                const { fixture, page } = await renderPage('movie');
+                fixture.detectChanges();
+
+                heartOf(fixture).click();
+                await flush(fixture);
+
+                expect(writeFavorite).toHaveBeenCalledWith(
+                    expect.objectContaining({ favorite: false })
+                );
+                expect(page.categoryItems()[0].count).toBe(0);
+            });
+
+            it('favorites a series by its series id', async () => {
+                channels.set([EPISODE]);
+                const { fixture, page } = await renderPage('episode');
+                fixture.detectChanges();
+
+                heartOf(fixture).click();
+                await flush(fixture);
+
+                expect(writeFavorite).toHaveBeenCalledWith(
+                    expect.objectContaining({
+                        playlistId: 'pl-1',
+                        type: 'series',
+                        stableId: seriesId(),
+                        favorite: true,
+                    })
+                );
+                expect(page.categoryItems()[0].count).toBe(1);
+            });
+
+            it('undoes the mark and says so when the write fails', async () => {
+                const logged = jest
+                    .spyOn(console, 'error')
+                    .mockImplementation(() => undefined);
+                writeFavorite.mockRejectedValue(new Error('disk full'));
+                channels.set([SANDLINE]);
+                const { fixture, page } = await renderPage('movie');
+                fixture.detectChanges();
+
+                heartOf(fixture).click();
+                await flush(fixture);
+
+                expect(page.categoryItems()[0].count).toBe(0);
+                expect(heartOf(fixture).classList).not.toContain(
+                    'card-heart--active'
+                );
+                expect(notifyError).toHaveBeenCalledWith(
+                    'PORTALS.FAVORITE_SAVE_FAILED'
+                );
+                expect(logged).toHaveBeenCalledTimes(1);
+                expect(String(logged.mock.calls[0][0])).not.toContain(
+                    SANDLINE.url
+                );
+                logged.mockRestore();
+            });
+
+            it('draws no heart when the runtime cannot store favorites', async () => {
+                channels.set([SANDLINE]);
+                const fixture = await render('movie');
+                fixture.detectChanges();
+
+                expect(heartOf(fixture)).toBeUndefined();
+            });
         });
     });
 });

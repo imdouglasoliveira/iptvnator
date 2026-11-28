@@ -37,6 +37,7 @@ import {
     toM3uCatalogCard,
     toM3uSeriesCard,
 } from './m3u-catalog-card.util';
+import { m3uCardHeartRequest, withHeartIds } from './m3u-catalog-card-heart.util';
 import { M3uCatalogFavoriteIdsService } from './m3u-catalog-favorite-ids.service';
 import {
     M3U_FAVORITES_GROUP_ID,
@@ -318,8 +319,14 @@ export class M3uCatalogRouteComponent {
         );
     });
 
-    protected readonly cards = computed(() =>
-        this.matches().slice(0, this.windowSize())
+    protected readonly cards = computed(() => {
+        const page = this.matches().slice(0, this.windowSize());
+        return this.favoriteIds.supported ? withHeartIds(page) : page;
+    });
+
+    /** Read by the grid; null keeps the heart off where favorites are unsupported. */
+    protected readonly heartIds = computed(() =>
+        this.favoriteIds.supported ? this.favoriteIds.ids() : null
     );
 
     protected readonly hasMore = computed(
@@ -482,6 +489,13 @@ export class M3uCatalogRouteComponent {
         return typeof url === 'string' && url
             ? { url, id: typeof id === 'string' ? id : '' }
             : null;
+    }
+
+    protected onCardHeart(card: Record<string, unknown>): void {
+        const request = m3uCardHeartRequest(card, this.playlist()?._id ?? '');
+        if (request) {
+            void this.favoriteIds.toggle(request);
+        }
     }
 
     protected onLoadMore(): void {

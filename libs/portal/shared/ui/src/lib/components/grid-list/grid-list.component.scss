@@ -121,6 +121,50 @@ mat-card {
     }
 }
 
+// ─── Card heart ──────────────────────────────────────────────────────────────
+.card-heart {
+    position: absolute;
+    bottom: var(--app-space-2);
+    right: var(--app-space-2);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--app-radius-full);
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+
+    mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        line-height: 18px;
+    }
+
+    &--active {
+        opacity: 1;
+        color: var(--mat-sys-error);
+    }
+
+    &:focus-visible {
+        opacity: 1;
+        @include grid.card-focus-ring-declarations;
+        // The thumbnail clips an outset ring.
+        outline-offset: -2px;
+    }
+}
+
+mat-card:hover .card-heart,
+mat-card:focus-within .card-heart {
+    opacity: 1;
+}
+
 // ─── Rating badge ─────────────────────────────────────────────────────────────
 .visually-hidden {
     position: absolute;

@@ -138,6 +138,9 @@ export class GridListComponent {
     readonly appendError = input<boolean>(false);
     readonly searchTerm = input<string>('');
     readonly itemClicked = output<GridListItem>();
+    /** Set by a caller that favorites from the card; unset draws no heart. */
+    readonly favoriteIds = input<ReadonlySet<number> | null>(null);
+    readonly heartToggled = output<GridListItem>();
     readonly retryLoadMore = output<void>();
     /** TV shell only: renders the rows around the viewport, see grid-window.ts. */
     protected readonly gridWindow = createGridWindow(
@@ -186,6 +189,17 @@ export class GridListComponent {
             this.variant() !== 'logo' &&
             !this.hasActiveSearch()
     );
+    /** The favorites key the caller put on the item, if it can be favorited. */
+    protected heartState(item: GridListItem): 'on' | 'off' | null {
+        const ids = this.favoriteIds();
+        const key = item['favoriteId'];
+        if (!ids || typeof key !== 'number') return null;
+        return ids.has(key) ? 'on' : 'off';
+    }
+    protected onHeartClick(event: Event, item: GridListItem): void {
+        event.stopPropagation();
+        this.heartToggled.emit(item);
+    }
     protected readonly catchupDays = getXtreamCatchupDays;
     /** Catch-up badge is live-grid only; VOD/series rows never carry it. */
     protected showCatchupBadge(item: GridListItem): boolean {
