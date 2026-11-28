@@ -20,6 +20,7 @@ import {
     MAIN_WINDOW_BACKGROUND_COLOR,
     showMainWindowWhenLoaded,
 } from './services/main-window-first-show';
+import { journalRendererConsole } from './services/error-journal-main';
 import { attachMainWindowPerformanceCounters } from './services/performance-counters';
 import {
     STARTUP_WINDOW_MODE,
@@ -227,6 +228,8 @@ function attachWindowTrace(mainWindow: Electron.BrowserWindow): void {
             url: webContents.getURL(),
         });
     });
+
+    journalRendererConsole(webContents);
 
     if (isRendererConsoleTraceEnabled()) {
         webContents.on(

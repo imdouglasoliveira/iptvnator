@@ -17,6 +17,7 @@ import {
 } from '@angular/cdk/overlay';
 import {
     ApplicationConfig,
+    ErrorHandler,
     inject,
     importProvidersFrom,
     provideZonelessChangeDetection,
@@ -47,6 +48,7 @@ import { getInitialLanguage } from './app-language-preference';
 import { storeDevtoolsProviders } from '../environments/store-devtools.providers';
 import { routes } from './app.routes';
 import { ElectronService } from './services/electron.service';
+import { ErrorJournalErrorHandler } from './services/error-journal-error-handler';
 import { ExternalPlaybackService } from './services/external-playback.service';
 import { PlayerService } from './services/player.service';
 import { provideParentalLockPrompt } from './services/parental-lock-prompt.service';
@@ -98,6 +100,7 @@ export function DataFactory() {
 export const appConfig: ApplicationConfig = {
     providers: [
         provideZonelessChangeDetection(),
+        { provide: ErrorHandler, useClass: ErrorJournalErrorHandler },
         provideRouter(routes, withComponentInputBinding()),
         // No provideAnimations(): nothing declares an Angular animation
         // trigger, and Material 22 animates with CSS, reading

@@ -1,4 +1,5 @@
 import { epgLogger } from '../util/epg-logger';
+import { journalWorker } from '../services/error-journal-main';
 import { app } from 'electron';
 import * as path from 'path';
 import { pathToFileURL } from 'url';
@@ -175,7 +176,7 @@ export class EpgWorkerRuntime {
         });
 
         const workerURL = pathToFileURL(bootstrap.workerPath);
-        return new Worker(workerURL, {
+        const worker = new Worker(workerURL, {
             resourceLimits: {
                 maxOldGenerationSizeMb: 4096,
                 maxYoungGenerationSizeMb: 512,
@@ -184,5 +185,7 @@ export class EpgWorkerRuntime {
                 nativeModuleSearchPaths: bootstrap.nativeModuleSearchPaths,
             },
         });
+        journalWorker(worker, 'epg-worker');
+        return worker;
     }
 }

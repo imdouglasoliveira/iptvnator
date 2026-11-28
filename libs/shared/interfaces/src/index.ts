@@ -31,6 +31,7 @@ export * from './lib/global-search-result.interface';
 export * from './lib/host-connectivity.util';
 export * from './lib/indexed-db.config';
 export * from './lib/ipc-command.class';
+export * from './lib/error-journal.interface';
 export * from './lib/ipc-commands';
 export * from './lib/language.enum';
 export * from './lib/m3u-favorite-channel.interface';

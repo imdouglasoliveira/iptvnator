@@ -87,13 +87,22 @@ describe('M3uCatalogFavoriteToggleService', () => {
     });
 
     it('puts the icon back and notifies when the write fails', async () => {
-        setFavorite.mockRejectedValue(new Error('boom'));
+        setFavorite.mockRejectedValue(
+            new Error('boom http://user:pass@example.test/get.php?password=pass')
+        );
+        const logged = jest.spyOn(console, 'error').mockImplementation();
         const service = create();
 
         await service.toggle(REQUEST);
 
         expect(service.active()).toBe(false);
         expect(error).toHaveBeenCalledWith('PORTALS.FAVORITE_SAVE_FAILED');
+        expect(logged).toHaveBeenCalledTimes(1);
+        expect(String(logged.mock.calls[0][0])).toContain(
+            'm3u-catalog-favorite-toggle-failed'
+        );
+        expect(String(logged.mock.calls[0][0])).not.toContain('pass@');
+        logged.mockRestore();
     });
 
     it('does not read ids when the bridge is missing', async () => {

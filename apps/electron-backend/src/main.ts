@@ -12,6 +12,10 @@ import {
     performanceCounters,
     traceStartupPhase,
 } from './app/services/debug-trace';
+import {
+    installMainProcessErrorJournal,
+    registerErrorJournalHandler,
+} from './app/services/error-journal-main';
 import { registerPerformanceCountersHandler } from './app/services/performance-counters';
 import { countMainProcessSqlStatements } from './app/services/main-sql-statement-count';
 import { readCompileCacheOutcome } from './app/services/compile-cache';
@@ -54,6 +58,8 @@ import {
 } from './app/services/hosted-server.service';
 
 app.setName('iptvnator');
+
+installMainProcessErrorJournal();
 
 traceStartupPhase('compile-cache', () => readCompileCacheOutcome());
 // Before anything can open the shared database connection.
@@ -128,6 +134,7 @@ export default class Main {
      */
     static async bootstrapAppEvents() {
         traceStartupPhase('bootstrap-events:start');
+        registerErrorJournalHandler(ipcMain);
         // Only with IPTVNATOR_PERF_CAPTURE=1; the preload never exposes it.
         registerPerformanceCountersHandler(
             ipcMain,
