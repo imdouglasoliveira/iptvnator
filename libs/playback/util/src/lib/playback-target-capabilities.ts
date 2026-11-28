@@ -4,6 +4,7 @@ import {
     type PlaybackDiagnostic,
 } from './diagnostics/playback-diagnostics.model';
 import {
+    EMBEDDED_MPV_TARGET,
     PlaybackEngineFamily,
     PlaybackSourceKind,
     type PlaybackTargetCapability,
@@ -64,6 +65,8 @@ export function getInlinePlaybackEngineFamily(
 export function createPlaybackTargetCapabilities(options: {
     readonly sourceKind: PlaybackSourceKind;
     readonly managedExternalPlayersAvailable: boolean;
+    /** Omit to leave Embedded MPV out of the matrix. */
+    readonly embeddedMpvAvailable?: boolean;
 }): readonly PlaybackTargetCapability[] {
     const inlineTargets = [
         InlinePlaybackPlayer.VideoJs,
@@ -95,6 +98,15 @@ export function createPlaybackTargetCapabilities(options: {
             target: 'vlc',
             available: options.managedExternalPlayersAvailable,
         },
+        ...(options.embeddedMpvAvailable === undefined
+            ? []
+            : [
+                  {
+                      kind: 'embedded',
+                      target: EMBEDDED_MPV_TARGET,
+                      available: options.embeddedMpvAvailable,
+                  } as const,
+              ]),
     ];
 }
 

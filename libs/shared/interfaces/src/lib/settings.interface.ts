@@ -9,6 +9,8 @@ import { TmdbSettings } from './tmdb.interface';
  * Contains all types of supported video players
  */
 export enum VideoPlayer {
+    /** Video.js first; Embedded MPV once a format fails there. */
+    Auto = 'auto',
     VideoJs = 'videojs',
     Html5Player = 'html5',
     EmbeddedMpv = 'embedded-mpv',
@@ -30,6 +32,7 @@ export function reportsPlaybackFailures(
     player: VideoPlayer | null | undefined
 ): boolean {
     return (
+        player === VideoPlayer.Auto ||
         player === VideoPlayer.VideoJs ||
         player === VideoPlayer.Html5Player ||
         player === VideoPlayer.ArtPlayer
@@ -137,6 +140,8 @@ export function normalizeDashboardRailsSettings(
  */
 export interface Settings {
     player: VideoPlayer;
+    /** `<playlistId>:<extension>` keys that Auto opens in Embedded MPV; newest last, at most 200. */
+    playerAutoLearned?: string[];
     /**
      * Use IPTVnator's shared controls in HTML5, Video.js, and ArtPlayer.
      * Default ON: a missing value means the user never chose, and gets the

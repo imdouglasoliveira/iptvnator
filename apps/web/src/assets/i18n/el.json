@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "Χρειάζεται ανανέωση",
         "EPG_STATUS_ERROR": "Αποτυχία",
         "VIDEO_PLAYER_LABEL": "Προγράμμα αναπαραγωγής βίντεο",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "Πρόγραμμα αναπαραγωγής HTML5",
         "PLAYER_VIDEOJS": "Πρόγραμμα αναπαραγωγής Video.js",
         "PLAYER_ARTPLAYER": "ArtPlayer",

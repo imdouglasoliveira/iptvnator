@@ -1,5 +1,6 @@
 import { InlinePlaybackPlayer } from './diagnostics/playback-diagnostics.model';
 import {
+    EMBEDDED_MPV_TARGET,
     PlaybackEngineFamily,
     type PlaybackRecommendationContext,
     type PlaybackRecommendationTarget,
@@ -40,7 +41,8 @@ export function createPlaybackCapabilityIndex(
         }
         index.set(capability.target, capability);
     }
-    if (index.size !== CANONICAL_TARGETS.length) {
+    // Embedded MPV is optional: hosts without the runtime never list it.
+    if (index.size - Number(index.has(EMBEDDED_MPV_TARGET)) !== CANONICAL_TARGETS.length) {
         return null;
     }
     const active = index.get(context.activeTarget);
@@ -105,6 +107,9 @@ function isValidCapability(
     ) {
         return false;
     }
+    if (capability.target === EMBEDDED_MPV_TARGET) {
+        return capability.kind === 'embedded';
+    }
     if (!isInlineTarget(capability.target)) {
         return capability.kind === 'external';
     }
@@ -134,11 +139,14 @@ function hasRequiredCapabilityFields(
 }
 
 function isKnownTarget(value: unknown): value is PlaybackRecommendationTarget {
-    return CANONICAL_TARGETS.includes(value as PlaybackRecommendationTarget);
+    return (
+        value === EMBEDDED_MPV_TARGET ||
+        CANONICAL_TARGETS.includes(value as PlaybackRecommendationTarget)
+    );
 }
 
 function isInlineTarget(
     value: PlaybackRecommendationTarget
 ): value is InlinePlaybackPlayer {
-    return value !== 'mpv' && value !== 'vlc';
+    return value !== 'mpv' && value !== 'vlc' && value !== EMBEDDED_MPV_TARGET;
 }

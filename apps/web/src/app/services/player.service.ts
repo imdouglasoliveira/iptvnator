@@ -41,7 +41,7 @@ export class PlayerService {
     private settingsStore = inject(SettingsStore);
 
     isEmbeddedPlayer(
-        player = this.settingsStore.player() ?? VideoPlayer.VideoJs
+        player = this.settingsStore.effectivePlayer() ?? VideoPlayer.VideoJs
     ): boolean {
         return (
             player === VideoPlayer.VideoJs ||
@@ -87,7 +87,8 @@ export class PlayerService {
         playback: ResolvedPortalPlayback,
         hideExternalInfoDialog = true
     ): Promise<ExternalPlayerSession | void> {
-        const player = this.settingsStore.player() ?? VideoPlayer.VideoJs;
+        const player =
+            this.settingsStore.effectivePlayer() ?? VideoPlayer.VideoJs;
 
         if (player === VideoPlayer.MPV) {
             if (!hideExternalInfoDialog) {

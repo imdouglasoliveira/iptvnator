@@ -1,13 +1,18 @@
 import { signal, type Signal } from '@angular/core';
-import type {
-    InlinePlaybackPlayer,
-    PlaybackRecommendationTarget,
+import {
+    EMBEDDED_MPV_TARGET,
+    type EmbeddedMpvTarget,
+    type InlinePlaybackPlayer,
+    type PlaybackRecommendationTarget,
 } from '@iptvnator/playback/util';
 import {
     hasReachedPlaybackStart,
     type ExternalPlayerName,
     type PlaybackPositionUpdate,
 } from '@iptvnator/shared/interfaces';
+
+/** Engines a recovery can switch to inside the web player view. */
+export type SwitchablePlayer = InlinePlaybackPlayer | EmbeddedMpvTarget;
 
 export interface PlaybackBinding {
     readonly generation: number;
@@ -19,7 +24,7 @@ export class PlaybackRecoverySession {
         ReadonlySet<PlaybackRecommendationTarget>
     >(new Set());
     private readonly temporaryPlayerOverrideState =
-        signal<InlinePlaybackPlayer | null>(null);
+        signal<SwitchablePlayer | null>(null);
     private readonly switchPendingState = signal(false);
     private readonly activeBindingState = signal<PlaybackBinding | null>(null);
     private readonly sessionKey = signal<string | null>(null);
@@ -31,7 +36,7 @@ export class PlaybackRecoverySession {
     public readonly attemptedTargets: Signal<
         ReadonlySet<PlaybackRecommendationTarget>
     > = this.attemptedTargetsState.asReadonly();
-    public readonly temporaryPlayerOverride: Signal<InlinePlaybackPlayer | null> =
+    public readonly temporaryPlayerOverride: Signal<SwitchablePlayer | null> =
         this.temporaryPlayerOverrideState.asReadonly();
     public readonly switchPending: Signal<boolean> =
         this.switchPendingState.asReadonly();
@@ -97,7 +102,7 @@ export class PlaybackRecoverySession {
         return true;
     }
 
-    recordInlineAttempt(target: InlinePlaybackPlayer): void {
+    recordInlineAttempt(target: SwitchablePlayer): void {
         this.recordAttempt(target);
     }
 
@@ -123,7 +128,7 @@ export class PlaybackRecoverySession {
         return true;
     }
 
-    beginPlayerSwitch(target: InlinePlaybackPlayer, isLive: boolean): boolean {
+    beginPlayerSwitch(target: SwitchablePlayer, isLive: boolean): boolean {
         if (this.switchPendingState()) {
             return false;
         }
@@ -133,7 +138,8 @@ export class PlaybackRecoverySession {
             this.resumePosition.set(null);
         }
         this.temporaryPlayerOverrideState.set(target);
-        this.switchPendingState.set(true);
+        // Embedded MPV never raises the failure that would settle a switch.
+        this.switchPendingState.set(target !== EMBEDDED_MPV_TARGET);
         this.invalidatePlaybackBinding();
         return true;
     }

@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "Aktualisierung nötig",
         "EPG_STATUS_ERROR": "Fehlgeschlagen",
         "VIDEO_PLAYER_LABEL": "Videoplayer",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "HTML5-Videoplayer",
         "PLAYER_VIDEOJS": "Video.js-Player",
         "PLAYER_ARTPLAYER": "ArtPlayer",

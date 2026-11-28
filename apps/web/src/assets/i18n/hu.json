@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "Frissítendő",
         "EPG_STATUS_ERROR": "Sikertelen",
         "VIDEO_PLAYER_LABEL": "Videólejátszó",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "HTML5-videólejátszó",
         "PLAYER_VIDEOJS": "Video.js-lejátszó",
         "PLAYER_ARTPLAYER": "ArtPlayer",

@@ -1,4 +1,5 @@
 import {
+    EMBEDDED_MPV_TARGET,
     InlinePlaybackPlayer,
     createPlaybackTargetCapabilities,
     recommendPlaybackRecovery,
@@ -13,7 +14,10 @@ import {
     type ExternalPlayerName,
     type ResolvedPortalPlayback,
 } from '@iptvnator/shared/interfaces';
-import type { PlaybackBinding } from './playback-recovery-session';
+import type {
+    PlaybackBinding,
+    SwitchablePlayer,
+} from './playback-recovery-session';
 import type { ExternalRecoveryStates } from './external-playback-recovery';
 
 export function createWebPlayerRecommendations(options: {
@@ -22,6 +26,8 @@ export function createWebPlayerRecommendations(options: {
     readonly attemptedTargets: ReadonlySet<PlaybackRecommendationTarget>;
     readonly externalStates: ExternalRecoveryStates;
     readonly managedExternalPlayersAvailable: boolean;
+    /** Undefined keeps Embedded MPV out of the recommendations. */
+    readonly embeddedMpvAvailable?: boolean;
     readonly playbackExternallyTransferable: boolean;
     readonly isLive: boolean;
     readonly alternativeSourceCount: number;
@@ -43,6 +49,7 @@ export function createWebPlayerRecommendations(options: {
             sourceKind,
             managedExternalPlayersAvailable:
                 options.managedExternalPlayersAvailable,
+            embeddedMpvAvailable: options.embeddedMpvAvailable,
         }),
         source: {
             kind: sourceKind,
@@ -181,8 +188,10 @@ export function isPlaybackExternallyTransferable(
     return playback.drm === undefined;
 }
 
-export function toVideoPlayer(target: InlinePlaybackPlayer): VideoPlayer {
+export function toVideoPlayer(target: SwitchablePlayer): VideoPlayer {
     switch (target) {
+        case EMBEDDED_MPV_TARGET:
+            return VideoPlayer.EmbeddedMpv;
         case InlinePlaybackPlayer.VideoJs:
             return VideoPlayer.VideoJs;
         case InlinePlaybackPlayer.Html5:
@@ -196,6 +205,7 @@ export function toInlinePlaybackPlayer(
     player: VideoPlayer
 ): InlinePlaybackPlayer | null {
     switch (player) {
+        case VideoPlayer.Auto:
         case VideoPlayer.VideoJs:
             return InlinePlaybackPlayer.VideoJs;
         case VideoPlayer.Html5Player:

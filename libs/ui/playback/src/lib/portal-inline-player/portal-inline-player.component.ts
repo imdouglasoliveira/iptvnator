@@ -166,7 +166,9 @@ export class PortalInlinePlayerComponent {
     // and Up Next toggles for HTML5, Video.js, and ArtPlayer. Embedded MPV
     // composites a native video layer, so extra DOM stays out of the mix.
     private readonly isWebPlayerEngine = computed<boolean>(() => {
-        const player = this.settingsStore.player?.();
+        const player =
+            this.settingsStore.effectivePlayer?.() ??
+            this.settingsStore.player?.();
         return (
             player === VideoPlayer.VideoJs ||
             player === VideoPlayer.Html5Player ||

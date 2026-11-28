@@ -576,6 +576,7 @@
         "EPG_STATUS_STALE": "需要刷新",
         "EPG_STATUS_ERROR": "失败",
         "VIDEO_PLAYER_LABEL": "视频播放器",
+        "PLAYER_AUTO": "Automatic",
         "PLAYER_HTML5": "HTML5 视频播放器",
         "PLAYER_VIDEOJS": "Video.js 播放器",
         "PLAYER_ARTPLAYER": "ArtPlayer",

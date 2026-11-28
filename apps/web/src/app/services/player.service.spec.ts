@@ -18,6 +18,7 @@ describe('PlayerService', () => {
     };
     const settingsStore = {
         player: jest.fn(() => VideoPlayer.VideoJs),
+        effectivePlayer: () => settingsStore.player(),
     };
 
     beforeEach(() => {

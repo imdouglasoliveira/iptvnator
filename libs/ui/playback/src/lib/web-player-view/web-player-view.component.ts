@@ -72,6 +72,7 @@ import { createWebPlayerApplicationState } from './web-player-application-state'
 import { WebPlayerPlaybackEvents } from './web-player-playback-events';
 import { resolveWebPlayerMediaTitle } from './web-player-playback-state';
 import { createChannelPanelAvailability } from './web-player-channel-panel-state';
+import { createWebPlayerAutoPlayer } from './web-player-auto-player';
 import { WebPlayerLiveAutoFormat } from './web-player-live-auto-format';
 import { WebPlayerRecoveryController } from './web-player-recovery-controller';
 import {
@@ -185,6 +186,8 @@ export class WebPlayerViewComponent implements OnDestroy {
     readonly startTime = input(0);
     readonly volume = input(1);
     readonly playerOverride = input<VideoPlayer | null>(null);
+    /** Playlist that owns the stream; learns Auto-mode formats per list. */
+    readonly playlistId = input<string | null>(null);
     readonly seriesNavigation = input<SeriesPlaybackNavigation | null>(null);
     readonly mediaTitle = input<PlayerMediaTitle | null>(null);
     /** Next episode for the shared controls' "Up next" card; series hosts only. */
@@ -239,11 +242,12 @@ export class WebPlayerViewComponent implements OnDestroy {
     // reach an already-mounted player without a remount. A saved managed
     // MPV/VLC retains the mounted engine (resolveRenderableWebPlayer),
     // because this view can neither render nor launch external players.
+    private readonly auto = createWebPlayerAutoPlayer(
+        this,
+        this.recoverySession
+    );
     private readonly renderablePlayer = linkedSignal({
-        source: () =>
-            this.playerOverride() ??
-            this.settingsStore.player?.() ??
-            VideoPlayer.VideoJs,
+        source: this.auto.start,
         computation: resolveRenderableWebPlayer,
     });
     readonly selectedPlayer = computed<VideoPlayer>(() => {
@@ -315,6 +319,7 @@ export class WebPlayerViewComponent implements OnDestroy {
         alternativeSourceCount: () => this.alternativeSources().length,
         managedExternalPlayersAvailable: () =>
             this.runtime.supportsManagedExternalPlayers,
+        ...this.auto.recovery,
         tryAutoLiveFormat: (issue) => this.liveAutoFormat.tryFallback(issue),
         emitPlaybackFailed: (code) => this.playbackFailed.emit(code),
         emitExternalFallbackRequested: (request) =>

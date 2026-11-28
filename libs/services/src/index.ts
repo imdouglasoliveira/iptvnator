@@ -1,4 +1,6 @@
 export * from './lib/android-shell-controls';
+export * from './lib/auto-player.util';
+export * from './lib/embedded-mpv-availability.service';
 export * from './lib/catalog-title-match.service';
 export * from './lib/cross-portal-similar.service';
 export * from './lib/data.service';
