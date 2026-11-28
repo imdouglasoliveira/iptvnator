@@ -7,6 +7,7 @@ import {
     FavoritesActions,
     selectFavorites,
 } from '@iptvnator/m3u-state';
+import { createM3uChannelPlaybackRequest } from '../video-player/m3u-channel-playback-actions';
 import { m3uMovieStableId } from '@iptvnator/shared/m3u-utils/catalog';
 import { M3uCatalogFavoriteToggleService } from '../m3u-catalog/m3u-catalog-favorite-toggle.service';
 import { TmdbEnrichmentService } from '@iptvnator/services';
@@ -133,6 +134,7 @@ describe('M3uVodDetailComponent', () => {
         playback?: ResolvedPortalPlayback | null;
         inlinePlayerAvailable?: boolean;
         volume?: number;
+        watch?: boolean;
     }) => {
         fixture = TestBed.createComponent(M3uVodDetailComponent);
         fixture.componentRef.setInput('channel', inputs.channel);
@@ -148,6 +150,10 @@ describe('M3uVodDetailComponent', () => {
             fixture.componentRef.setInput('volume', inputs.volume);
         }
         fixture.detectChanges();
+        if (inputs.watch) {
+            fixture.componentInstance.startPlayback();
+            fixture.detectChanges();
+        }
         await flush();
     };
 
@@ -219,8 +225,22 @@ describe('M3uVodDetailComponent', () => {
         expect(fixture.componentInstance.kindLabel()).toBe('Фильм');
     });
 
-    it('starts in watch state — activation means play in M3U', async () => {
+    it('mounts parked: no player starts before Watch is pressed', async () => {
         await create({ channel: channel(), playback: playback() });
+
+        expect(fixture.componentInstance.playbackActive()).toBe(false);
+        expect(fixture.componentInstance.inlinePlayback()).toBeNull();
+        expect(
+            fixture.nativeElement.querySelector('app-portal-inline-player')
+        ).toBeNull();
+        expect(
+            fixture.nativeElement.querySelector(
+                'app-detail-action-button'
+            )
+        ).not.toBeNull();
+
+        fixture.componentInstance.startPlayback();
+        fixture.detectChanges();
 
         expect(fixture.componentInstance.playbackActive()).toBe(true);
         expect(
@@ -228,9 +248,30 @@ describe('M3uVodDetailComponent', () => {
         ).not.toBeNull();
     });
 
+    it('starts an external player on Watch, with no inline player', async () => {
+        await create({
+            channel: channel(),
+            playback: playback(),
+            inlinePlayerAvailable: false,
+        });
+        expect(storeMock.dispatch).not.toHaveBeenCalled();
+        expect(fixture.componentInstance.canStartPlayback()).toBe(true);
+
+        fixture.componentInstance.startPlayback();
+
+        expect(storeMock.dispatch).toHaveBeenCalledWith(
+            createM3uChannelPlaybackRequest(channel())
+        );
+        expect(fixture.componentInstance.playbackActive()).toBe(false);
+    });
+
     it('plays with VOD semantics and the parent payload', async () => {
         const parentPlayback = playback();
-        await create({ channel: channel(), playback: parentPlayback });
+        await create({
+            channel: channel(),
+            playback: parentPlayback,
+            watch: true,
+        });
 
         const inline = fixture.componentInstance.inlinePlayback();
         expect(inline).toBe(parentPlayback);
@@ -243,6 +284,7 @@ describe('M3uVodDetailComponent', () => {
         await create({
             channel: channel(),
             playback: playback(),
+            watch: true,
             volume: 0.35,
         });
 
@@ -250,7 +292,11 @@ describe('M3uVodDetailComponent', () => {
     });
 
     it('forwards the resolved engine so the player never mounts a wrong one', async () => {
-        await create({ channel: channel(), playback: playback() });
+        await create({
+            channel: channel(),
+            playback: playback(),
+            watch: true,
+        });
         fixture.componentRef.setInput('playerOverride', 'html5');
         fixture.detectChanges();
 
@@ -267,7 +313,11 @@ describe('M3uVodDetailComponent', () => {
                 resolveEnrichment = resolve;
             })
         );
-        await create({ channel: channel(), playback: playback() });
+        await create({
+            channel: channel(),
+            playback: playback(),
+            watch: true,
+        });
 
         const before = fixture.componentInstance.inlinePlayback();
         resolveEnrichment({
@@ -299,7 +349,11 @@ describe('M3uVodDetailComponent', () => {
                 crew: [{ name: 'Denis Villeneuve', job: 'Director' }],
             },
         });
-        await create({ channel: channel(), playback: playback() });
+        await create({
+            channel: channel(),
+            playback: playback(),
+            watch: true,
+        });
         TestBed.inject(TranslateService).setTranslation(
             'en',
             {
@@ -337,7 +391,6 @@ describe('M3uVodDetailComponent', () => {
         expect(component.title()).toBe('Dune (2021) 1080p');
         expect(component.posterUrl()).toBe('http://logo/dune.png');
         expect(component.backdropUrl()).toBeUndefined();
-        expect(component.playbackActive()).toBe(true);
     });
 
     it('keys the hero by id and name, like the TMDB lookup', async () => {
@@ -361,7 +414,11 @@ describe('M3uVodDetailComponent', () => {
     });
 
     it('restarts the payload identity when zapping to another movie', async () => {
-        await create({ channel: channel(), playback: playback() });
+        await create({
+            channel: channel(),
+            playback: playback(),
+            watch: true,
+        });
         const first = fixture.componentInstance.inlinePlayback();
 
         fixture.componentRef.setInput(
@@ -377,7 +434,11 @@ describe('M3uVodDetailComponent', () => {
     });
 
     it('asks the host to refresh volume before remounting the player', async () => {
-        await create({ channel: channel(), playback: playback() });
+        await create({
+            channel: channel(),
+            playback: playback(),
+            watch: true,
+        });
         const started = jest.fn();
         fixture.componentInstance.playbackStarted.subscribe(started);
 
@@ -392,7 +453,11 @@ describe('M3uVodDetailComponent', () => {
     });
 
     it('close reveals browse with a Play action; Play re-enters watch', async () => {
-        await create({ channel: channel(), playback: playback() });
+        await create({
+            channel: channel(),
+            playback: playback(),
+            watch: true,
+        });
 
         fixture.componentInstance.closeInlinePlayback();
         fixture.detectChanges();
@@ -407,10 +472,12 @@ describe('M3uVodDetailComponent', () => {
         expect(fixture.componentInstance.playbackActive()).toBe(true);
     });
 
-    it('re-enters watch when zapping to the next movie after a close', async () => {
-        await create({ channel: channel(), playback: playback() });
-        fixture.componentInstance.closeInlinePlayback();
-        fixture.detectChanges();
+    it('parks the next movie when zapping after a watch', async () => {
+        await create({
+            channel: channel(),
+            playback: playback(),
+            watch: true,
+        });
 
         fixture.componentRef.setInput(
             'channel',
@@ -419,7 +486,7 @@ describe('M3uVodDetailComponent', () => {
         fixture.detectChanges();
         await flush();
 
-        expect(fixture.componentInstance.playbackActive()).toBe(true);
+        expect(fixture.componentInstance.playbackActive()).toBe(false);
         expect(enrichMovie).toHaveBeenCalledTimes(2);
     });
 

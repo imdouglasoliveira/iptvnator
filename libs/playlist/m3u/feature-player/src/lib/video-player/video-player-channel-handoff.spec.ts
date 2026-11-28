@@ -220,9 +220,8 @@ describe('VideoPlayerComponent — channel handoff', () => {
         url: 'http://localhost/movie/u/p/1.mkv',
     } as Channel;
 
-    it('requests playback for a handed-over film that has no row in the live list', () => {
-        // MPV/VLC with "open stream on double click" launch only on a
-        // playback request, and the split list has no film row to click.
+    it('opens a handed-over film for its detail without requesting playback', () => {
+        // The detail's Watch button starts it, external players included.
         player.set(VideoPlayer.MPV);
 
         handOver([sampleChannel, film], film);
@@ -230,7 +229,7 @@ describe('VideoPlayerComponent — channel handoff', () => {
         expect(storeMock.dispatch).toHaveBeenCalledWith(
             ChannelActions.setActiveChannel({
                 channel: film,
-                startPlayback: true,
+                deferPlayback: true,
             })
         );
     });
@@ -253,7 +252,7 @@ describe('VideoPlayerComponent — channel handoff', () => {
         const isPlaybackOf = (channel: Channel) =>
             ChannelActions.setActiveChannel({
                 channel,
-                startPlayback: true,
+                deferPlayback: true,
             });
 
         handOver([sampleChannel, film], film);
@@ -300,7 +299,7 @@ describe('VideoPlayerComponent — channel handoff', () => {
         expect(storeMock.dispatch).not.toHaveBeenCalledWith(
             ChannelActions.setActiveChannel({
                 channel: film,
-                startPlayback: true,
+                deferPlayback: true,
             })
         );
     });

@@ -273,6 +273,17 @@ describe('VideoPlayerComponent — M3U movie recognition gate', () => {
         expect(fixture.nativeElement.querySelector('.video-player')).toBeNull();
     });
 
+    it('requests no playback while the movie detail is only shown', () => {
+        player.set(VideoPlayer.MPV);
+        syncStoreState(movieChannel);
+        fixture.detectChanges();
+
+        expect(component.showMovieDetail()).toBe(true);
+        expect(storeMock.dispatch).not.toHaveBeenCalledWith(
+            expect.objectContaining({ startPlayback: true })
+        );
+    });
+
     it('keeps the live layout for a live channel', () => {
         syncStoreState(liveChannel);
         fixture.detectChanges();

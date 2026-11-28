@@ -47,6 +47,7 @@ import {
 import { formatDurationLabel } from '@iptvnator/portal/shared/util';
 import { PortalInlinePlayerComponent } from '@iptvnator/ui/playback';
 import { m3uMovieStableId } from '@iptvnator/shared/m3u-utils/catalog';
+import { createM3uChannelPlaybackRequest } from '../video-player/m3u-channel-playback-actions';
 import { M3uCatalogFavoriteToggleService } from '../m3u-catalog/m3u-catalog-favorite-toggle.service';
 import {
     M3uVodMetadataService,
@@ -123,14 +124,14 @@ export class M3uVodDetailComponent {
      */
     readonly playbackStarted = output<void>();
 
-    /** Player closed by the user — Browse until Play or the next channel. */
-    private readonly playerDismissed = signal(false);
+    /** Parked until Watch: opening a film shows its detail, never plays it. */
+    private readonly playerDismissed = signal(true);
 
     constructor() {
         effect(() => {
             const channel = this.channel();
             untracked(() => {
-                this.playerDismissed.set(false);
+                this.playerDismissed.set(true);
                 this.metadata.load(channel);
             });
         });
@@ -243,6 +244,10 @@ export class M3uVodDetailComponent {
     readonly canPlayInline = computed(
         () => this.inlinePlayerAvailable() && this.playback() !== null
     );
+    /** Watch also launches an external MPV/VLC, which has no inline player. */
+    readonly canStartPlayback = computed(
+        () => this.canPlayInline() || !this.inlinePlayerAvailable()
+    );
 
     /**
      * The split keeps films out of the channel list, whose star was the
@@ -282,6 +287,10 @@ export class M3uVodDetailComponent {
     }
 
     startPlayback(): void {
+        if (!this.inlinePlayerAvailable()) {
+            this.store.dispatch(createM3uChannelPlaybackRequest(this.channel()));
+            return;
+        }
         this.playbackStarted.emit();
         this.playerDismissed.set(false);
     }

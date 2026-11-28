@@ -136,4 +136,39 @@ describe('PlaylistEffects setActiveChannel$ programme panel', () => {
             expect.objectContaining({ parentalLaunch })
         );
     });
+
+    it('opens a row for its detail without launching the external player', async () => {
+        actions$.next(
+            ChannelActions.setActiveChannel({
+                channel: {
+                    url: 'https://streams.example.test/movie/1.mkv',
+                    name: 'Synthetic Film',
+                } as Channel,
+                deferPlayback: true,
+            })
+        );
+        settings$.next({ player: VideoPlayer.MPV });
+        await Promise.resolve();
+
+        expect(sendIpcEvent).not.toHaveBeenCalled();
+    });
+
+    it('still launches a deferred film when the movie detail page is off', async () => {
+        actions$.next(
+            ChannelActions.setActiveChannel({
+                channel: {
+                    url: 'https://streams.example.test/movie/2.mkv',
+                    name: 'Synthetic Film',
+                } as Channel,
+                deferPlayback: true,
+            })
+        );
+        settings$.next({ player: VideoPlayer.MPV, m3uVodDetails: false });
+        await Promise.resolve();
+
+        expect(sendIpcEvent).toHaveBeenCalledWith(
+            OPEN_MPV_PLAYER,
+            expect.anything()
+        );
+    });
 });

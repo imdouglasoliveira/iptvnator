@@ -90,6 +90,8 @@ export const ChannelActions = createActionGroup({
         'Set Active Channel': props<{
             channel: Channel;
             startPlayback?: boolean;
+            // Opens the row for its detail; the detail's Watch starts it.
+            deferPlayback?: boolean;
         }>(),
         'Set Active Channel Success': props<{ channel: Channel }>(),
         'Reset Active Channel': emptyProps(),
